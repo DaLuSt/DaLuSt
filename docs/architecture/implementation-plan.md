@@ -10,7 +10,7 @@ phase 9 prepared, nothing deployed. Each phase ends with a working build and a s
 | 2 Design | [Proposal](../design-system/design-proposal.md) and homepage concept | Approved |
 | 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
 | 4 Core pages | Home, About, Expertise, Experience, Contact | Approved text, photo (optional) |
-| 5 Portfolio | Overview, filter, four project pages, diagrams | Done. Reading the texts, "Why I started it" above all |
+| 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
 | 6 Insights | Overview, article page, tags, RSS | A first article; schema follows in this phase |
 | 7 Profile README | Shorter README with projects and brand | Approval; visible as soon as it is merged |
 | 8 Quality | Full test round | None |

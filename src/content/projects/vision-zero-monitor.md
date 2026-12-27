@@ -1,7 +1,7 @@
 ---
 title: Vision Zero Monitor
-question: Is Europe on course to halve road deaths by 2030?
-description: Follows Europe’s road safety figures, laws and commitments. Every figure links back to its official source.
+question: What if everyone in Europe got home safely?
+description: Europe wants to come close to zero road deaths by 2050. This monitor puts the countries side by side, and shows which of them have set their own goal.
 categories: [Open data, Regulation]
 technologies: [TypeScript, React, Python]
 role: Creator and maintainer
@@ -10,7 +10,7 @@ visibility: public
 featured: true
 order: 1
 cover: ./images/vision-zero-monitor.png
-coverAlt: Overview page of Vision Zero Monitor, with EU road deaths, the yearly change and progress towards the 2030 benchmark
+coverAlt: Country comparison in Vision Zero Monitor, a table with road deaths per country, the rate per million inhabitants and the change since 2019
 demo: https://dalust.github.io/Vision-Zero-Monitor/
 repository: https://github.com/DaLuSt/Vision-Zero-Monitor
 flow:
@@ -23,22 +23,29 @@ flow:
   fallback: "If a check fails, nothing is replaced and the last valid data stay online."
 ---
 
-## The problem
+## The vision
 
-The European Union wants to halve road deaths and serious injuries between 2020 and 2030, and to come close to zero deaths
-by 2050. Whether that is working is hard to see. The figures are at Eurostat, the laws in EUR-Lex, and the commitments in
-separate policy documents.
+Imagine a Europe where every journey ends at home. No empty chair, no phone call in the night. The European Union has put a
+date on that idea: close to zero road deaths by 2050. The first milestone is 2030, with half as many deaths and serious
+injuries.
+
+We are not there yet. In 2024, 19,933 people died on EU roads. That is about 54 every day.
 
 ## Why I started it
 
-A target only means something if you can see how far away it is. I wanted one page where the figures, the laws and the
-promises stand next to each other, so that anyone can check the progress for themselves.
+Europe shares one destination, but every country drives there at its own speed. I wanted to see them side by side: who is
+pulling ahead, who is stuck, and who has dared to say out loud where they want to be.
 
 ## What it does
 
-Vision Zero Monitor brings the three together. It follows road deaths in the EU Member States and four neighbouring countries,
-keeps a register of European road safety legislation, and sets the targets that governments have stated next to the official
-figures.
+**It compares the countries.** You see the 27 Member States and four neighbours next to each other, with deaths per million
+inhabitants and a history that starts in 1999. The differences are large. Between 2019 and 2024, Poland, Lithuania and
+Slovenia cut road deaths by about a third. In Estonia and Ireland the number went up.
+
+**It shows who has set a goal.** Twelve national strategies are included so far, quoted word for word from the official
+documents. Where a goal can be measured, the country's own figures stand next to it.
+
+**It keeps the European rules in view.** A register shows which road safety laws apply and which are still on their way.
 
 ## Choices that shaped it
 
@@ -51,7 +58,8 @@ figures.
 ## Where it stands
 
 The site is live and has numbered releases that are archived on Zenodo with a
-[DOI](https://doi.org/10.5281/zenodo.23437733), so that others can cite it. Serious injuries are not covered yet.
+[DOI](https://doi.org/10.5281/zenodo.23437733), so that others can cite it. Serious injuries are not covered yet, and more
+national strategies will follow. A country without one on the site is not necessarily standing still.
 
 ## What I learned
 
