@@ -18,7 +18,6 @@ Version 2026-12-27.
 | LinkedIn export or PDF profile | Checking that the site and LinkedIn agree |
 | Photo, optional | About |
 | A first article | Insights |
-| Connecting the repository in Cloudflare, see [deployment](../deployment/cloudflare.md) | Putting the site online |
 
 ## To align later
 

@@ -1,6 +1,6 @@
 # Daan Steur
 
-**Turning Complexity into Clarity.**
+**Turning Complexity into Clarity.** · [dalust.me](https://dalust.me/)
 
 I am a data architect in the mobility sector. I work on how organisations define, govern and use their data, and I build open
 tools that make complex public information easier to follow. My background is in biomedical, biotechnological and health
@@ -34,7 +34,7 @@ Good data management should be the natural way of working, not an extra administ
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/daansteur/) · [DaLuSt1997@proton.me](mailto:DaLuSt1997@proton.me) ·
+[Website](https://dalust.me/) · [LinkedIn](https://www.linkedin.com/in/daansteur/) · [DaLuSt1997@proton.me](mailto:DaLuSt1997@proton.me) ·
 [Stack Overflow](https://stackoverflow.com/users/17455518)
 
 <picture>

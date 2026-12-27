@@ -1,7 +1,8 @@
 # Implementation plan
 
 Status: phases 3 and 5 finished on 2026-12-27; phase 4 partly, as sections of the homepage;
-phase 7 finished; phase 9 approved, waiting for the connection in Cloudflare. Each phase ends with a working build and a short report.
+phase 7 finished; phase 9 finished, the site is on
+[dalust.me](https://dalust.me/). Each phase ends with a working build and a short report.
 
 | Phase | Result | Needs from Daan |
 |---|---|---|
@@ -12,9 +13,9 @@ phase 7 finished; phase 9 approved, waiting for the connection in Cloudflare. Ea
 | 4 Core pages | Home, About, Expertise, Experience, Contact | Approved text, photo (optional) |
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
 | 6 Insights | Overview, article page, tags, RSS | A first article; schema follows in this phase |
-| 7 Profile README | Shorter README with projects and brand | Done. Website link follows when the site is live |
+| 7 Profile README | Shorter README with projects and brand | Done |
 | 8 Quality | Full test round | None |
-| 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Connecting the repository |
+| 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Done |
 | 10 Later | Ideas as GitHub issues | None |
 
 The site gives no employer or dates; it refers to LinkedIn for those. Phase 7 can be
