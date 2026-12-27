@@ -41,11 +41,12 @@ This repository is public. A draft is hidden from the site, not from GitHub. See
 | Colours, fonts | `src/styles/global.css` |
 | Reading content | `src/services/content/`, the only place that may use `astro:content` |
 | Opening drawing | `src/components/home/strands.ts` |
+| Preview image for shared links | `public/share.png`, drawn by `npm run share-image` |
 
 ## Public address
 
 Putting the site online: [deployment](deployment/cloudflare.md).
 
-Cloudflare's build of `main` uses the real address, which adds canonical URLs and the sitemap. To try that elsewhere, set
+Cloudflare's build of `main` uses the real address, which adds canonical URLs, the preview image and the sitemap. To try that elsewhere, set
 `SITE_URL`, for example `SITE_URL=https://example.com npm run build`. Without it every page is `noindex` and `robots.txt`
 blocks everything, which is right for previews.
