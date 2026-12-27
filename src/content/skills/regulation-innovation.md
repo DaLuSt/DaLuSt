@@ -4,6 +4,7 @@ kind: skill
 items:
   - Regulatory compliance
   - European Union
+  - Quantum-safe cryptography (fundamentals)
   - Artificial intelligence
   - Open-source software
   - Innovation
@@ -11,5 +12,5 @@ items:
 projects: [lexscope, data-initiatives-atlas]
 status: published
 visibility: public
-order: 6
+order: 7
 ---
