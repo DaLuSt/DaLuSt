@@ -28,6 +28,11 @@ flow:
 Rules about data work on several levels. An international principle influences a European law, the law leads to national
 measures, and those refer to standards. Each piece is documented somewhere. The connections between them usually are not.
 
+## Why I started it
+
+I wanted to see how the rules about data fit together: which law follows from which agreement, and who watches over it. A list
+does not show that. A map of connections does.
+
 ## What it does
 
 The Atlas records laws, organisations, standards, strategies and platforms, and the relationships between them, from the
@@ -45,3 +50,9 @@ regulator, or compare countries side by side.
 
 The interactive graph is live, and the data is free to reuse under CC0. It is a map of the territory, not a legal source:
 check a date or citation against the original before you rely on it.
+
+## What I learned
+
+**It is more complicated than it looks.** Take the date on which a law takes effect. That sounds like a simple fact, but it is
+not always in the law itself. For one Argentine law it follows from a general rule in the civil code, and for one in Monaco
+from the constitution.

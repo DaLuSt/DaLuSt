@@ -28,6 +28,11 @@ flow:
 Architecture knowledge is spread over documents, diagrams, standards and people's heads. That makes it hard to find, and
 harder to see why something was advised and whether the reason still applies.
 
+## Why I started it
+
+Architecture advice often reaches you as a conclusion. I wanted to see the route to it: which facts counted, which options were
+dropped, and what would have changed the answer.
+
 ## What it does
 
 Each concept, pattern, principle, decision or standard is one object with a fixed identity and typed links to others. Because
@@ -45,3 +50,8 @@ used on the website, from the command line, or by an AI assistant through a loca
 
 This is an early preview. The content was written with AI assistance and is still a draft: use it for ideas and discussion,
 not as an authority. Checking sources and getting the first reviews by people comes next.
+
+## What I learned
+
+**A good decision machine takes more time than you expect.** Building something that gives an answer is the quick part. An
+answer you can rely on needs sources, clear rules and people who review them, and that takes much longer.

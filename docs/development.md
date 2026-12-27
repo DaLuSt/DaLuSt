@@ -36,5 +36,7 @@ This repository is public. A draft is hidden from the site, not from GitHub. See
 
 ## Public address
 
+Putting the site online: [deployment](deployment/cloudflare.md).
+
 Set `SITE_URL` when building for production, for example `SITE_URL=https://example.com npm run build`. It adds canonical URLs
 and the sitemap. Without it every page is `noindex` and `robots.txt` blocks everything, which is right for previews.

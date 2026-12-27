@@ -7,16 +7,18 @@ Version 2026-12-27.
 - Design approved. Name, title and contact details as in the [profile](professional-profile.md).
 - The text "I built and maintain them with AI coding agents" is correct.
 - The Architecture Knowledge Graph is featured from the start. Daan will improve it soon.
+- The lesson on each project page comes from Daan.
+- The site address is dalust.me, registered at Cloudflare on 2026-12-27.
 
 ## Needed from Daan
 
 | What | For |
 |---|---|
-| Per project: why you started it, and what you learned | Project pages |
+| Reading "Why I started it" on the four project pages: these are suggestions based on the project descriptions | Project pages |
 | LinkedIn export or PDF profile | Checking that the site and LinkedIn agree |
 | Photo, optional | About |
 | A first article | Insights |
-| Domain and Cloudflare account | Putting the site online |
+| Connecting the repository in Cloudflare, see [deployment](../deployment/cloudflare.md) | Putting the site online |
 
 ## To align later
 

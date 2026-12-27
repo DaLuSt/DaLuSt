@@ -28,6 +28,11 @@ flow:
 A new rule passes many hands before it applies: a proposal, parliament, publication, entry into force and, for European
 directives, transposition into national law. Each step is published in a different place, with its own numbers.
 
+## Why I started it
+
+I wanted to know which rules are coming without having to check several official websites. The information is public, but you
+have to know where to look, and look again every day.
+
 ## What it does
 
 LexScope follows Dutch and European legislation as dossiers. Each dossier has a status, a timeline and links to the official
@@ -45,3 +50,9 @@ documents. You can search, filter by sector, and subscribe to a feed. The site i
 
 The first version went live in December 2026 and is still being built. LexScope is not an official publication and gives no
 legal advice.
+
+## What I learned
+
+**Good information provision is half the work.** Before LexScope can say anything useful about a law, the sources have to be
+collected, matched and checked. When that foundation is right, the overview almost follows by itself. When it is not, no
+design can repair it.

@@ -30,10 +30,11 @@ repository. `astro check` gave no errors, `astro build` succeeded, a draft entry
 HTML input. Only files from this repository are processed, during the build, so visitors are not exposed. The proposed fix is
 a downgrade to Astro 5; wait for an Astro update instead.
 
-## Open point: `cf` or Wrangler
+## Wrangler, not `cf`
 
-Cloudflare's documentation now recommends its new `cf` CLI for new projects. The dry run used Wrangler 4.177. Choose in
-phase 9, because it does not affect the site itself.
+Cloudflare recommends its new `cf` CLI for new projects. This site uses Wrangler: it is what Cloudflare's own Git builds run
+by default, one small file is enough, and `cf` adds typed settings for code that this site does not have. Wrangler is pinned in
+`package.json`, because Cloudflare uses that version.
 
 ## Content provider
 

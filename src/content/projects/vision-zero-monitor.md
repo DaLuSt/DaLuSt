@@ -29,6 +29,11 @@ The European Union wants to halve road deaths and serious injuries between 2020 
 by 2050. Whether that is working is hard to see. The figures are at Eurostat, the laws in EUR-Lex, and the commitments in
 separate policy documents.
 
+## Why I started it
+
+A target only means something if you can see how far away it is. I wanted one page where the figures, the laws and the
+promises stand next to each other, so that anyone can check the progress for themselves.
+
 ## What it does
 
 Vision Zero Monitor brings the three together. It follows road deaths in the EU Member States and four neighbouring countries,
@@ -47,3 +52,8 @@ figures.
 
 The site is live and has numbered releases that are archived on Zenodo with a
 [DOI](https://doi.org/10.5281/zenodo.23437733), so that others can cite it. Serious injuries are not covered yet.
+
+## What I learned
+
+**We are moving in the right direction, but we have to work harder.** In 2024, 12% fewer people died on EU roads than in 2019.
+The goal for 2030 is 50% fewer. The line goes down, but not steeply enough.
