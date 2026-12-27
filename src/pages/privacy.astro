@@ -1,0 +1,58 @@
+---
+import { site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Privacy" description="What dalust.me measures about visits, which cookie it can set, and what it does not do.">
+  <div class="wrap pt-10 md:pt-16">
+    <h1 class="text-[clamp(2.6rem,7vw,5.4rem)] leading-none tracking-[-0.045em]">Privacy</h1>
+    <p class="mt-6 max-w-[38rem] text-lg md:text-xl">
+      I want to know whether this site is useful, not who you are. There are no advertisements, accounts or forms here.
+    </p>
+  </div>
+
+  <div class="wrap grid gap-12 pt-16">
+    <section class="grid gap-3 md:grid-cols-[4fr_8fr] md:gap-10">
+      <h2 class="text-2xl">Statistics</h2>
+      <div class="grid max-w-[40rem] gap-4">
+        <p>
+          Cloudflare Web Analytics counts visits. It shows me which pages are read, how fast they load, which site a visitor
+          came from, and the country, browser, operating system and type of device.
+        </p>
+        <p>
+          According to Cloudflare it <a class="underline hover:text-accent" href="https://www.cloudflare.com/web-analytics/"
+            >uses no cookies and does not recognise individual visitors</a
+          >.
+        </p>
+      </div>
+    </section>
+    <section class="grid gap-3 md:grid-cols-[4fr_8fr] md:gap-10">
+      <h2 class="text-2xl">Security</h2>
+      <div class="grid max-w-[40rem] gap-4">
+        <p>
+          Cloudflare also delivers this site, so it processes technical data such as your IP address. It checks whether a visit
+          comes from a person or a program, and can store the result in a cookie named <code>cf_clearance</code>, for up to a
+          year.
+        </p>
+        <p>
+          More about this: <a
+            class="underline hover:text-accent"
+            href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+            >Cloudflare’s cookies</a
+          > and <a class="underline hover:text-accent" href="https://www.cloudflare.com/privacypolicy/">its privacy policy</a>.
+        </p>
+      </div>
+    </section>
+    <section class="grid gap-3 md:grid-cols-[4fr_8fr] md:gap-10">
+      <h2 class="text-2xl">Your settings</h2>
+      <p class="max-w-[40rem]">If you choose the light or dark theme, your browser remembers it. That choice is not sent to me.</p>
+    </section>
+    <section class="grid gap-3 md:grid-cols-[4fr_8fr] md:gap-10">
+      <h2 class="text-2xl">Questions</h2>
+      <p class="max-w-[40rem]">
+        Email me at <a class="underline hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </section>
+    <p class="text-soft">Last changed on 27 December 2026.</p>
+  </div>
+</BaseLayout>

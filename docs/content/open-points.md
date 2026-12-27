@@ -5,6 +5,7 @@ Version 2026-12-27.
 ## Decided
 
 - Skills on the site come from Daan's earlier profile README, at Daan's request.
+- Visitor statistics through Cloudflare Web Analytics stay on, with a privacy page (2026-12-27).
 - Employers are named on the site, dates are not (2026-12-27).
 - The timeline shows relevant roles and completed degrees only (2026-12-27).
 - Skills gained in training are listed as skills, without naming the course. The data science tools stay (2026-12-27).
@@ -20,7 +21,7 @@ Version 2026-12-27.
 | What | For |
 |---|---|
 | Photo, optional | About |
-| A first article | Insights |
+| Approval of the first article; the draft is kept outside this public repository | Insights |
 
 ## To align later
 
