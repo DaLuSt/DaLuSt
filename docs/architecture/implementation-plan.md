@@ -10,7 +10,7 @@ phase 7 finished; phase 9 finished, the site is on
 | 1 Discovery | [Profile](../content/professional-profile.md) and [open points](../content/open-points.md). Notes that are not for the public stay outside this repository | Main facts confirmed; LinkedIn export follows later |
 | 2 Design | [Proposal](../design-system/design-proposal.md) and homepage concept | Approved |
 | 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
-| 4 Core pages | Home, About, Expertise, Experience, Contact | Approved text, photo (optional) |
+| 4 Core pages | Home with About and Contact; a page for experience and skills | Earlier roles, photo (optional) |
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
 | 6 Insights | Overview, article page, tags, RSS | A first article; schema follows in this phase |
 | 7 Profile README | Shorter README with projects and brand | Done |

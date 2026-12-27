@@ -17,8 +17,8 @@ export const socialLinks = [
 /** Only destinations that exist. Insights follows with the first article. */
 export const navigation = [
   { label: 'Projects', href: '/projects/' },
-  { label: 'Expertise', href: '/#expertise' },
-  { label: 'Experience', href: '/#experience' },
+  { label: 'Experience', href: '/experience/' },
+  { label: 'Skills', href: '/experience/#skills' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ] as const;

@@ -7,7 +7,9 @@ import { isPublic } from '../../schemas/publication';
 import { relatedProjects } from './related';
 
 export type Project = CollectionEntry<'projects'>['data'] & { slug: string };
-export type Experience = CollectionEntry<'experience'>['data'] & { slug: string };
+type WithProjects<Data> = Omit<Data, 'projects'> & { slug: string; projects: Project[] };
+export type Experience = WithProjects<CollectionEntry<'experience'>['data']>;
+export type SkillGroup = WithProjects<CollectionEntry<'skills'>['data']>;
 
 const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;
 
@@ -32,7 +34,25 @@ export async function getProjectPages() {
   );
 }
 
+/** Finds projects by file name. Hidden projects are left out; a name that does not exist stops the build. */
+async function projectFinder() {
+  const existing = new Set((await getCollection('projects')).map(({ id }) => id));
+  const visible = await getProjects();
+  return (slugs: string[], owner: string) =>
+    slugs.flatMap((slug) => {
+      if (!existing.has(slug)) throw new Error(`${owner} refers to the project "${slug}", which does not exist`);
+      return visible.filter((project) => project.slug === slug);
+    });
+}
+
 export async function getExperience(): Promise<Experience[]> {
   const entries = await getCollection('experience', ({ data }) => isPublic(data));
-  return entries.map(({ id, data }) => ({ ...data, slug: id })).sort(byOrder);
+  const find = await projectFinder();
+  return entries.map(({ id, data }) => ({ ...data, slug: id, projects: find(data.projects, id) })).sort(byOrder);
+}
+
+export async function getSkills(): Promise<SkillGroup[]> {
+  const entries = await getCollection('skills', ({ data }) => isPublic(data));
+  const find = await projectFinder();
+  return entries.map(({ id, data }) => ({ ...data, slug: id, projects: find(data.projects, id) })).sort(byOrder);
 }

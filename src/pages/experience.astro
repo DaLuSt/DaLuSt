@@ -1,0 +1,83 @@
+---
+import Timeline from '../components/experience/Timeline.astro';
+import { socialLinks } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getExperience, getSkills } from '../services/content';
+
+const experience = await getExperience();
+const groups = await getSkills();
+const skills = groups.filter(({ kind }) => kind === 'skill');
+const tools = groups.filter(({ kind }) => kind === 'tool');
+---
+
+<BaseLayout
+  title="Experience and skills"
+  description="Daan Steur’s route from the life sciences to data architecture, with skills in architecture, governance and analytics."
+>
+  <div class="wrap pt-10 md:pt-16">
+    <h1 class="text-[clamp(2.6rem,7vw,5.4rem)] leading-none tracking-[-0.045em]">Experience and skills</h1>
+    <p class="mt-6 max-w-[38rem] text-lg md:text-xl">
+      From the life sciences to data architecture. I enjoy turning complex problems in organisations into models,
+      architectures, decision frameworks and working prototypes.
+    </p>
+  </div>
+
+  <section class="wrap grid gap-10 pt-20 md:grid-cols-[4fr_8fr]" id="timeline">
+    <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Timeline</h2>
+    <div>
+      <Timeline entries={experience} />
+      <p class="mt-10">
+        <a class="underline hover:text-accent" href={socialLinks[0].href}>Employers and dates are on LinkedIn</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section-gap" id="skills">
+    <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Skills</h2>
+    <ul class="mt-10">
+      {
+        skills.map(({ title, items, projects }) => (
+          <li class="grid gap-x-10 gap-y-3 border-t-2 border-rule py-7 md:grid-cols-[4fr_8fr]">
+            <h3 class="text-2xl">{title}</h3>
+            <div>
+              <ul class="grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              {projects.length > 0 && (
+                <p class="mt-4 text-soft">
+                  {projects.length > 1 ? 'Related projects: ' : 'Related project: '}
+                  {projects.map((project, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a class="underline hover:text-accent" href={`/projects/${project.slug}/`}>
+                        {project.title}
+                      </a>
+                    </>
+                  ))}
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    tools.length > 0 && (
+      <section class="wrap section-gap grid gap-10 md:grid-cols-[4fr_8fr]" id="tools">
+        <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Tools</h2>
+        <dl class="grid gap-6">
+          {tools.map(({ title, items }) => (
+            <div>
+              <dt class="font-bold">{title}</dt>
+              <dd class="text-soft">{items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+</BaseLayout>
