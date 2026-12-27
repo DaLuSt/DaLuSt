@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Flow from '../../components/projects/Flow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjectPages } from '../../services/content';
+
+export async function getStaticPaths() {
+  const pages = await getProjectPages();
+  return pages.map((page) => ({ params: { slug: page.project.slug }, props: page }));
+}
+
+const { project, Content, related } = Astro.props;
+---
+
+<BaseLayout title={project.title} description={project.description}>
+  <article>
+    <header class="wrap pt-10 md:pt-16">
+      <p><a class="underline hover:text-accent" href="/projects/">Projects</a></p>
+      <h1 class="mt-4 max-w-[16ch] text-[clamp(2.5rem,6.4vw,5rem)] leading-none tracking-[-0.045em]">{project.title}</h1>
+      <p class="mt-6 max-w-[26ch] font-serif text-[clamp(1.5rem,2.8vw,2.2rem)] leading-tight text-accent">{project.question}</p>
+      <ul class="mt-8 flex flex-wrap gap-3 font-semibold">
+        {
+          project.demo && (
+            <li>
+              <a class="inline-block rounded-[3px] border border-text bg-text px-4 py-2 text-bg no-underline hover:underline" href={project.demo}>
+                Open {project.title}
+              </a>
+            </li>
+          )
+        }
+        {
+          project.repository && (
+            <li>
+              <a class="inline-block rounded-[3px] border border-soft px-4 py-2 no-underline hover:bg-surface" href={project.repository}>
+                View source code
+              </a>
+            </li>
+          )
+        }
+      </ul>
+      {
+        project.cover && (
+          <Image
+            class="mt-12 h-auto w-full border border-rule"
+            src={project.cover}
+            alt={project.coverAlt ?? ''}
+            widths={[480, 800, 1200, 1800, 2560]}
+            sizes="(width >= 77.5rem) 72rem, 100vw"
+            loading="eager"
+          />
+        )
+      }
+    </header>
+
+    <div class="wrap grid gap-12 pt-16 md:grid-cols-[8fr_4fr] md:gap-20 md:pt-20">
+      <div class="prose"><Content /></div>
+      <dl class="grid content-start gap-6 border-t-2 border-rule pt-6 md:order-none">
+        {
+          [
+            ['Role', `${project.role}, with AI coding agents`],
+            ['Built with', project.technologies.join(', ')],
+            ['Subjects', project.categories.join(', ')],
+          ].map(([term, detail]) => (
+            <div>
+              <dt class="font-bold">{term}</dt>
+              <dd class="text-soft">{detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    {
+      project.flow && (
+        <div class="wrap section-gap">
+          <Flow flow={project.flow} />
+        </div>
+      )
+    }
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="wrap section-gap">
+        <h2 class="text-3xl">Related projects</h2>
+        <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
+          {related.map((other) => (
+            <li class="border-t-2 border-rule py-6">
+              <a class="text-xl font-bold tracking-tight no-underline hover:underline" href={`/projects/${other.slug}/`}>
+                {other.title}
+              </a>
+              <p class="mt-1 font-serif text-lg text-accent">{other.question}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

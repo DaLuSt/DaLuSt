@@ -9,6 +9,39 @@ status: published
 visibility: public
 featured: true
 order: 4
+cover: ./images/architecture-knowledge-graph.png
+coverAlt: Homepage of the Architecture Knowledge Graph, with a drawing of connected concepts, patterns and principles
 demo: https://archknowledge.github.io/
 repository: https://github.com/ArchKnowledge/Architecture-Knowledge-Graph
+flow:
+  title: From situation to reasoned advice
+  steps:
+    - { title: Ask, text: You name a decision and describe your situation. }
+    - { title: Reason, text: Decision trees and rules are applied to your facts. }
+    - { title: Advise, text: "Options are ranked, with reasons, downsides and level of trust." }
+    - { title: Decide, text: The choice stays with you. A draft decision record helps to write it down. }
+  fallback: "If a fact is missing, it asks the next question, or shows under which answers each option holds."
 ---
+
+## The problem
+
+Architecture knowledge is spread over documents, diagrams, standards and people's heads. That makes it hard to find, and
+harder to see why something was advised and whether the reason still applies.
+
+## What it does
+
+Each concept, pattern, principle, decision or standard is one object with a fixed identity and typed links to others. Because
+decision trees and scoring models are data as well, a program can walk through them and explain its answer. The graph can be
+used on the website, from the command line, or by an AI assistant through a local server.
+
+## Choices that shaped it
+
+- **People approve, AI does not.** AI may draft and link objects. Approval needs a record of who decided what.
+- **Trust is visible.** Every object shows its status, confidence and sources.
+- **No source is better than an invented one.** The source list stays empty until a source has been checked.
+- **Advice shows its reasons,** and which of your answers would change it.
+
+## Where it stands
+
+This is an early preview. The content was written with AI assistance and is still a draft: use it for ideas and discussion,
+not as an authority. Checking sources and getting the first reviews by people comes next.

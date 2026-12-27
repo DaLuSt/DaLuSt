@@ -1,15 +1,15 @@
 # Implementation plan
 
-Status: phase 3 finished on 2026-12-27. Each phase ends with a working build and a short report.
+Status: phases 3 and 5 finished on 2026-12-27; phase 4 partly, as sections of the homepage. Each phase ends with a working build and a short report.
 
 | Phase | Result | Needs from Daan |
 |---|---|---|
 | 0 Inspection | [Assessment](repository-assessment.md) | Done |
-| 1 Discovery | Internal profile, project inventory and source register, kept outside this repository | Main facts confirmed; LinkedIn export follows later |
+| 1 Discovery | [Profile](../content/professional-profile.md) and [open points](../content/open-points.md). Notes that are not for the public stay outside this repository | Main facts confirmed; LinkedIn export follows later |
 | 2 Design | [Proposal](../design-system/design-proposal.md) and homepage concept | Approved |
 | 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
 | 4 Core pages | Home, About, Expertise, Experience, Contact | Approved text, photo (optional) |
-| 5 Portfolio | Overview, filters, four project pages, diagrams | Approval per project |
+| 5 Portfolio | Overview, filter, four project pages, diagrams | Done. Reading the texts; why each project started and lessons learned |
 | 6 Insights | Overview, article page, tags, RSS | A first article; schema follows in this phase |
 | 7 Profile README | Shorter README with projects and brand | Approval; visible as soon as it is merged |
 | 8 Quality | Full test round | None |

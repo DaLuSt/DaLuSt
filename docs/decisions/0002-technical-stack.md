@@ -12,7 +12,7 @@ Status: accepted and implemented in phase 3, 2026-12-27
 | Content | Astro content collections with Zod, Markdown | Validated at build time. MDX follows when a page needs it |
 | Icons | `@lucide/astro`, when the first icon is needed | Inline SVG, only what is used |
 | Fonts | Self-hosted through Fontsource | No request to a font service |
-| Diagrams | Rendered to SVG at build time | Mermaid in the browser would be the heaviest script on the site |
+| Diagrams | Steps in the project file, drawn with HTML and CSS | Readable for screen readers and on a phone, no script. Mermaid only if a diagram needs more |
 | Hosting | Cloudflare Workers static assets, **without** the Astro adapter | The adapter is only needed for on-demand rendering |
 | Node | 22.23.4 or later | Minimum for Astro 7.5 |
 
@@ -22,7 +22,7 @@ No database, CMS, analytics or contact form in the first release.
 
 A minimal project with Astro 7.5.3, MDX, sitemap, Tailwind 4.3.5, Lucide and TypeScript 6.0.3 was installed outside this
 repository. `astro check` gave no errors, `astro build` succeeded, a draft entry did not reach `dist/`, and
-`wrangler deploy --dry-run` accepted a static configuration. Nothing was deployed. Diagram rendering was not tested.
+`wrangler deploy --dry-run` accepted a static configuration. Nothing was deployed.
 
 ## Known advisories
 

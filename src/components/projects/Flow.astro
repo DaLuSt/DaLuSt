@@ -1,0 +1,82 @@
+---
+/** A process as an ordered list, drawn as one line. Readable without the drawing. */
+import type { Project } from '../../services/content';
+
+interface Props {
+  flow: NonNullable<Project['flow']>;
+}
+
+const { title, steps, fallback } = Astro.props.flow;
+---
+
+<figure class="flow" style={`--steps: ${steps.length}`}>
+  <figcaption class="text-xl font-bold tracking-tight">{title}</figcaption>
+  <ol>
+    {
+      steps.map((step) => (
+        <li>
+          <strong>{step.title}</strong>
+          <span class="text-soft">{step.text}</span>
+        </li>
+      ))
+    }
+  </ol>
+  {fallback && <p class="fallback">{fallback}</p>}
+</figure>
+
+<style>
+  ol {
+    margin-top: 1.75rem;
+    display: grid;
+  }
+  li {
+    position: relative;
+    padding: 0 0 1.75rem 1.75rem;
+    border-left: 2px solid var(--line-1);
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    left: -8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--line-1);
+    background: var(--color-bg);
+  }
+  li:last-child::before {
+    background: var(--line-1);
+  }
+  li strong,
+  li span {
+    display: block;
+  }
+  .fallback {
+    margin-top: 1.75rem;
+    padding-left: 1.75rem;
+    border-left: 2px dashed var(--line-4);
+  }
+  @media (width >= 60rem) {
+    ol {
+      grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    }
+    li,
+    li:last-child {
+      padding: 1.75rem 1.75rem 0 0;
+      border-left: 0;
+      border-top: 2px solid var(--line-1);
+    }
+    li:last-child {
+      border-image: linear-gradient(to right, var(--line-1) 7px, transparent 7px) 1;
+      padding-right: 0;
+    }
+    li::before {
+      top: -8px;
+      left: 0;
+    }
+  }
+</style>

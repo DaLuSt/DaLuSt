@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/does-not-exist'];
+const pages = ['/', '/projects/', '/projects/vision-zero-monitor/', '/projects/architecture-knowledge-graph/', '/does-not-exist'];
 const widths = [390, 768, 1440];
 
 for (const path of pages) {
@@ -19,15 +19,65 @@ for (const path of pages) {
   }
 }
 
-test('every internal link has a target', async ({ page, request }) => {
-  await page.goto('/');
-  const links = await page.locator('a[href^="/"], a[href^="#"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
-  expect(links.length).toBeGreaterThan(5);
-  for (const link of new Set(links)) {
-    const [path, hash] = link.split('#');
-    if (path) expect((await request.get(path)).status(), link).toBe(200);
-    if (hash) await expect(page.locator(`[id="${hash}"]`), link).toHaveCount(1);
+test('every internal link on every page has a target', async ({ page, request }) => {
+  const queue = ['/'];
+  const seen = new Set<string>(queue);
+  for (let path = queue.shift(); path; path = queue.shift()) {
+    await page.goto(path);
+    const links = await page.locator('a[href^="/"], a[href^="#"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+    for (const link of new Set(links)) {
+      const [target, hash] = link.split('#');
+      if (target && !seen.has(target)) {
+        expect((await request.get(target)).status(), `${link} on ${path}`).toBe(200);
+        seen.add(target);
+        queue.push(target);
+      }
+      if (hash && (!target || target === path)) await expect(page.locator(`[id="${hash}"]`), `${link} on ${path}`).toHaveCount(1);
+    }
   }
+  expect(seen.size).toBeGreaterThanOrEqual(6);
+});
+
+test('every page has its own title and description', async ({ page }) => {
+  await page.goto('/projects/');
+  const projects = await page.locator('[data-project-list] h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+  const titles = new Set<string>();
+  const descriptions = new Set<string | null>();
+  const paths = ['/', '/projects/', ...projects];
+  for (const path of paths) {
+    await page.goto(path);
+    titles.add(await page.title());
+    descriptions.add(await page.locator('meta[name="description"]').getAttribute('content'));
+    await expect(page.locator('h1')).toHaveCount(1);
+  }
+  expect(titles.size).toBe(paths.length);
+  expect(descriptions.size).toBe(paths.length);
+});
+
+test('every project image loads when the visitor scrolls to it', async ({ page }) => {
+  await page.goto('/projects/');
+  const images = page.locator('main img');
+  expect(await images.count()).toBeGreaterThan(0);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+test('the category filter shows matching projects and can be undone', async ({ page }) => {
+  await page.goto('/projects/');
+  const items = page.locator('[data-project-list] > li');
+  const total = await items.count();
+  const button = page.getByRole('button', { name: 'Regulation' });
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  const shown = await items.filter({ visible: true }).evaluateAll((all) => all.map((item) => JSON.parse((item as HTMLElement).dataset['categories']!)));
+  expect(shown.length).toBeGreaterThan(0);
+  expect(shown.length).toBeLessThan(total);
+  for (const categories of shown) expect(categories).toContain('Regulation');
+  await expect(page.getByRole('status')).toHaveText(`${shown.length} of ${total} projects shown`);
+  await page.getByRole('button', { name: 'All' }).click();
+  await expect(items.filter({ visible: true })).toHaveCount(total);
 });
 
 test('the theme follows the system until the visitor chooses, and the choice is kept', async ({ page }) => {
@@ -73,6 +123,9 @@ test('the page works without JavaScript', async ({ browser }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Turning Complexity into Clarity.');
   await expect(page.locator('#theme-toggle')).toBeHidden();
+  await page.goto('/projects/');
+  await expect(page.locator('#category-filter')).toBeHidden();
+  await expect(page.locator('[data-project-list] > li').first()).toBeVisible();
   await context.close();
 });
 

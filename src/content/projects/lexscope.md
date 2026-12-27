@@ -9,6 +9,39 @@ status: published
 visibility: public
 featured: true
 order: 3
+cover: ./images/lexscope.png
+coverAlt: English dashboard of LexScope, with a search field and the number of dossiers per stage
 demo: https://dalust.github.io/LexScope/en/
 repository: https://github.com/DaLuSt/LexScope
+flow:
+  title: Every night, from four sources to one overview
+  steps:
+    - { title: Fetch, text: "Dutch parliament, Bulletin of Acts and Decrees, Dutch legislation database and the EU Publications Office." }
+    - { title: Combine, text: "Records about the same law become one dossier with a timeline." }
+    - { title: Compare, text: Rules check each dossier and the difference with the day before. }
+    - { title: Publish, text: "The website, feeds and open data files are renewed." }
+  fallback: "If one source fails or looks wrong, its previous data stay in use and the others go on."
 ---
+
+## The problem
+
+A new rule passes many hands before it applies: a proposal, parliament, publication, entry into force and, for European
+directives, transposition into national law. Each step is published in a different place, with its own numbers.
+
+## What it does
+
+LexScope follows Dutch and European legislation as dossiers. Each dossier has a status, a timeline and links to the official
+documents. You can search, filter by sector, and subscribe to a feed. The site is available in Dutch and English.
+
+## Choices that shaped it
+
+- **Status follows from events.** A law is "in force" only if a publication and a date support it.
+- **Suspicious change is held back.** If too many dossiers change at once, the new data are not published until the cause is
+  clear.
+- **Failures are visible.** The site shows the state of every source, and opens an issue when something breaks.
+- **Limits are written down.** What is missing or uncertain has its own page in the documentation.
+
+## Where it stands
+
+The first version went live in December 2026 and is still being built. LexScope is not an official publication and gives no
+legal advice.

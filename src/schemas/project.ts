@@ -19,6 +19,13 @@ export const projectSchema = <Image extends z.ZodType>(image: Image) =>
       publishedAt: z.coerce.date().optional(),
       cover: image.optional(),
       coverAlt: z.string().min(1).optional(),
+      flow: z
+        .strictObject({
+          title: z.string().min(1),
+          steps: z.array(z.strictObject({ title: z.string().min(1), text: z.string().min(1) })).min(2).max(5),
+          fallback: z.string().min(1).optional().describe('What happens when a step cannot be completed'),
+        })
+        .optional(),
       demo: httpsUrl.optional(),
       repository: httpsUrl.optional(),
     })

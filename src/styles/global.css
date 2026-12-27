@@ -93,3 +93,34 @@
 @utility section-gap {
   padding-top: clamp(4.5rem, 9vw, 8rem);
 }
+
+/* Text from Markdown, which has no classes of its own. */
+@layer components {
+  .prose {
+    max-width: 42rem;
+  }
+  .prose h2 {
+    font-size: 1.75rem;
+    margin: 2.75rem 0 0.75rem;
+  }
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+  .prose p + p {
+    margin-top: 1rem;
+  }
+  .prose ul {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .prose li {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--color-rule);
+  }
+  .prose a {
+    text-decoration-line: underline;
+  }
+  .prose a:hover {
+    color: var(--color-accent);
+  }
+}

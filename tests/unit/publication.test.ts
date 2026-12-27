@@ -36,6 +36,9 @@ it('leaves no trace of draft, archived or private content', () => {
   expect(output).not.toMatch(/SECRET-/);
   expect(output).not.toMatch(/hidden-(draft|archived|private)/);
 });
+it('makes a page for the public project only', () => {
+  expect(readdirSync(join(dist, 'projects')).sort()).toEqual(['index.html', 'visible']);
+});
 it('draws one line per public featured project', () => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   // Once for wide screens and once for narrow ones.
