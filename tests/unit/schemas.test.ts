@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { experienceSchema } from '../../src/schemas/experience';
 import { projectSchema } from '../../src/schemas/project';
 import { isPublic } from '../../src/schemas/publication';
+import { skillSchema } from '../../src/schemas/skill';
 
 const schema = projectSchema(z.string());
 const project = {
@@ -57,5 +58,16 @@ describe('experience schema', () => {
     expect(experienceSchema.safeParse(entry).success).toBe(true);
     expect(experienceSchema.safeParse({ ...entry, organization: 'B' }).success).toBe(false);
     expect(experienceSchema.safeParse({ ...entry, startDate: '2020-01-01' }).success).toBe(false);
+  });
+});
+
+describe('skill schema', () => {
+  const group = { title: 'A', kind: 'skill', items: ['B'], status: 'published', visibility: 'public', order: 1 };
+  it('accepts a group without projects', () => {
+    expect(skillSchema.parse(group).projects).toEqual([]);
+  });
+  it('needs at least one item and has no room for a level', () => {
+    expect(skillSchema.safeParse({ ...group, items: [] }).success).toBe(false);
+    expect(skillSchema.safeParse({ ...group, level: 5 }).success).toBe(false);
   });
 });

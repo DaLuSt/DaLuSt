@@ -4,6 +4,7 @@ Version 2026-12-27.
 
 ## Decided
 
+- Skills on the site come from Daan's earlier profile README, at Daan's request.
 - Design approved. Name, title and contact details as in the [profile](professional-profile.md).
 - The text "I built and maintain them with AI coding agents" is correct.
 - The Architecture Knowledge Graph is featured from the start. Daan will improve it soon.
@@ -15,6 +16,7 @@ Version 2026-12-27.
 
 | What | For |
 |---|---|
+| Earlier roles, for example from the LinkedIn export or PDF profile | Timeline |
 | LinkedIn export or PDF profile | Checking that the site and LinkedIn agree |
 | Photo, optional | About |
 | A first article | Insights |

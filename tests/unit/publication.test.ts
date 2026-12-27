@@ -31,6 +31,7 @@ afterAll(() => rmSync(work, { recursive: true, force: true }));
 it('publishes public content', () => {
   expect(output).toContain('VISIBLE-PROJECT');
   expect(output).toContain('VISIBLE-JOB');
+  expect(output).toContain('VISIBLE-SKILLS');
 });
 it('leaves no trace of draft, archived or private content', () => {
   expect(output).not.toMatch(/SECRET-/);
@@ -38,6 +39,10 @@ it('leaves no trace of draft, archived or private content', () => {
 });
 it('makes a page for the public project only', () => {
   expect(readdirSync(join(dist, 'projects')).sort()).toEqual(['index.html', 'visible']);
+});
+it('links experience and skills to public projects only', () => {
+  const html = readFileSync(join(dist, 'experience', 'index.html'), 'utf8');
+  expect([...html.matchAll(/href="(\/projects\/[^"]+)"/g)].map(([, href]) => href)).toEqual(['/projects/visible/', '/projects/visible/']);
 });
 it('draws one line per public featured project', () => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');

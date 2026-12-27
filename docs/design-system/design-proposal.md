@@ -17,7 +17,8 @@ A node graph would be the obvious picture, but the Architecture Knowledge Graph 
 
 - Left-aligned, on twelve columns, with deliberate asymmetry. Text lines stay under about 70 characters.
 - Projects are rows with a question first, not a grid of cards. One project gets a real screenshot.
-- Expertise is shown as the chain from strategy to value that is already in the profile README, not as a list of skills.
+- The homepage shows expertise as the chain from strategy to value. The page Experience and skills has the full list, without
+  ratings, and links to related projects.
 - One dark band per page at most, for the question that drives the work.
 
 ## Typography
