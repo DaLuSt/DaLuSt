@@ -1,5 +1,19 @@
 @import 'tailwindcss';
 
+/* Only the Latin files. The stylesheets of these packages also make browsers fetch other scripts, for the space character. */
+@font-face {
+  font-family: 'Manrope Variable';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2');
+}
+
 /* Every colour is defined here once, as a light and a dark value. Contrast: docs/design-system/design-proposal.md */
 @theme {
   --font-sans: 'Manrope Variable', system-ui, sans-serif;

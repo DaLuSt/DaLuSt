@@ -59,6 +59,14 @@ test('each featured project has one line, one label and one entry', async ({ pag
   await expect(page.locator('#projects article')).toHaveCount(count);
 });
 
+test('loads two font files, and nothing from other sites', async ({ page, baseURL }) => {
+  const urls: string[] = [];
+  page.on('request', (request) => urls.push(request.url()));
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(urls.filter((url) => url.endsWith('.woff2'))).toHaveLength(2);
+  expect(urls.filter((url) => !url.startsWith(baseURL!))).toEqual([]);
+});
+
 test('the page works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
