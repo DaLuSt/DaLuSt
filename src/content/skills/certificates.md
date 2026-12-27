@@ -6,5 +6,5 @@ items:
   - Data Management Fundamentals
 status: published
 visibility: public
-order: 11
+order: 12
 ---

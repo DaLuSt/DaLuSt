@@ -9,5 +9,5 @@ items:
   - Automated sample processing
 status: published
 visibility: public
-order: 7
+order: 8
 ---

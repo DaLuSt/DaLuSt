@@ -6,6 +6,8 @@ Version 2026-12-27.
 
 - Skills on the site come from Daan's earlier profile README, at Daan's request.
 - Employers are named on the site, dates are not (2026-12-27).
+- The timeline shows relevant roles and completed degrees only (2026-12-27).
+- Skills gained in training are listed as skills, without naming the course. The data science tools stay (2026-12-27).
 - Design approved. Name, title and contact details as in the [profile](professional-profile.md).
 - The text "I built and maintain them with AI coding agents" is correct.
 - The Architecture Knowledge Graph is featured from the start. Daan will improve it soon.
