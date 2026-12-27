@@ -3,14 +3,16 @@
 Checked against Cloudflare's documentation on 2026-12-27. The site is a folder of static files, served by a Worker without
 code of its own. The settings are in `wrangler.jsonc`, response headers in `public/_headers`.
 
-| Stage | Address | Search engines |
+| Build of | Address | Search engines |
 |---|---|---|
-| Test (now) | `dalust.<account>.workers.dev` | Kept out |
-| Live, after approval | dalust.me | Allowed |
+| `main` | dalust.me | Allowed |
+| Other branches | `workers.dev` preview | Kept out |
+
+Daan approved going live on 2026-12-27.
 
 ## 1. Connect the repository, once
 
-First merge the website into `main`: Cloudflare builds that branch. Then, in the Cloudflare dashboard:
+The first build puts the site online at once. In the Cloudflare dashboard:
 
 1. **Workers & Pages** > **Create application** > **GitHub**.
 2. Give Cloudflare access to this repository only, and select it.
@@ -33,23 +35,9 @@ address. These addresses are public for anyone who has the link.
 Not tested yet: the documentation does not say whether `wrangler preview` (open beta) accepts a site without code. If preview
 builds fail, switch them off; the build of `main` does not depend on them.
 
-## 2. Go live, only after Daan's approval
+## 2. Check after the first build
 
-In `wrangler.jsonc`, replace `"workers_dev": true` with:
-
-```jsonc
-"routes": [{ "pattern": "dalust.me", "custom_domain": true }],
-"workers_dev": false,
-"preview_urls": true,
-```
-
-In `astro.config.ts`, give only the build of `main` the real address, so that previews stay out of search engines:
-
-```ts
-const site = process.env.SITE_URL || (process.env.WORKERS_CI_BRANCH === 'main' ? 'https://dalust.me' : undefined);
-```
-
-Cloudflare makes the DNS record and the certificate itself. Afterwards, check:
+`wrangler.jsonc` names the domain, and Cloudflare makes the DNS record and the certificate itself. Then check:
 
 - `https://dalust.me/` opens, and `/robots.txt` allows search engines and names the sitemap;
 - an unknown address shows the 404 page;
