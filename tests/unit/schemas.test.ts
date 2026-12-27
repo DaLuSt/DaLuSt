@@ -53,10 +53,10 @@ describe('project schema', () => {
 });
 
 describe('experience schema', () => {
-  it('has no room for employers or dates', () => {
+  it('accepts an employer, but no dates', () => {
     const entry = { title: 'A', kind: 'work', status: 'published', visibility: 'public', order: 1 };
     expect(experienceSchema.safeParse(entry).success).toBe(true);
-    expect(experienceSchema.safeParse({ ...entry, organization: 'B' }).success).toBe(false);
+    expect(experienceSchema.safeParse({ ...entry, organisation: 'B' }).success).toBe(true);
     expect(experienceSchema.safeParse({ ...entry, startDate: '2020-01-01' }).success).toBe(false);
   });
 });

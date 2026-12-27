@@ -8,8 +8,9 @@ read by anyone.
 | Fact | Basis |
 |---|---|
 | Name in public: Daan Steur | Daan |
-| Data Architect in the mobility sector. No employer or dates; those are on LinkedIn | Daan |
+| Data Architect at RDW, in the mobility sector. The site names employers, without dates | Daan, LinkedIn |
 | MSc Data Science for Life Sciences | Daan |
+| Earlier roles, education, certificates and languages: `src/content/experience/` and `src/content/skills/` | LinkedIn profile, supplied by Daan on 2026-12-27 |
 | Background in biomedical, biotechnological and health sciences | GitHub profile |
 | Contact: DaLuSt1997@proton.me, [LinkedIn](https://www.linkedin.com/in/daansteur/), [GitHub](https://github.com/DaLuSt) | Daan |
 

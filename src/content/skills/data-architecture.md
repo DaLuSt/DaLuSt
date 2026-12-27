@@ -5,6 +5,7 @@ items:
   - Enterprise data architecture
   - Information architecture
   - Conceptual, logical and physical data modelling
+  - Data Vault modelling
   - Semantic data architecture
   - Data integration
   - Data platforms
