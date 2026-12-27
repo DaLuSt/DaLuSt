@@ -16,7 +16,9 @@ Status: accepted and implemented in phase 3, 2026-12-27
 | Hosting | Cloudflare Workers static assets, **without** the Astro adapter | The adapter is only needed for on-demand rendering |
 | Node | 22.23.4 or later | Minimum for Astro 7.5 |
 
-No database, CMS, analytics or contact form in the first release.
+No database, CMS or contact form in the first release. Cloudflare Web Analytics is on, by Daan's choice of 2026-12-27.
+Cloudflare adds its script and its bot check to the live site; the repository contains neither. `src/pages/privacy.astro`
+describes both, so change that page when a Cloudflare setting changes.
 
 ## Checked
 
