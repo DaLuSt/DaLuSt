@@ -1,7 +1,7 @@
 # Implementation plan
 
 Status: phases 3 and 5 finished on 2026-12-27; phase 4 partly, as sections of the homepage;
-phase 9 prepared, nothing deployed. Each phase ends with a working build and a short report.
+phase 7 finished; phase 9 approved, waiting for the connection in Cloudflare. Each phase ends with a working build and a short report.
 
 | Phase | Result | Needs from Daan |
 |---|---|---|
@@ -12,9 +12,9 @@ phase 9 prepared, nothing deployed. Each phase ends with a working build and a s
 | 4 Core pages | Home, About, Expertise, Experience, Contact | Approved text, photo (optional) |
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
 | 6 Insights | Overview, article page, tags, RSS | A first article; schema follows in this phase |
-| 7 Profile README | Shorter README with projects and brand | Approval, by merging. Website link follows when the site is live |
+| 7 Profile README | Shorter README with projects and brand | Done. Website link follows when the site is live |
 | 8 Quality | Full test round | None |
-| 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Connecting the repository; approval to go live |
+| 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Connecting the repository |
 | 10 Later | Ideas as GitHub issues | None |
 
 The site gives no employer or dates; it refers to LinkedIn for those. Phase 7 can be
@@ -49,9 +49,9 @@ Automated checks find only part of all accessibility problems, so phase 8 also h
 
 ## Deployment
 
-- A push to `main` updates the public profile README at once. Website work therefore stays on a branch until it is approved.
+- A push to `main` updates the public profile README and the website at once.
 - The snake on the profile is renewed every twelve hours, no longer at every push to `main`.
-- Production deployment stays off until explicit approval.
+- Daan approved production on 2026-12-27. Pull requests are merged once the tests pass, and `main` is what the site shows.
 - The steps are in [deployment](../deployment/cloudflare.md).
 
 ## Risks

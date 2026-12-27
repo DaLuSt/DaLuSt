@@ -6,7 +6,9 @@
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
-  // Test address only. docs/deployment/cloudflare.md has the change that puts the site on its own domain.
-  "workers_dev": true,
+  // Production is served on the domain only. Previews of other branches use workers.dev.
+  "routes": [{ "pattern": "dalust.me", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": true,
   "previews": {}
 }
