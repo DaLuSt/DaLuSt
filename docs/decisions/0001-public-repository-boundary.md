@@ -1,6 +1,6 @@
 # 0001: Nothing private in this repository
 
-Status: proposed, 2026-12-27
+Status: accepted, 2026-12-27. Point 5 is implemented in `tests/unit/publication.test.ts`
 
 ## Context
 

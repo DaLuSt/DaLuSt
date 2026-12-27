@@ -1,22 +1,22 @@
 # Implementation plan
 
-Status: proposed, 2026-12-27. Each phase ends with a working build and a short report.
+Status: phase 3 finished on 2026-12-27. Each phase ends with a working build and a short report.
 
 | Phase | Result | Needs from Daan |
 |---|---|---|
 | 0 Inspection | [Assessment](repository-assessment.md) | Done |
-| 1 Discovery | Internal profile, project inventory and source register, kept outside this repository | Confirmation of open facts, LinkedIn export |
-| 2 Design | [Proposal](../design-system/design-proposal.md) and homepage concept | Approval |
-| 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI | None |
-| 4 Core pages | Home, About, Expertise, Experience, Contact | Approved text, photo (optional), contact address |
+| 1 Discovery | Internal profile, project inventory and source register, kept outside this repository | Main facts confirmed; LinkedIn export follows later |
+| 2 Design | [Proposal](../design-system/design-proposal.md) and homepage concept | Approved |
+| 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
+| 4 Core pages | Home, About, Expertise, Experience, Contact | Approved text, photo (optional) |
 | 5 Portfolio | Overview, filters, four project pages, diagrams | Approval per project |
-| 6 Insights | Overview, article page, tags, RSS | A first article |
+| 6 Insights | Overview, article page, tags, RSS | A first article; schema follows in this phase |
 | 7 Profile README | Shorter README with projects and brand | Approval; visible as soon as it is merged |
 | 8 Quality | Full test round | None |
 | 9 Deployment preparation | Preview, configuration, DNS and rollback notes | Domain, Cloudflare account |
 | 10 Later | Ideas as GitHub issues | None |
 
-Phase 3 can start once the design direction is approved. It does not depend on the open personal facts. Phase 7 can be
+The site gives no employer or dates; it refers to LinkedIn for those. Phase 7 can be
 done before the site is live.
 
 ## Structure
@@ -60,4 +60,4 @@ Automated checks find only part of all accessibility problems, so phase 8 also h
 | Private information in a public repository | [Decision 0001](../decisions/0001-public-repository-boundary.md) |
 | Project numbers go out of date | Leave them out, or show them with a date |
 | Overstated authorship | State the role and the use of AI coding agents on each project page |
-| The preferred domain is taken | Choose another domain before social images and canonical URLs are made |
+| The domain is not registered yet | The address comes from `SITE_URL`. Without it the site asks search engines to stay away |

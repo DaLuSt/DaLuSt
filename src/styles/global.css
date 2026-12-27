@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+/* Every colour is defined here once, as a light and a dark value. Contrast: docs/design-system/design-proposal.md */
+@theme {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+
+  --color-*: initial;
+  --color-bg: light-dark(#f5f3ee, #101b2d);
+  --color-surface: light-dark(#eae6dd, #202a36);
+  --color-text: light-dark(#101b2d, #f5f3ee);
+  --color-soft: light-dark(#566273, #a9b3c1);
+  --color-accent: light-dark(#34588f, #8fb0e3);
+  --color-rule: light-dark(#cfcbc0, #33415a);
+  --color-band: light-dark(#101b2d, #202a36);
+  --color-band-text: #f5f3ee;
+  --color-band-soft: #a9b3c1;
+}
+
+/* Not for text: these are too light on the light background. */
+:root {
+  --line-1: light-dark(#34588f, #8fb0e3);
+  --line-2: #668ccb;
+  --line-3: #8995a5;
+  --line-4: light-dark(#8a5a1c, #c98a3b);
+  --line-5: light-dark(#101b2d, #f5f3ee);
+
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@utility section-gap {
+  padding-top: clamp(4.5rem, 9vw, 8rem);
+}

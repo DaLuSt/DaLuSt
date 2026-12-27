@@ -1,12 +1,15 @@
 # Design proposal
 
-Phase 2, waiting for approval. A homepage concept in HTML accompanies this document.
+Phase 2. Approved by Daan on 2026-12-27 and implemented on the homepage.
 
 ## Idea
 
 The tagline is the design. Four tangled lines cross the opening screen and settle into four ordered ones, each ending at a
 real project. The same colours return as the rules above those projects. This is the only large visual gesture; everything
 else is typography and space.
+
+Each **featured** project gets a line; other projects do not. The drawing is generated from the content and holds at most
+five lines, because more no longer read as order. A sixth featured project appears in the list only.
 
 A node graph would be the obvious picture, but the Architecture Knowledge Graph site already opens with one.
 
@@ -51,5 +54,5 @@ are simply there. No scroll effects.
 
 ## Navigation
 
-Projects, Expertise, Insights, Experience, About, with Contact added; the wordmark leads to Home. Recommendation: show
-Insights only once there is a first article. An empty publication section weakens the rest.
+Projects, Expertise, Insights, Experience, About, with Contact added; the wordmark leads to Home. Insights
+appears once there is a first article. An empty publication section weakens the rest.

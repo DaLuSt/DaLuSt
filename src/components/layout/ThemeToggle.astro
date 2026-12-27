@@ -1,0 +1,31 @@
+<button
+  type="button"
+  id="theme-toggle"
+  hidden
+  class="cursor-pointer rounded-[3px] border border-soft px-3 py-1.5 text-[0.9rem] font-semibold hover:bg-surface"
+>
+  Dark theme
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+
+  const isDark = () => (root.dataset['theme'] ? root.dataset['theme'] === 'dark' : system.matches);
+  const label = () => (button.textContent = isDark() ? 'Light theme' : 'Dark theme');
+
+  button.addEventListener('click', () => {
+    const theme = isDark() ? 'light' : 'dark';
+    root.dataset['theme'] = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Storage can be blocked. The choice then lasts until the next page.
+    }
+    label();
+  });
+  system.addEventListener('change', label);
+  label();
+  button.hidden = false;
+</script>

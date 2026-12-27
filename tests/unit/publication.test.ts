@@ -1,0 +1,47 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+
+/** Builds the site with fixtures and searches every generated file, names included. */
+const work = mkdtempSync(join(tmpdir(), 'dalust-'));
+const dist = join(work, 'dist');
+let output = '';
+let files: string[] = [];
+
+beforeAll(() => {
+  execFileSync('npx', ['astro', 'build', '--outDir', dist], {
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      CONTENT_ROOT: './tests/fixtures/content',
+      ASTRO_CACHE_DIR: join(work, 'cache'),
+      SITE_URL: 'https://example.com',
+    },
+    stdio: 'pipe',
+  });
+  files = readdirSync(dist, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name));
+  output = files.map((file) => `${file}\n${readFileSync(file, 'latin1')}`).join('\n');
+});
+afterAll(() => rmSync(work, { recursive: true, force: true }));
+
+it('publishes public content', () => {
+  expect(output).toContain('VISIBLE-PROJECT');
+  expect(output).toContain('VISIBLE-JOB');
+});
+it('leaves no trace of draft, archived or private content', () => {
+  expect(output).not.toMatch(/SECRET-/);
+  expect(output).not.toMatch(/hidden-(draft|archived|private)/);
+});
+it('draws one line per public featured project', () => {
+  const html = readFileSync(join(dist, 'index.html'), 'utf8');
+  // Once for wide screens and once for narrow ones.
+  expect(html.match(/<path /g)).toHaveLength(2);
+});
+it('adds a canonical URL and a sitemap when the address is known', () => {
+  expect(output).toContain('<link rel="canonical" href="https://example.com/">');
+  expect(files.some((file) => file.endsWith('sitemap-index.xml'))).toBe(true);
+});

@@ -1,0 +1,111 @@
+---
+import type { Project } from '../../services/content';
+import { lane, MAX_STRANDS, NARROW, strandPath, WIDE } from './strands';
+
+interface Props {
+  projects: Project[];
+}
+
+const projects = Astro.props.projects.slice(0, MAX_STRANDS);
+const count = projects.length;
+---
+
+<div class="strands">
+  {
+    [WIDE, NARROW].map((drawing) => (
+      <svg
+        class={drawing === WIDE ? 'wide' : 'narrow'}
+        viewBox={`0 0 ${drawing.width} ${drawing.height}`}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {projects.map((_, i) => (
+          <path d={strandPath(i, count, drawing)} style={`stroke: var(--line-${i + 1})`} />
+        ))}
+      </svg>
+    ))
+  }
+  <ul aria-label="Featured projects">
+    {
+      projects.map((project, i) => (
+        <li style={`--lane: ${lane(i, count) * 100}%; --line: var(--line-${i + 1})`}>
+          <a class="no-underline hover:underline" href={`#${project.slug}`}>
+            {project.title}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .strands {
+    margin-top: 1.5rem;
+  }
+  svg {
+    width: 100%;
+    height: 210px;
+    overflow: visible;
+    animation: reveal 2s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+  path {
+    fill: none;
+    stroke-width: 2.25;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .wide {
+    display: none;
+  }
+  ul {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.125rem;
+  }
+  li {
+    border-left: 4px solid var(--line);
+    padding: 0.45rem 0 0.45rem 0.9rem;
+    font-weight: 600;
+  }
+  @media (width >= 50rem) {
+    .strands {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      height: 340px;
+    }
+    .narrow {
+      display: none;
+    }
+    .wide {
+      display: block;
+      height: 340px;
+    }
+    ul {
+      position: relative;
+      margin: 0;
+      width: 17rem;
+      height: 340px;
+    }
+    li {
+      position: absolute;
+      top: var(--lane);
+      left: 1rem;
+      transform: translateY(-50%);
+      border: 0;
+      padding: 0;
+    }
+  }
+  @keyframes reveal {
+    from {
+      clip-path: inset(-5% 100% -5% -5%);
+    }
+    to {
+      clip-path: inset(-5% 0 -5% -5%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      animation: none;
+    }
+  }
+</style>

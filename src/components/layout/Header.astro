@@ -1,0 +1,22 @@
+---
+import { navigation, site } from '../../config/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="wrap flex flex-wrap items-center gap-x-8 gap-y-2 py-6">
+  <a class="mr-auto text-xl font-extrabold tracking-tight no-underline" href="/">{site.brand}</a>
+  <nav class="order-last w-full md:order-none md:w-auto" aria-label="Main">
+    <ul class="flex flex-wrap gap-x-6">
+      {
+        navigation.map(({ label, href }) => (
+          <li>
+            <a class="inline-block py-1.5 font-medium no-underline hover:underline" href={href}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <ThemeToggle />
+</header>
