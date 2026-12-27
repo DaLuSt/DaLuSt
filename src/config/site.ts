@@ -8,6 +8,14 @@ export const site = {
   email: 'DaLuSt1997@proton.me',
 } as const;
 
+/** Shown with a shared link. Drawn by scripts/share-image.ts. */
+export const shareImage = {
+  path: '/share.png',
+  width: 2400,
+  height: 1260,
+  alt: `${site.tagline} ${site.name}, ${site.jobTitle}. Tangled lines settle into even, parallel lines.`,
+} as const;
+
 /** Only accounts that Daan has confirmed. */
 export const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/daansteur/' },

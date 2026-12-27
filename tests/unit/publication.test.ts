@@ -3,6 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { shareImage } from '../../src/config/site';
 
 /** Builds the site with fixtures and searches every generated file, names included. */
 const work = mkdtempSync(join(tmpdir(), 'dalust-'));
@@ -52,4 +53,12 @@ it('draws one line per public featured project', () => {
 it('adds a canonical URL and a sitemap when the address is known', () => {
   expect(output).toContain('<link rel="canonical" href="https://example.com/">');
   expect(files.some((file) => file.endsWith('sitemap-index.xml'))).toBe(true);
+});
+it('shows the preview image with shared links', () => {
+  for (const page of ['index.html', join('experience', 'index.html'), join('projects', 'visible', 'index.html')]) {
+    expect(readFileSync(join(dist, page), 'utf8')).toContain(`<meta property="og:image" content="https://example.com${shareImage.path}">`);
+  }
+  // A PNG file gives its width and height at these positions.
+  const png = readFileSync(join(dist, shareImage.path));
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([shareImage.width, shareImage.height]);
 });

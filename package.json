@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "share-image": "node scripts/share-image.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
