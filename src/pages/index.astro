@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getExperience, getFeaturedProjects } from '../services/content';
 
 const projects = await getFeaturedProjects();
-const experience = await getExperience();
+const experience = (await getExperience()).filter(({ current }) => current);
 
 const layers = [
   'Business strategy',
@@ -96,10 +96,10 @@ const lineOf = (i: number) => (i < MAX_STRANDS ? `var(--line-${i + 1})` : 'var(-
     <div>
       <ul class="grid gap-6">
         {
-          experience.map(({ title, context }) => (
+          experience.map(({ title, organisation, context }) => (
             <li>
               <h3 class="text-xl tracking-tight">{title}</h3>
-              {context && <p class="text-soft">{context}</p>}
+              {(organisation || context) && <p class="text-soft">{organisation ?? context}</p>}
             </li>
           ))
         }

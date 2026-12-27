@@ -5,9 +5,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getExperience, getSkills } from '../services/content';
 
 const experience = await getExperience();
+const timeline = experience.filter(({ kind }) => kind !== 'education');
+const education = experience.filter(({ kind }) => kind === 'education');
 const groups = await getSkills();
 const skills = groups.filter(({ kind }) => kind === 'skill');
 const tools = groups.filter(({ kind }) => kind === 'tool');
+const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'language');
 ---
 
 <BaseLayout
@@ -20,17 +23,37 @@ const tools = groups.filter(({ kind }) => kind === 'tool');
       From the life sciences to data architecture. I enjoy turning complex problems in organisations into models,
       architectures, decision frameworks and working prototypes.
     </p>
+    <blockquote class="mt-12 max-w-[26ch] font-serif text-[clamp(1.6rem,3.2vw,2.5rem)] leading-tight text-accent md:ml-[33.4%]">
+      Complexity is the toll you pay for leaving out understanding and context.
+    </blockquote>
   </div>
 
   <section class="wrap grid gap-10 pt-20 md:grid-cols-[4fr_8fr]" id="timeline">
     <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Timeline</h2>
     <div>
-      <Timeline entries={experience} />
+      <Timeline entries={timeline} />
       <p class="mt-10">
-        <a class="underline hover:text-accent" href={socialLinks[0].href}>Employers and dates are on LinkedIn</a>
+        <a class="underline hover:text-accent" href={socialLinks[0].href}>The dates are on LinkedIn</a>
       </p>
     </div>
   </section>
+
+  {
+    education.length > 0 && (
+      <section class="wrap section-gap grid gap-10 md:grid-cols-[4fr_8fr]" id="education">
+        <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Education</h2>
+        <ul class="grid gap-8">
+          {education.map(({ title, organisation, description }) => (
+            <li>
+              <h3 class="text-2xl">{title}</h3>
+              {organisation && <p class="mt-1 font-semibold">{organisation}</p>}
+              {description && <p class="mt-1 text-soft">{description}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   <section class="wrap section-gap" id="skills">
     <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Skills</h2>
@@ -77,6 +100,26 @@ const tools = groups.filter(({ kind }) => kind === 'tool');
             </div>
           ))}
         </dl>
+      </section>
+    )
+  }
+
+  {
+    extras.length > 0 && (
+      <section class="wrap section-gap grid gap-10 md:grid-cols-[4fr_8fr]" id="certificates">
+        <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Certificates and languages</h2>
+        <div class="grid gap-8 sm:grid-cols-2">
+          {extras.map(({ title, items }) => (
+            <div>
+              <h3 class="text-xl">{title}</h3>
+              <ul class="mt-2 grid gap-1.5">
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
     )
   }

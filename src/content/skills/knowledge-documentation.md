@@ -7,5 +7,5 @@ items:
   - Git and GitHub
 status: published
 visibility: public
-order: 8
+order: 10
 ---

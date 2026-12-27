@@ -27,9 +27,10 @@ This repository is public. A draft is hidden from the site, not from GitHub. See
 
 ## Add a job, education or skills
 
-- Timeline: one file in `src/content/experience/`. `order` 1 is the most recent; raise the others. `kind` is `work`, `education` or
-  `independent`, which is drawn as a branch. Employers and dates are left out: those are on LinkedIn.
-- Skills and tools: one file per group in `src/content/skills/`. `projects` links to projects by file name. A name that does not
+- Timeline: one file in `src/content/experience/`. `order` 1 is the most recent; raise the others. `kind` is `work`, `internship`,
+  `education`, or `independent`, which is drawn as a branch. Dates are left out: those are on LinkedIn. The homepage shows only
+  entries with `current: true`.
+- Skills, tools, certificates and languages: one file per group in `src/content/skills/`. `projects` links to projects by file name. A name that does not
   exist stops the build.
 
 ## Where things are
