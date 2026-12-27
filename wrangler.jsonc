@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dalust",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Test address only. docs/deployment/cloudflare.md has the change that puts the site on its own domain.
+  "workers_dev": true,
+  "previews": {}
+}

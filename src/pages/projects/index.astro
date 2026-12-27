@@ -1,0 +1,33 @@
+---
+import CategoryFilter from '../../components/projects/CategoryFilter.astro';
+import ProjectRow from '../../components/projects/ProjectRow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../services/content';
+
+const projects = await getProjects();
+const categories = [...new Set(projects.flatMap((project) => project.categories))].sort();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Open-source projects by Daan Steur on data governance, legislation, road safety and architecture."
+>
+  <div class="wrap pt-10 md:pt-16">
+    <h1 class="text-[clamp(2.6rem,7vw,5.4rem)] leading-none tracking-[-0.045em]">Projects</h1>
+    <p class="mt-6 max-w-[38rem] text-lg md:text-xl">
+      Each project starts with a question. They are independent and open source, and I built and maintain them with AI coding
+      agents.
+    </p>
+    <div class="mt-12"><CategoryFilter categories={categories} /></div>
+    <h2 class="sr-only">All projects</h2>
+    <ul class="mt-8" data-project-list>
+      {
+        projects.map((project) => (
+          <li class="border-t-2 border-rule py-8" data-categories={JSON.stringify(project.categories)}>
+            <ProjectRow project={project} cover />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

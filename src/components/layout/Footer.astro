@@ -1,0 +1,20 @@
+---
+import { site, socialLinks } from '../../config/site';
+---
+
+<footer class="mt-24 border-t border-rule">
+  <div class="wrap flex flex-wrap items-baseline gap-x-8 gap-y-2 py-8 text-soft">
+    <p class="mr-auto">{site.brand}, the work of {site.name}</p>
+    <ul class="flex gap-x-6">
+      {
+        socialLinks.map(({ label, href }) => (
+          <li>
+            <a class="underline hover:text-text" href={href}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

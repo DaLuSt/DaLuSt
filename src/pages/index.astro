@@ -1,0 +1,121 @@
+---
+import Strands from '../components/home/Strands.astro';
+import { MAX_STRANDS } from '../components/home/strands';
+import { site, socialLinks } from '../config/site';
+import ProjectRow from '../components/projects/ProjectRow.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getExperience, getFeaturedProjects } from '../services/content';
+
+const projects = await getFeaturedProjects();
+const experience = await getExperience();
+
+const layers = [
+  'Business strategy',
+  'Capabilities and processes',
+  'Information and semantics',
+  'Data architecture',
+  'Data governance and management',
+  'Platforms and technology',
+  'Data products and services',
+  'Decisions and value',
+];
+const focus = ['Data architecture', 'Data governance and management'];
+
+const person = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.brand,
+  jobTitle: site.jobTitle,
+  url: Astro.site?.href,
+  sameAs: socialLinks.map(({ href }) => href),
+});
+const lineOf = (i: number) => (i < MAX_STRANDS ? `var(--line-${i + 1})` : 'var(--color-rule)');
+---
+
+<BaseLayout>
+  <script is:inline type="application/ld+json" slot="head" set:html={person} />
+
+  <div class="wrap pt-10 md:pt-16">
+    <h1 class="max-w-[11ch] text-[clamp(2.9rem,8.6vw,7.4rem)] leading-[0.98] tracking-[-0.045em]">{site.tagline}</h1>
+    <p class="mt-7 max-w-[34rem] text-lg md:ml-[50%] md:text-xl">
+      I’m {site.name}. I work where data, technology and organisations meet, and turn tangled questions into structures people
+      can use.
+    </p>
+    <Strands projects={projects} />
+  </div>
+
+  <section class="wrap section-gap grid gap-8 md:grid-cols-12" id="about" aria-label="About">
+    <p class="font-serif text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.32] md:col-span-7">
+      I enjoy understanding complex problems, bringing structure to ambiguity and translating ideas into something that works.
+      Mostly that means data: what it means, who is responsible for it, and how it fits together.
+    </p>
+    <p class="text-soft md:col-span-4 md:col-start-9 md:self-end">
+      <strong class="block text-text">{site.jobTitle} in the mobility sector</strong>
+      Background in biomedical, biotechnological and health sciences.
+    </p>
+  </section>
+
+  <section class="wrap section-gap" id="projects">
+    <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Things I’ve built to find out</h2>
+    <p class="mt-4 text-soft">Independent open-source projects. I built and maintain them with AI coding agents.</p>
+    <ul class="mt-12">
+      {
+        projects.map((project, i) => (
+          <li class="border-t-2 py-8" style={`border-color: ${lineOf(i)}`}>
+            <ProjectRow project={project} cover={i === 0} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 font-semibold"><a class="underline hover:text-accent" href="/projects/">All projects</a></p>
+  </section>
+
+  <section class="mt-24 bg-band py-20 text-band-text md:py-28" id="expertise" aria-label="Expertise">
+    <div class="wrap grid gap-12 md:grid-cols-[6fr_5fr] md:gap-24">
+      <p class="font-serif text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.2] text-balance">
+        How do we turn organisational data from something we have to manage into something we can deliberately design?
+      </p>
+      <div>
+        <ol>
+          {
+            layers.map((layer) => (
+              <li class:list={['border-b border-band-soft/30 py-2.5', focus.includes(layer) ? 'text-xl font-extrabold' : 'font-medium']}>
+                {layer}
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-5 text-band-soft">The interesting part is not any individual layer. It is how they fit together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-gap grid gap-8 md:grid-cols-[4fr_8fr]" id="experience">
+    <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Experience</h2>
+    <div>
+      <ul class="grid gap-6">
+        {
+          experience.map(({ title, context }) => (
+            <li>
+              <h3 class="text-xl tracking-tight">{title}</h3>
+              {context && <p class="text-soft">{context}</p>}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8">
+        <a class="underline hover:text-accent" href={socialLinks[0].href}>My full career history is on LinkedIn</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section-gap" id="contact">
+    <h2 class="max-w-[18ch] text-[clamp(2.2rem,5.6vw,4.4rem)] leading-[1.02] tracking-[-0.04em]">
+      Working on something tangled? Tell me about it.
+    </h2>
+    <p class="mt-8 text-lg font-semibold md:text-xl">
+      <a class="break-words underline hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </section>
+</BaseLayout>

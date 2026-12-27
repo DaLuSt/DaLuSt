@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../../services/content';
+
+interface Props {
+  project: Project;
+  cover?: boolean;
+}
+
+const { project } = Astro.props;
+const cover = Astro.props.cover ? project.cover : undefined;
+const href = `/projects/${project.slug}/`;
+---
+
+<article class:list={['grid gap-x-12 gap-y-4', cover ? 'md:grid-cols-[7fr_5fr] md:items-end' : 'md:grid-cols-2']}>
+  {
+    cover && (
+      <Image
+        class="h-auto w-full border border-rule"
+        src={cover}
+        alt={project.coverAlt ?? ''}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(width >= 48rem) 40rem, 100vw"
+      />
+    )
+  }
+  <div class={cover ? 'grid gap-4' : 'contents'}>
+    <div>
+      <h3 class="text-2xl"><a class="no-underline hover:underline" {href}>{project.title}</a></h3>
+      <p class="mt-2 font-serif text-xl leading-snug text-accent">{project.question}</p>
+    </div>
+    <div>
+      <p>{project.description}</p>
+      <p class="mt-2 text-[0.95rem] text-soft">{project.technologies.join(', ')}</p>
+      {
+        project.demo && (
+          <p class="mt-2 text-[0.95rem]">
+            <a class="underline hover:text-accent" href={project.demo}>
+              Open {project.title}
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</article>

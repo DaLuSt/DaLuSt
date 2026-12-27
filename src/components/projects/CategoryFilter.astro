@@ -1,0 +1,42 @@
+---
+/** Filters the list marked with `data-project-list`. Without JavaScript the buttons stay hidden and the list is complete. */
+interface Props {
+  categories: string[];
+}
+const { categories } = Astro.props;
+---
+
+<div id="category-filter" hidden>
+  <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+    {
+      ['', ...categories].map((category) => (
+        <button
+          type="button"
+          class="cursor-pointer rounded-[3px] border border-soft px-3 py-1.5 text-[0.95rem] font-semibold hover:bg-surface aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-bg"
+          aria-pressed={category ? 'false' : 'true'}
+          data-category={category}
+        >
+          {category || 'All'}
+        </button>
+      ))
+    }
+  </div>
+  <p class="sr-only" role="status"></p>
+</div>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('#category-filter')!;
+  const buttons = [...filter.querySelectorAll('button')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-project-list] > li')];
+  const status = filter.querySelector('[role="status"]')!;
+
+  const select = (category: string) => {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset['category'] === category));
+    for (const item of items) item.hidden = !!category && !JSON.parse(item.dataset['categories']!).includes(category);
+    const shown = items.filter((item) => !item.hidden).length;
+    status.textContent = `${shown} of ${items.length} projects shown`;
+  };
+
+  for (const button of buttons) button.addEventListener('click', () => select(button.dataset['category']!));
+  filter.hidden = false;
+</script>
