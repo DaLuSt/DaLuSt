@@ -53,6 +53,7 @@ Cloudflare makes the DNS record and the certificate itself. Afterwards, check:
 
 - `https://dalust.me/` opens, and `/robots.txt` allows search engines and names the sitemap;
 - an unknown address shows the 404 page;
+- the profile README gets a link to the site;
 - in the dashboard, **SSL/TLS** > **Edge Certificates** > **Always Use HTTPS** is on.
 
 ## DNS

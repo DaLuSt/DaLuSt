@@ -12,7 +12,7 @@ phase 9 prepared, nothing deployed. Each phase ends with a working build and a s
 | 4 Core pages | Home, About, Expertise, Experience, Contact | Approved text, photo (optional) |
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
 | 6 Insights | Overview, article page, tags, RSS | A first article; schema follows in this phase |
-| 7 Profile README | Shorter README with projects and brand | Approval; visible as soon as it is merged |
+| 7 Profile README | Shorter README with projects and brand | Approval, by merging. Website link follows when the site is live |
 | 8 Quality | Full test round | None |
 | 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Connecting the repository; approval to go live |
 | 10 Later | Ideas as GitHub issues | None |
@@ -50,7 +50,7 @@ Automated checks find only part of all accessibility problems, so phase 8 also h
 ## Deployment
 
 - A push to `main` updates the public profile README at once. Website work therefore stays on a branch until it is approved.
-- `main` also triggers the snake workflow. Limit that trigger or remove the workflow in phase 7.
+- The snake on the profile is renewed every twelve hours, no longer at every push to `main`.
 - Production deployment stays off until explicit approval.
 - The steps are in [deployment](../deployment/cloudflare.md).
 

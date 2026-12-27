@@ -22,5 +22,5 @@ Version 2026-12-27.
 
 ## To align later
 
-- GitHub: tagline, bio, avatar and contact address differ from the website. The profile README follows in phase 7.
+- GitHub: bio and avatar differ from the website. Only Daan can change those, in the GitHub settings.
 - Numbers from projects change every week. Leave them out of texts, or give the date.
