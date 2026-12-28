@@ -19,6 +19,33 @@ for (const path of pages) {
   }
 }
 
+for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/start-date-of-a-law/']) {
+  test(`${path} stays in place while it loads on a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 823 });
+    const client = await page.context().newCDPSession(page);
+    await client.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 90_000 });
+    await page.goto(path, { waitUntil: 'networkidle' });
+    const shift = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          let total = 0;
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) total += (entry as PerformanceEntry & { value: number }).value;
+          }).observe({ type: 'layout-shift', buffered: true });
+          setTimeout(() => resolve(total), 300);
+        }),
+    );
+    expect(shift).toBeLessThan(0.05);
+  });
+
+  test(`${path} fits a narrow screen with extra letter and word spacing`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(path);
+    await page.addStyleTag({ content: '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
 test('every internal link on every page has a target', async ({ page, request }) => {
   const queue = ['/'];
   const seen = new Set<string>(queue);

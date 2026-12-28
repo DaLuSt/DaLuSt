@@ -44,7 +44,8 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     }
     <slot name="head" />
     <script is:inline>
-      // Before the first paint, so that a stored theme does not flash.
+      // Before the first paint, so that buttons do not push the page down and a stored theme does not flash.
+      document.documentElement.classList.add('js');
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;

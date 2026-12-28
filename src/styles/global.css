@@ -67,6 +67,7 @@
     line-height: 1.12;
     letter-spacing: -0.03em;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   a {
     text-underline-offset: 0.2em;
@@ -92,6 +93,11 @@
 }
 @utility section-gap {
   padding-top: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* Controls that do nothing without JavaScript. The layout sets the class before the first paint. */
+html:not(.js) .needs-js {
+  display: none;
 }
 
 /* Text from Markdown, which has no classes of its own. */

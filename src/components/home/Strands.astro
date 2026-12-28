@@ -29,7 +29,7 @@ const count = projects.length;
     {
       projects.map((project, i) => (
         <li style={`--lane: ${lane(i, count) * 100}%; --line: var(--line-${i + 1})`}>
-          <a class="no-underline hover:underline" href={`/projects/${project.slug}/`}>
+          <a class="inline-block py-0.5 no-underline hover:underline" href={`/projects/${project.slug}/`}>
             {project.title}
           </a>
         </li>
