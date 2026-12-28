@@ -34,6 +34,7 @@ it('publishes public content', () => {
   expect(output).toContain('VISIBLE-JOB');
   expect(output).toContain('VISIBLE-SKILLS');
   expect(output).toContain('VISIBLE-ARTICLE');
+  expect(output).toContain('VISIBLE-POST');
 });
 it('leaves no trace of draft, archived or private content', () => {
   expect(output).not.toMatch(/SECRET-/);
@@ -48,6 +49,9 @@ it('makes a page and a feed item for the public article only', () => {
   expect(feed.match(/<item>/g)).toHaveLength(1);
   expect(feed).toContain('<link>https://example.com/insights/visible/</link>');
   expect(feed).toContain('<title>VISIBLE-ARTICLE &#60;b&#62;&#38;</title>');
+});
+it('makes a page for the public post only', () => {
+  expect(readdirSync(join(dist, 'posts')).sort()).toEqual(['index.html', 'visible']);
 });
 it('links an article to public projects only', () => {
   const html = readFileSync(join(dist, 'insights', 'visible', 'index.html'), 'utf8');

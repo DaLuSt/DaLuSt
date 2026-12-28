@@ -1,9 +1,10 @@
 ---
 import ArticleList from '../../components/insights/ArticleList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getInsights } from '../../services/content';
+import { getInsights, getPosts } from '../../services/content';
 
 const articles = await getInsights();
+const posts = await getPosts();
 ---
 
 <BaseLayout title="Insights" description="Articles by Daan Steur about data, legislation and what building open-source projects teaches.">
@@ -17,4 +18,19 @@ const articles = await getInsights();
     <h2 class="sr-only">All articles</h2>
     <div class="mt-12"><ArticleList articles={articles} /></div>
   </div>
+
+  {
+    posts.length > 0 && (
+      <section class="wrap section-gap">
+        <h2 class="text-3xl md:text-4xl">Short posts</h2>
+        <p class="mt-4 max-w-[38rem]">Facts and questions about data and legislation, first shared on LinkedIn.</p>
+        <div class="mt-8">
+          <ArticleList articles={posts.slice(0, 3)} base="/posts/" />
+        </div>
+        <p class="border-t-2 border-rule pt-6">
+          <a class="font-semibold underline hover:text-accent" href="/posts/">All short posts</a>
+        </p>
+      </section>
+    )
+  }
 </BaseLayout>

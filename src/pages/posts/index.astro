@@ -1,0 +1,17 @@
+---
+import ArticleList from '../../components/insights/ArticleList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../services/content';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Short posts" description="Short posts by Daan Steur about data and legislation, first shared on LinkedIn.">
+  <div class="wrap pt-10 md:pt-16">
+    <p><a class="underline hover:text-accent" href="/insights/">Insights</a></p>
+    <h1 class="mt-4 text-[clamp(2.6rem,7vw,5.4rem)] leading-none tracking-[-0.045em]">Short posts</h1>
+    <p class="mt-6 max-w-[38rem] text-lg md:text-xl">Facts and questions about data and legislation, first shared on LinkedIn.</p>
+    <h2 class="sr-only">All short posts</h2>
+    <div class="mt-12"><ArticleList articles={posts} base="/posts/" /></div>
+  </div>
+</BaseLayout>
