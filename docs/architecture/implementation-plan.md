@@ -12,14 +12,41 @@ phases 6 to 9 finished, the site is on
 | 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
 | 4 Core pages | Home with About and Contact; a page for experience and skills | Photo (optional) |
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
-| 6 Insights | Overview, article page, categories, RSS, first article | Done |
+| 6 Insights | Overview, article page, categories, RSS, the first three articles | Done |
 | 7 Profile README | Shorter README with projects and brand | Done |
 | 8 Quality | [Test round](../quality/2026-12-28.md) | Done |
 | 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Done |
 | 10 Later | [Ideas](../ideas.md); GitHub Issues is turned off for this repository | None |
+| 11 LinkedIn on a schedule | Planned, see [below](#phase-11-linkedin-on-a-schedule) | The decisions listed there |
 
-The site names employers but gives no dates; it refers to LinkedIn for those. Phase 7 can be
-done before the site is live.
+The site names employers but gives no dates; it refers to LinkedIn for those.
+
+## Phase 11: LinkedIn on a schedule
+
+Asked by Daan on 2026-12-29. Not built yet.
+
+**Goal:** an approved post goes to Daan's LinkedIn profile by itself, on a schedule that Daan sets. These posts cover all the
+work: articles, projects and lessons. They replace the posts that are only about the Data Initiatives Atlas.
+
+**What exists:** the Atlas repository posts its prepared texts twice a week, on Saturday and one other weekday, between 16:00
+and 20:00. It skips Dutch public holidays and logs every post. This site reads that log and shows the posts under Insights.
+
+| Step | Result |
+|---|---|
+| 1. Queue here | One file per post, with a status and a date or a place in the queue. Drafts stay outside this repository until approved |
+| 2. Posting here | The Atlas's posting tools moved or reused, with the same log, holiday rule and at most one post a day |
+| 3. Trial | Runs that show the next post and send nothing |
+| 4. Switch | Atlas posting off first, then posting here on, so that nothing goes out twice |
+| 5. Site | Short posts are read from the new log. The ones already shown stay |
+
+**Rules:** nothing goes out without Daan's approval of that text. An article gets a post only after its page is live. A failed
+post is logged and not repeated the same day. One switch stops everything.
+
+**Needed from Daan**
+
+- The rhythm: twice a week as now, or a date per post.
+- What happens to the Atlas posts that are still waiting: mix them in, keep some, or drop them.
+- The LinkedIn access key, stored by Daan as a secret in this repository. It expires after about 60 days, so it needs renewing.
 
 ## Structure
 
