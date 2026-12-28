@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import mainFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import { shareImage, site } from '../config/site';
@@ -24,6 +25,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonical && index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title={`${site.brand} articles`} href="/rss.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content={type} />
