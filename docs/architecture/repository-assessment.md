@@ -14,7 +14,7 @@ Phase 0. State of the repository on 2026-12-27, before any change.
 | History | README changes since 2021; two merged pull requests, no open issues |
 | CI | One workflow: contribution snake, every 12 hours and on each push to `main`. Recent runs succeed |
 | Repository metadata | Description "Config files for my GitHub profile."; homepage points to the GitHub profile |
-| Licence | None |
+| Licence | None at the time. Added on 2026-12-28, see [LICENSE](../../LICENSE) |
 | Secrets | A pattern search over the full history found no committed credentials |
 
 ## What to preserve

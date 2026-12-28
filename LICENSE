@@ -1,0 +1,43 @@
+This repository has two parts with different terms.
+
+1. CODE: MIT License
+
+Everything that is not listed under 2, such as the components, styles, scripts,
+tests and configuration.
+
+MIT License
+
+Copyright (c) 2026 Daan Steur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. TEXTS AND IMAGES: all rights reserved
+
+Copyright (c) 2026 Daan Steur. The MIT License does not cover:
+
+- README.md and everything in docs/
+- everything in src/content/
+- the texts about Daan Steur and the project descriptions elsewhere in src/
+- the images in public/, and the DaLuSt name
+
+You are welcome to link to these and to quote from them with credit. Please ask
+before you republish them: DaLuSt1997@proton.me
+
+Work that is also published in another repository, such as the short posts and
+the projects shown in the screenshots, keeps the licence it has there.
