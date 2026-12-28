@@ -6,7 +6,7 @@ interface Props {
 const { categories } = Astro.props;
 ---
 
-<div id="category-filter" hidden>
+<div id="category-filter" class="needs-js">
   <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
     {
       ['', ...categories].map((category) => (
@@ -38,5 +38,4 @@ const { categories } = Astro.props;
   };
 
   for (const button of buttons) button.addEventListener('click', () => select(button.dataset['category']!));
-  filter.hidden = false;
 </script>

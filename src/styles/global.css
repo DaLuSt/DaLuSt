@@ -16,8 +16,9 @@
 
 /* Every colour is defined here once, as a light and a dark value. Contrast: docs/design-system/design-proposal.md */
 @theme {
-  --font-sans: 'Manrope Variable', system-ui, sans-serif;
-  --font-serif: 'Newsreader Variable', Georgia, serif;
+  /* Arial and Times New Roman are as wide as our fonts, so text hardly moves when those arrive. */
+  --font-sans: 'Manrope Variable', Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', 'Times New Roman', serif;
 
   --color-*: initial;
   --color-bg: light-dark(#f5f3ee, #101b2d);
@@ -67,6 +68,7 @@
     line-height: 1.12;
     letter-spacing: -0.03em;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   a {
     text-underline-offset: 0.2em;
@@ -92,6 +94,11 @@
 }
 @utility section-gap {
   padding-top: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* Controls that do nothing without JavaScript. The layout sets the class before the first paint. */
+html:not(.js) .needs-js {
+  display: none;
 }
 
 /* Text from Markdown, which has no classes of its own. */

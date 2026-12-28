@@ -1,7 +1,7 @@
 # Implementation plan
 
-Status: phases 3 and 5 finished on 2026-12-27; phase 4 partly, as sections of the homepage;
-phase 7 finished; phase 9 finished, the site is on
+Status on 2026-12-28: phases 0 to 5 finished, phase 4 without a photo;
+phases 6 to 9 finished, the site is on
 [dalust.me](https://dalust.me/). Each phase ends with a working build and a short report.
 
 | Phase | Result | Needs from Daan |
@@ -14,9 +14,9 @@ phase 7 finished; phase 9 finished, the site is on
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
 | 6 Insights | Overview, article page, categories, RSS, first article | Done |
 | 7 Profile README | Shorter README with projects and brand | Done |
-| 8 Quality | Full test round | None |
+| 8 Quality | [Test round](../quality/2026-12-28.md) | Done |
 | 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Done |
-| 10 Later | Ideas as GitHub issues | None |
+| 10 Later | [Ideas](../ideas.md); GitHub Issues is turned off for this repository | None |
 
 The site names employers but gives no dates; it refers to LinkedIn for those. Phase 7 can be
 done before the site is live.
@@ -46,7 +46,8 @@ Folders are created when they get their first file.
 - Playwright with axe on every page type, in both themes, at 390, 768 and 1440 pixels.
 - Check of internal links and of unique titles and descriptions.
 
-Automated checks find only part of all accessibility problems, so phase 8 also has a keyboard and screen reader round.
+Automated checks find only part of all accessibility problems, so phase 8 also had a keyboard round. A check by a person
+with a screen reader has not been done.
 
 ## Deployment
 

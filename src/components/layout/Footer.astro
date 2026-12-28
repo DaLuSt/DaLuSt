@@ -9,13 +9,13 @@ import { site, socialLinks } from '../../config/site';
       {
         socialLinks.map(({ label, href }) => (
           <li>
-            <a class="underline hover:text-text" href={href}>
+            <a class="inline-block py-1 underline hover:text-text" href={href}>
               {label}
             </a>
           </li>
         ))
       }
-      <li><a class="underline hover:text-text" href="/privacy/">Privacy</a></li>
+      <li><a class="inline-block py-1 underline hover:text-text" href="/privacy/">Privacy</a></li>
     </ul>
   </div>
 </footer>
