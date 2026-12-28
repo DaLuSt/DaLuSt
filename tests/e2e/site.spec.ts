@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/experience/', '/projects/', '/projects/vision-zero-monitor/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/privacy/', '/does-not-exist'];
+const pages = ['/', '/experience/', '/projects/', '/projects/vision-zero-monitor/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/privacy/', '/does-not-exist'];
 const widths = [390, 768, 1440];
 
 for (const path of pages) {
@@ -70,7 +70,7 @@ test('every page has its own title and description', async ({ page }) => {
   const projects = await page.locator('[data-project-list] h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
   const titles = new Set<string>();
   const descriptions = new Set<string | null>();
-  const paths = ['/', '/experience/', '/insights/', '/insights/start-date-of-a-law/', '/privacy/', '/projects/', ...projects];
+  const paths = ['/', '/experience/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/privacy/', '/projects/', ...projects];
   for (const path of paths) {
     await page.goto(path);
     titles.add(await page.title());
