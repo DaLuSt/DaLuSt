@@ -25,6 +25,12 @@ is a good example.
 This repository is public. A draft is hidden from the site, not from GitHub. See
 [decision 0001](decisions/0001-public-repository-boundary.md).
 
+## Add an article
+
+Add one file to `src/content/insights/`; the file name becomes the address. It needs a `title`, `description`, `categories`,
+`publishedAt`, `status` and `visibility`. `projects` links to projects by file name. The overview, the homepage (newest three)
+and the RSS feed follow by themselves. Write drafts outside this public repository until Daan approves them.
+
 ## Add a job, education or skills
 
 - Timeline: one file in `src/content/experience/`. `order` 1 is the most recent; raise the others. `kind` is `work`, `internship`,
