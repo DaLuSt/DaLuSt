@@ -43,6 +43,5 @@ Regulatory information is the strongest recurring theme and is missing from the 
 ## Article ideas
 
 1. Following one international principle down to national law
-2. Why missing road safety data stays missing
-3. Architecture advice that shows its reasons
-4. Keeping a nightly legislation dataset correct when a source fails
+2. Architecture advice that shows its reasons
+3. Keeping a nightly legislation dataset correct when a source fails
