@@ -3,6 +3,7 @@ title: "Core, important, other"
 description: "If you hold data in Viet Nam, the law has given you homework: sort it by how much the country depends on it."
 publishedAt: 2026-12-27
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7543022843698126848/
+project: data-initiatives-atlas
 atlas:
   - { id: VN-LAW-60-2024, name: "Law on Data No. 60/2024/QH15" }
   - { id: CN-DSL-2021, name: "Data Security Law of the People's Republic of China" }

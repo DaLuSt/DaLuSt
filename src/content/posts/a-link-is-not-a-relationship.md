@@ -3,6 +3,7 @@ title: "A link is not a relationship"
 description: "The Data Initiatives Atlas has 17,518 connections (December 2026). Only 3,809 of them are relationships."
 publishedAt: 2026-12-21
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7540897496584183808/
+project: data-initiatives-atlas
 atlas: []
 status: published
 visibility: public

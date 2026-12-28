@@ -3,6 +3,7 @@ title: "A law without an owner"
 description: "A law without an owner is just a text file."
 publishedAt: 2026-12-05
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7535098232436080642/
+project: data-initiatives-atlas
 atlas:
   - { id: BF-LOI-037-2026, name: "Law No. 037-2026/ALP of 3 August 2026 on the protection of persons with regard to the processing of personal data" }
   - { id: BF-LOI-ORG-038-2026, name: "Organic Law No. 038-2026/ALP of 3 August 2026 on the name, powers, composition, organisation and functioning of the communication and personal data protection regulator" }

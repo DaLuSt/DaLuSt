@@ -13,6 +13,7 @@
     "check": "astro check",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "linkedin": "node scripts/linkedin/run.ts",
     "sync-posts": "node scripts/sync-posts.ts",
     "share-image": "node scripts/share-image.ts"
   },

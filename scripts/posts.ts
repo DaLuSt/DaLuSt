@@ -1,4 +1,4 @@
-/** Turns the prepared posts and the log of the Data Initiatives Atlas into content files. No network: see sync-posts.ts. */
+/** Turns posts that went out on LinkedIn into content files. No network: see sync-posts.ts. */
 
 export interface LogComment {
   body: string;
@@ -82,14 +82,14 @@ function summary(text: string): string {
 }
 
 /** The content file. JSON strings are valid YAML, so no title can break the fields. */
-export function postFile(published: Published, prepared: Prepared, names: Map<string, string>): string {
+export function postFile(published: Pick<Published, 'date' | 'link'>, prepared: Prepared, names: Map<string, string>, project?: string): string {
   const atlas = prepared.entities.flatMap((id) => (names.has(id) ? [`  - { id: ${id}, name: ${JSON.stringify(names.get(id))} }`] : []));
   return `---
 title: ${JSON.stringify(prepared.title)}
 description: ${JSON.stringify(summary(prepared.text))}
 publishedAt: ${published.date}
 linkedin: ${published.link}
-${atlas.length ? `atlas:\n${atlas.join('\n')}` : 'atlas: []'}
+${project ? `project: ${project}\n` : ''}${atlas.length ? `atlas:\n${atlas.join('\n')}` : 'atlas: []'}
 status: published
 visibility: public
 ---

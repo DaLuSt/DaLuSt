@@ -7,7 +7,9 @@ Version 2026-12-27.
 - Skills on the site come from Daan's earlier profile README, at Daan's request.
 - Visitor statistics through Cloudflare Web Analytics stay on, with a privacy page (2026-12-27).
 - The first three articles, on start dates of laws, on what "verified" means and on missing road safety data, are approved (2026-12-28).
-- Short posts that went out on LinkedIn are also shown on the site; the queue stays in the Atlas repository (2026-12-28).
+- Short posts that went out on LinkedIn are also shown on the site (2026-12-28).
+- LinkedIn posts come from the [queue in this repository](../linkedin.md), twice a week, at most one in three about the Atlas.
+  The schedule in the Atlas repository is off (2026-12-29).
 - Licence: MIT for the code, all rights reserved for texts and images (2026-12-28).
 - Employers are named on the site, dates are not (2026-12-27).
 - The timeline shows relevant roles and completed degrees only (2026-12-27).
@@ -23,6 +25,7 @@ Version 2026-12-27.
 
 | What | For |
 |---|---|
+| The LinkedIn key and the switch, see [the steps](../linkedin.md#switch-it-on) | Posting on LinkedIn |
 | Photo, optional | About |
 
 ## To align later
