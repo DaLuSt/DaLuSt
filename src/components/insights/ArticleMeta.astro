@@ -2,7 +2,7 @@
 import type { Insight } from '../../services/content';
 
 interface Props {
-  article: Insight;
+  article: Pick<Insight, 'publishedAt' | 'updatedAt' | 'minutes'>;
 }
 
 const { publishedAt, updatedAt, minutes } = Astro.props.article;

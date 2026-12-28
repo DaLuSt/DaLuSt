@@ -1,0 +1,45 @@
+---
+import ArticleMeta from '../../components/insights/ArticleMeta.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPostPages } from '../../services/content';
+
+export async function getStaticPaths() {
+  const pages = await getPostPages();
+  return pages.map((page) => ({ params: { slug: page.post.slug }, props: page }));
+}
+
+const { post, Content } = Astro.props;
+const atlas = 'https://dalust.github.io/Data-Initiatives-Atlas/';
+---
+
+<BaseLayout title={post.title} description={post.description} type="article">
+  <article class="wrap pt-10 md:pt-16">
+    <p><a class="underline hover:text-accent" href="/posts/">Short posts</a></p>
+    <h1 class="mt-4 max-w-[20ch] text-[clamp(2.3rem,5.4vw,4.2rem)] leading-[1.03] tracking-[-0.04em]">{post.title}</h1>
+    <div class="mt-4"><ArticleMeta article={post} /></div>
+    <div class="prose pt-10 md:pt-12"><Content /></div>
+    <p class="mt-10"><a class="font-semibold underline hover:text-accent" href={post.linkedin}>Read or reply on LinkedIn</a></p>
+  </article>
+
+  <section class="wrap section-gap">
+    <h2 class="text-3xl">Where the facts come from</h2>
+    <p class="mt-4 max-w-[42rem]">
+      The <a class="underline hover:text-accent" href={atlas}>Data Initiatives Atlas</a>, with the official sources{
+        post.atlas.length > 0 ? ' in each entry:' : '.'
+      }
+    </p>
+    {
+      post.atlas.length > 0 && (
+        <ul class="mt-4 grid max-w-[42rem] gap-2">
+          {post.atlas.map(({ id, name }) => (
+            <li>
+              <a class="inline-block py-1 underline hover:text-accent" href={`${atlas}entity/${id}.html`}>
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</BaseLayout>

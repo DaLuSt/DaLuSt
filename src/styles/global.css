@@ -130,9 +130,12 @@ html:not(.js) .needs-js {
     border-bottom: 1px solid var(--color-rule);
     vertical-align: top;
   }
-  .prose ul {
+  .prose :is(ul, ol) {
     display: grid;
     gap: 0.75rem;
+  }
+  .prose ol {
+    list-style: decimal inside;
   }
   .prose li {
     padding-left: 1.25rem;

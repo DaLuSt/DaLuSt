@@ -12,6 +12,7 @@ type WithProjects<Data> = Omit<Data, 'projects'> & { slug: string; projects: Pro
 export type Experience = WithProjects<CollectionEntry<'experience'>['data']>;
 export type SkillGroup = WithProjects<CollectionEntry<'skills'>['data']>;
 export type Insight = WithProjects<CollectionEntry<'insights'>['data']> & { minutes: number };
+export type Post = CollectionEntry<'posts'>['data'] & { slug: string; minutes: number };
 
 const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;
 
@@ -77,5 +78,21 @@ export async function getInsightPages() {
       const { Content } = await render(entries.find(({ id }) => id === article.slug)!);
       return { article, Content, related: relatedItems(article, articles) };
     }),
+  );
+}
+
+/** Short posts that have appeared on LinkedIn, newest first. */
+export async function getPosts(): Promise<Post[]> {
+  const entries = await getCollection('posts', ({ data }) => isPublic(data));
+  return entries
+    .map(({ id, data, body = '' }) => ({ ...data, slug: id, minutes: readingTime(body) }))
+    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+}
+
+export async function getPostPages() {
+  const posts = await getPosts();
+  const entries = await getCollection('posts', ({ data }) => isPublic(data));
+  return Promise.all(
+    posts.map(async (post) => ({ post, Content: (await render(entries.find(({ id }) => id === post.slug)!)).Content })),
   );
 }

@@ -31,6 +31,18 @@ Add one file to `src/content/insights/`; the file name becomes the address. It n
 `publishedAt`, `status` and `visibility`. `projects` links to projects by file name. The overview, the homepage (newest three)
 and the RSS feed follow by themselves. Write drafts outside this public repository until Daan approves them.
 
+## Short posts from LinkedIn
+
+`src/content/posts/` holds the posts that have gone out on LinkedIn, with the text they had that day. The
+[Data Initiatives Atlas repository](https://github.com/DaLuSt/Data-Initiatives-Atlas) prepares, schedules and logs them.
+`.github/workflows/posts.yml` reads that log once a day and adds what is new. It puts the new files on the branch `posts-sync`,
+runs the tests there, and moves `main` forward only if they pass; Cloudflare then publishes. To run it by hand: `npm run sync-posts`.
+
+- A post that has not gone out has no LinkedIn link in the log, and without that link neither the script nor the build accepts it.
+- An existing file is never changed, so it can be corrected here.
+- To take a post off the site, set `visibility: private`. Do not delete the file, or the next run adds it again.
+- The closing link to the Atlas and the hashtags are left out. The page has links to the Atlas entries and to LinkedIn.
+
 ## Add a job, education or skills
 
 - Timeline: one file in `src/content/experience/`. `order` 1 is the most recent; raise the others. `kind` is `work`, `internship`,
