@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Used by posts.yml, which may only add to main what has passed these tests.
+  workflow_dispatch:
 
 permissions:
   contents: read

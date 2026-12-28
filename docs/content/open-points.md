@@ -7,6 +7,7 @@ Version 2026-12-27.
 - Skills on the site come from Daan's earlier profile README, at Daan's request.
 - Visitor statistics through Cloudflare Web Analytics stay on, with a privacy page (2026-12-27).
 - The first article, on start dates of laws, is approved (2026-12-28).
+- Short posts that went out on LinkedIn are also shown on the site; the queue stays in the Atlas repository (2026-12-28).
 - Employers are named on the site, dates are not (2026-12-27).
 - The timeline shows relevant roles and completed degrees only (2026-12-27).
 - Skills gained in training are listed as skills, without naming the course. The data science tools stay (2026-12-27).

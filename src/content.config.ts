@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { experienceSchema } from './schemas/experience';
 import { insightSchema } from './schemas/insight';
+import { postSchema } from './schemas/post';
 import { projectSchema } from './schemas/project';
 import { skillSchema } from './schemas/skill';
 
@@ -16,6 +17,10 @@ export const collections = {
   insights: defineCollection({
     loader: glob({ pattern: '*.md', base: `${root}/insights` }),
     schema: insightSchema,
+  }),
+  posts: defineCollection({
+    loader: glob({ pattern: '*.md', base: `${root}/posts` }),
+    schema: postSchema,
   }),
   experience: defineCollection({
     loader: glob({ pattern: '*.md', base: `${root}/experience` }),
