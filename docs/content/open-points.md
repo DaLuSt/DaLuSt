@@ -6,7 +6,7 @@ Version 2026-12-27.
 
 - Skills on the site come from Daan's earlier profile README, at Daan's request.
 - Visitor statistics through Cloudflare Web Analytics stay on, with a privacy page (2026-12-27).
-- The first two articles, on start dates of laws and on what "verified" means, are approved (2026-12-28).
+- The first three articles, on start dates of laws, on what "verified" means and on missing road safety data, are approved (2026-12-28).
 - Short posts that went out on LinkedIn are also shown on the site; the queue stays in the Atlas repository (2026-12-28).
 - Licence: MIT for the code, all rights reserved for texts and images (2026-12-28).
 - Employers are named on the site, dates are not (2026-12-27).
