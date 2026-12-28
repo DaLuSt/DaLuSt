@@ -42,8 +42,7 @@ Regulatory information is the strongest recurring theme and is missing from the 
 
 ## Article ideas
 
-1. What counts as "verified" when an AI agent reads your sources?
-2. Following one international principle down to national law
-3. Why missing road safety data stays missing
-4. Architecture advice that shows its reasons
-5. Keeping a nightly legislation dataset correct when a source fails
+1. Following one international principle down to national law
+2. Why missing road safety data stays missing
+3. Architecture advice that shows its reasons
+4. Keeping a nightly legislation dataset correct when a source fails

@@ -141,6 +141,16 @@ html:not(.js) .needs-js {
     padding-left: 1.25rem;
     border-left: 2px solid var(--color-rule);
   }
+  .prose ol {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: decimal;
+  }
+  .prose ol > li {
+    padding-left: 0.35rem;
+    border-left: 0;
+  }
   .prose a {
     text-decoration-line: underline;
   }
