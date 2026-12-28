@@ -1,0 +1,65 @@
+---
+import ArticleList from '../../components/insights/ArticleList.astro';
+import ArticleMeta from '../../components/insights/ArticleMeta.astro';
+import { site } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getInsightPages } from '../../services/content';
+
+export async function getStaticPaths() {
+  const pages = await getInsightPages();
+  return pages.map((page) => ({ params: { slug: page.article.slug }, props: page }));
+}
+
+const { article, Content, related } = Astro.props;
+
+const data = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  datePublished: article.publishedAt,
+  dateModified: article.updatedAt,
+  author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
+  url: Astro.site && new URL(Astro.url.pathname, Astro.site),
+}).replaceAll('<', '\\u003c');
+---
+
+<BaseLayout title={article.title} description={article.description} type="article">
+  <script is:inline type="application/ld+json" slot="head" set:html={data} />
+
+  <article class="wrap pt-10 md:pt-16">
+    <p><a class="underline hover:text-accent" href="/insights/">Insights</a></p>
+    <h1 class="mt-4 max-w-[20ch] text-[clamp(2.3rem,5.4vw,4.2rem)] leading-[1.03] tracking-[-0.04em]">{article.title}</h1>
+    <p class="mt-6 max-w-[34ch] font-serif text-[clamp(1.4rem,2.4vw,1.9rem)] leading-snug text-accent">{article.description}</p>
+    <div class="mt-4"><ArticleMeta article={article} /></div>
+    <div class="prose pt-12 md:pt-16"><Content /></div>
+  </article>
+
+  {
+    article.projects.length > 0 && (
+      <section class="wrap section-gap">
+        <h2 class="text-3xl">The project in this article</h2>
+        <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
+          {article.projects.map((project) => (
+            <li class="border-t-2 border-rule py-6">
+              <a class="text-xl font-bold tracking-tight no-underline hover:underline" href={`/projects/${project.slug}/`}>
+                {project.title}
+              </a>
+              <p class="mt-1 font-serif text-lg text-accent">{project.question}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  {
+    related.length > 0 && (
+      <section class="wrap section-gap">
+        <h2 class="text-3xl">Related articles</h2>
+        <div class="mt-6">
+          <ArticleList articles={related} />
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

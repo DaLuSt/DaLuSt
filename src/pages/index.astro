@@ -2,11 +2,13 @@
 import Strands from '../components/home/Strands.astro';
 import { MAX_STRANDS } from '../components/home/strands';
 import { site, socialLinks } from '../config/site';
+import ArticleList from '../components/insights/ArticleList.astro';
 import ProjectRow from '../components/projects/ProjectRow.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getExperience, getFeaturedProjects } from '../services/content';
+import { getExperience, getFeaturedProjects, getInsights } from '../services/content';
 
 const projects = await getFeaturedProjects();
+const articles = (await getInsights()).slice(0, 3);
 const experience = (await getExperience()).filter(({ current }) => current);
 
 const layers = [
@@ -90,6 +92,22 @@ const lineOf = (i: number) => (i < MAX_STRANDS ? `var(--line-${i + 1})` : 'var(-
       </div>
     </div>
   </section>
+
+  {
+    articles.length > 0 && (
+      <section class="wrap section-gap" id="insights">
+        <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Insights</h2>
+        <div class="mt-10">
+          <ArticleList articles={articles} />
+        </div>
+        <p class="mt-4 font-semibold">
+          <a class="underline hover:text-accent" href="/insights/">
+            All articles
+          </a>
+        </p>
+      </section>
+    )
+  }
 
   <section class="wrap section-gap grid gap-8 md:grid-cols-[4fr_8fr]" id="experience">
     <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Experience</h2>

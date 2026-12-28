@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import { describe, expect, it } from 'vitest';
 import { experienceSchema } from '../../src/schemas/experience';
+import { insightSchema } from '../../src/schemas/insight';
 import { projectSchema } from '../../src/schemas/project';
 import { isPublic } from '../../src/schemas/publication';
 import { skillSchema } from '../../src/schemas/skill';
@@ -69,5 +70,13 @@ describe('skill schema', () => {
   it('needs at least one item and has no room for a level', () => {
     expect(skillSchema.safeParse({ ...group, items: [] }).success).toBe(false);
     expect(skillSchema.safeParse({ ...group, level: 5 }).success).toBe(false);
+  });
+});
+
+describe('insight schema', () => {
+  it('needs a date', () => {
+    const article = { title: 'A', description: 'B', categories: ['C'], publishedAt: '2026-01-31', status: 'published', visibility: 'public' };
+    expect(insightSchema.safeParse(article).success).toBe(true);
+    expect(insightSchema.safeParse({ ...article, publishedAt: undefined }).success).toBe(false);
   });
 });

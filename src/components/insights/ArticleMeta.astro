@@ -1,0 +1,15 @@
+---
+import type { Insight } from '../../services/content';
+
+interface Props {
+  article: Insight;
+}
+
+const { publishedAt, updatedAt, minutes } = Astro.props.article;
+const format = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+---
+
+<p class="mt-2 text-[0.95rem] text-soft">
+  <time datetime={iso(publishedAt)}>{format(publishedAt)}</time>{updatedAt && <>, updated <time datetime={iso(updatedAt)}>{format(updatedAt)}</time></>}, {minutes} min read
+</p>

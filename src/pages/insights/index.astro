@@ -1,0 +1,20 @@
+---
+import ArticleList from '../../components/insights/ArticleList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getInsights } from '../../services/content';
+
+const articles = await getInsights();
+---
+
+<BaseLayout title="Insights" description="Articles by Daan Steur about data, legislation and what building open-source projects teaches.">
+  <div class="wrap pt-10 md:pt-16">
+    <h1 class="text-[clamp(2.6rem,7vw,5.4rem)] leading-none tracking-[-0.045em]">Insights</h1>
+    <p class="mt-6 max-w-[38rem] text-lg md:text-xl">
+      What I learn while untangling things. You can follow new articles with <a class="underline hover:text-accent" href="/rss.xml"
+        >RSS</a
+      >.
+    </p>
+    <h2 class="sr-only">All articles</h2>
+    <div class="mt-12"><ArticleList articles={articles} /></div>
+  </div>
+</BaseLayout>

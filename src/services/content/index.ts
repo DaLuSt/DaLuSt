@@ -4,12 +4,14 @@
  */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { isPublic } from '../../schemas/publication';
-import { relatedProjects } from './related';
+import { readingTime } from './reading-time';
+import { relatedItems } from './related';
 
 export type Project = CollectionEntry<'projects'>['data'] & { slug: string };
 type WithProjects<Data> = Omit<Data, 'projects'> & { slug: string; projects: Project[] };
 export type Experience = WithProjects<CollectionEntry<'experience'>['data']>;
 export type SkillGroup = WithProjects<CollectionEntry<'skills'>['data']>;
+export type Insight = WithProjects<CollectionEntry<'insights'>['data']> & { minutes: number };
 
 const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;
 
@@ -29,7 +31,7 @@ export async function getProjectPages() {
   return Promise.all(
     projects.map(async (project) => {
       const { Content } = await render(entries.find(({ id }) => id === project.slug)!);
-      return { project, Content, related: relatedProjects(project, projects) };
+      return { project, Content, related: relatedItems(project, projects) };
     }),
   );
 }
@@ -55,4 +57,25 @@ export async function getSkills(): Promise<SkillGroup[]> {
   const entries = await getCollection('skills', ({ data }) => isPublic(data));
   const find = await projectFinder();
   return entries.map(({ id, data }) => ({ ...data, slug: id, projects: find(data.projects, id) })).sort(byOrder);
+}
+
+/** Articles, newest first. */
+export async function getInsights(): Promise<Insight[]> {
+  const entries = await getCollection('insights', ({ data }) => isPublic(data));
+  const find = await projectFinder();
+  return entries
+    .map(({ id, data, body = '' }) => ({ ...data, slug: id, projects: find(data.projects, id), minutes: readingTime(body) }))
+    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+}
+
+/** One entry per article page: the article, its text, and other articles that share a category. */
+export async function getInsightPages() {
+  const articles = await getInsights();
+  const entries = await getCollection('insights', ({ data }) => isPublic(data));
+  return Promise.all(
+    articles.map(async (article) => {
+      const { Content } = await render(entries.find(({ id }) => id === article.slug)!);
+      return { article, Content, related: relatedItems(article, articles) };
+    }),
+  );
 }

@@ -1,0 +1,26 @@
+---
+import type { Insight } from '../../services/content';
+import ArticleMeta from './ArticleMeta.astro';
+
+interface Props {
+  articles: Insight[];
+}
+---
+
+<ul>
+  {
+    Astro.props.articles.map((article) => (
+      <li class="grid gap-x-12 gap-y-3 border-t-2 border-rule py-8 md:grid-cols-2">
+        <h3 class="text-2xl">
+          <a class="no-underline hover:underline" href={`/insights/${article.slug}/`}>
+            {article.title}
+          </a>
+        </h3>
+        <div>
+          <p>{article.description}</p>
+          <ArticleMeta article={article} />
+        </div>
+      </li>
+    ))
+  }
+</ul>

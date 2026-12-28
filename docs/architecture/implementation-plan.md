@@ -12,7 +12,7 @@ phase 7 finished; phase 9 finished, the site is on
 | 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
 | 4 Core pages | Home with About and Contact; a page for experience and skills | Photo (optional) |
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
-| 6 Insights | Overview, article page, tags, RSS | A first article; schema follows in this phase |
+| 6 Insights | Overview, article page, categories, RSS, first article | Done |
 | 7 Profile README | Shorter README with projects and brand | Done |
 | 8 Quality | Full test round | None |
 | 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Done |

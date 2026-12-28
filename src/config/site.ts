@@ -22,9 +22,10 @@ export const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/DaLuSt' },
 ] as const;
 
-/** Only destinations that exist. Insights follows with the first article. */
+/** Only destinations that exist. */
 export const navigation = [
   { label: 'Projects', href: '/projects/' },
+  { label: 'Insights', href: '/insights/' },
   { label: 'Experience', href: '/experience/' },
   { label: 'Skills', href: '/experience/#skills' },
   { label: 'About', href: '/#about' },
