@@ -1,0 +1,102 @@
+name: Post on LinkedIn
+
+# Posts from linkedin/queue/ to Daan's LinkedIn profile, on a schedule. How it works and how to switch it on: docs/linkedin.md.
+# Off until the repository variable LINKEDIN_ENABLED is "true". Any other value stops it at once.
+on:
+  schedule:
+    # Every 15 minutes from 16:00 to 20:00 in Amsterdam, in summer and winter. The script picks the day and the time.
+    - cron: "*/15 14-18 * * *"
+    # GitHub can skip runs or start them late. These catch up on the same evening.
+    - cron: "37 19-21 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show the next post and the coming days. Untick to post now"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+# One at a time, or two runs could send the same post.
+concurrency:
+  group: linkedin
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  OWNER: ${{ github.repository_owner }}
+
+jobs:
+  # Runs often, so it never sees the key.
+  decide:
+    if: github.ref == 'refs/heads/main' && (vars.LINKEDIN_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.decide.outputs.due }}
+      id: ${{ steps.decide.outputs.id }}
+      date: ${{ steps.decide.outputs.date }}
+      issue: ${{ steps.log.outputs.issue }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Read the log
+        id: log
+        run: |
+          issue=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=linkedin-log&state=all&sort=created&direction=asc" --jq '.[0].number // empty')
+          if [ -z "$issue" ]; then
+            gh label create linkedin-log --color 0a66c2 --description "Log of the LinkedIn posts" --force
+            issue=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="LinkedIn posts: log" -f "labels[]=linkedin-log" \
+              -f body="What went out on LinkedIn. The workflow reads this to choose the next post, so leave the issue and its comments as they are. See docs/linkedin.md." --jq .number)
+          fi
+          echo "issue=$issue" >> "$GITHUB_OUTPUT"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$issue/comments?per_page=100" --jq '.[] | {body, user: {login: .user.login}}' | jq -s . > comments.json
+      - name: Is a post due?
+        id: decide
+        run: node scripts/linkedin/run.ts decide comments.json
+
+  post:
+    needs: decide
+    if: needs.decide.outputs.due == 'true' && vars.LINKEDIN_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: linkedin
+    env:
+      ID: ${{ needs.decide.outputs.id }}
+      DAY: ${{ needs.decide.outputs.date }}
+      ISSUE: ${{ needs.decide.outputs.issue }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # Reads the log again, so running this job a second time cannot send the post twice.
+      - name: Check the post
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments?per_page=100" --jq '.[] | {body, user: {login: .user.login}}' | jq -s . > comments.json
+          if ! node scripts/linkedin/run.ts check "$ID" comments.json 2> problem.txt; then
+            cat problem.txt
+            echo "Not sent on $DAY: \`$ID\` did not pass the check. See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > note.md
+            if ! jq -e --arg id "$ID" --arg day "$DAY" 'any(.[]; .body | contains("Not sent on \($day): `\($id)`"))' comments.json > /dev/null; then
+              gh issue comment "$ISSUE" --body-file note.md
+            fi
+            exit 1
+          fi
+      - name: Log the start
+        run: gh issue comment "$ISSUE" --body "Sending $ID on $DAY"
+      - name: Send
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
+          LINKEDIN_TOKEN_EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}
+          LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION }}
+        run: node scripts/linkedin/run.ts send "$ID" "$DAY"
+      - name: Log the result
+        if: always() && hashFiles('result.md') != ''
+        run: gh issue comment "$ISSUE" --body-file result.md

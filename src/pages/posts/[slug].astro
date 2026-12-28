@@ -1,7 +1,7 @@
 ---
 import ArticleMeta from '../../components/insights/ArticleMeta.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPostPages } from '../../services/content';
+import { getPostPages, getProjects } from '../../services/content';
 
 export async function getStaticPaths() {
   const pages = await getPostPages();
@@ -9,6 +9,8 @@ export async function getStaticPaths() {
 }
 
 const { post, Content } = Astro.props;
+const project = (await getProjects()).find(({ slug }) => slug === post.project);
+const isAtlas = post.project === 'data-initiatives-atlas';
 const atlas = 'https://dalust.github.io/Data-Initiatives-Atlas/';
 ---
 
@@ -21,25 +23,41 @@ const atlas = 'https://dalust.github.io/Data-Initiatives-Atlas/';
     <p class="mt-10"><a class="font-semibold underline hover:text-accent" href={post.linkedin}>Read or reply on LinkedIn</a></p>
   </article>
 
-  <section class="wrap section-gap">
-    <h2 class="text-3xl">Where the facts come from</h2>
-    <p class="mt-4 max-w-[42rem]">
-      The <a class="underline hover:text-accent" href={atlas}>Data Initiatives Atlas</a>, with the official sources{
-        post.atlas.length > 0 ? ' in each entry:' : '.'
-      }
-    </p>
-    {
-      post.atlas.length > 0 && (
-        <ul class="mt-4 grid max-w-[42rem] gap-2">
-          {post.atlas.map(({ id, name }) => (
-            <li>
-              <a class="inline-block py-1 underline hover:text-accent" href={`${atlas}entity/${id}.html`}>
-                {name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-  </section>
+  {
+    isAtlas && (
+      <section class="wrap section-gap">
+        <h2 class="text-3xl">Where the facts come from</h2>
+        <p class="mt-4 max-w-[42rem]">
+          The <a class="underline hover:text-accent" href={atlas}>Data Initiatives Atlas</a>, with the official sources{
+            post.atlas.length > 0 ? ' in each entry:' : '.'
+          }
+        </p>
+        {
+          post.atlas.length > 0 && (
+            <ul class="mt-4 grid max-w-[42rem] gap-2">
+              {post.atlas.map(({ id, name }) => (
+                <li>
+                  <a class="inline-block py-1 underline hover:text-accent" href={`${atlas}entity/${id}.html`}>
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </section>
+    )
+  }
+  {
+    project && !isAtlas && (
+      <section class="wrap section-gap">
+        <h2 class="text-3xl">The project in this post</h2>
+        <p class="mt-4">
+          <a class="font-semibold underline hover:text-accent" href={`/projects/${project.slug}/`}>
+            {project.title}
+          </a>
+        </p>
+      </section>
+    )
+  }
 </BaseLayout>

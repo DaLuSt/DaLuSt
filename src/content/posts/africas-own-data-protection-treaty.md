@@ -3,6 +3,7 @@ title: "Africa's own data protection treaty"
 description: "Europe's GDPR gets the headlines. Africa has its own data protection treaty, and it is in force."
 publishedAt: 2026-12-16
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7539089086075047937/
+project: data-initiatives-atlas
 atlas:
   - { id: INTL-AU-MALABO-CONVENTION, name: "African Union Convention on Cyber Security and Personal Data Protection (Malabo Convention)" }
 status: published

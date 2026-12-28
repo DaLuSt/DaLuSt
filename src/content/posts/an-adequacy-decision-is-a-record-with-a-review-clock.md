@@ -3,6 +3,7 @@ title: "An adequacy decision is a record with a review clock"
 description: "An adequacy decision is not a permission slip. It is a record with a review clock."
 publishedAt: 2026-11-28
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7532397482010411008/
+project: data-initiatives-atlas
 atlas:
   - { id: EU-AD-ADEQUACY, name: "European Commission adequacy decision for Andorra" }
   - { id: EU-AR-ADEQUACY, name: "European Commission adequacy decision for Argentina" }

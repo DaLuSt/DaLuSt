@@ -67,7 +67,8 @@ it('makes addresses from titles', () => {
 });
 
 it('writes known Atlas entries only', () => {
-  const file = postFile({ number: 1, date: '2026-12-27', link, loggedAt: '' }, preparedPost(bank, 1), new Map([['AA-ONE', 'The "One" Act']]));
+  const file = postFile({ date: '2026-12-27', link }, preparedPost(bank, 1), new Map([['AA-ONE', 'The "One" Act']]), 'visible');
+  expect(file).toContain(`linkedin: ${link}\nproject: visible\n`);
   expect(file).toContain('atlas:\n  - { id: AA-ONE, name: "The \\"One\\" Act" }\nstatus: published');
 });
 

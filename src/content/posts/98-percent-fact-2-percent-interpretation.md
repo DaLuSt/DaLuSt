@@ -3,6 +3,7 @@ title: "98 percent fact, 2 percent interpretation"
 description: "Of the 2,545 typed relationships in the Data Initiatives Atlas (November 2026), 2,503 are sourced facts. 42 are our own interpretation."
 publishedAt: 2026-12-19
 linkedin: https://www.linkedin.com/feed/update/urn:li:share:7540165918312710144/
+project: data-initiatives-atlas
 atlas: []
 status: published
 visibility: public

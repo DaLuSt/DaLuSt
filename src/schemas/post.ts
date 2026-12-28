@@ -10,6 +10,7 @@ export const postSchema = z.strictObject({
   description: z.string().min(1).max(240),
   publishedAt: z.coerce.date(),
   linkedin: z.string().regex(linkedInPost),
+  project: z.string().min(1).optional().describe('File name of the project the post is about, without .md'),
   atlas: z
     .array(z.strictObject({ id: z.string().regex(/^[A-Z0-9-]+$/), name: z.string().min(1) }))
     .default([])

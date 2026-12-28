@@ -33,11 +33,13 @@ and the RSS feed follow by themselves. Write drafts outside this public reposito
 
 ## Short posts from LinkedIn
 
-`src/content/posts/` holds the posts that have gone out on LinkedIn, with the text they had that day. The
-[Data Initiatives Atlas repository](https://github.com/DaLuSt/Data-Initiatives-Atlas) prepares, schedules and logs them.
-`.github/workflows/posts.yml` reads that log once a day and adds what is new. It puts the new files on the branch `posts-sync`,
+`src/content/posts/` holds the posts that have gone out on LinkedIn, with the text they had that day. [Posts on LinkedIn](linkedin.md)
+explains how they go out. Until December 2026 the
+[Data Initiatives Atlas repository](https://github.com/DaLuSt/Data-Initiatives-Atlas) did that.
+`.github/workflows/posts.yml` reads both logs once a day and adds what is new. It puts the new files on the branch `posts-sync`,
 runs the tests there, and moves `main` forward only if they pass; Cloudflare then publishes. To run it by hand: `npm run sync-posts`.
 
+- A post that announces an article is left out, because the article is on the site already.
 - A post that has not gone out has no LinkedIn link in the log, and without that link neither the script nor the build accepts it.
 - An existing file is never changed, so it can be corrected here.
 - To take a post off the site, set `visibility: private`. Do not delete the file, or the next run adds it again.
