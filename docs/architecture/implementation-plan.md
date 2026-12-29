@@ -56,7 +56,7 @@ Folders are created when they get their first file.
 
 - Type check, unit tests for the content service, production build.
 - Publication test: fixtures that are draft or private must not occur anywhere in `dist/`.
-- Playwright with axe on every page type, in both themes, at 390, 768 and 1440 pixels.
+- Playwright with axe on every page type, in both themes, at 390, 768 and 1440 pixels, in Chromium, Firefox and WebKit.
 - Check of internal links and of unique titles and descriptions.
 
 Automated checks find only part of all accessibility problems, so phase 8 also had a keyboard round. A check by a person

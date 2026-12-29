@@ -193,7 +193,8 @@ test('loads two font files, and nothing from other sites', async ({ page, baseUR
   const urls: string[] = [];
   page.on('request', (request) => urls.push(request.url()));
   await page.goto('/', { waitUntil: 'networkidle' });
-  expect(urls.filter((url) => url.endsWith('.woff2'))).toHaveLength(2);
+  // Different files: WebKit asks the test server twice for the preloaded font, but not a server that caches like the real one.
+  expect(new Set(urls.filter((url) => url.endsWith('.woff2'))).size).toBe(2);
   expect(urls.filter((url) => !url.startsWith(baseURL!))).toEqual([]);
 });
 

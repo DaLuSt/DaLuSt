@@ -9,6 +9,7 @@ npm run check      # types
 npm test           # unit tests, and a build that proves non-public content stays out
 npm run build
 npm run test:e2e   # browser and accessibility tests on the build; first time: npx playwright install chromium
+                   # BROWSER=firefox or BROWSER=webkit (Safari) runs them there; CI runs all three
 ```
 
 ## Add a project
