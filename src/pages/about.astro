@@ -1,0 +1,88 @@
+---
+import { site, socialLinks } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const principles = [
+  ['Understanding comes first.', 'Complexity is the toll you pay for leaving out understanding and context.'],
+  ['Advice shows its reasons.', 'You should be able to see what would change it.'],
+  ['Missing stays missing.', 'An empty field with an explanation is better than a guess.'],
+  ['AI may draft, people decide.', 'I build with AI coding agents, with checks and sources that people can follow.'],
+];
+---
+
+<BaseLayout title="About" description="Daan Steur is a data architect with a background in the life sciences. The route there, the way of working, and the projects.">
+  <div class="wrap pt-10 md:pt-16">
+    <h1 class="max-w-[14ch] text-[clamp(2.6rem,7vw,5.4rem)] leading-none tracking-[-0.045em]">I like problems that nobody has drawn yet</h1>
+    <p class="mt-8 max-w-[30ch] font-serif text-[clamp(1.5rem,2.8vw,2.2rem)] leading-tight text-accent md:ml-[calc((100%-2.5rem)/3+2.5rem)]">
+      Laws that refer to each other. Data that means something different in every department. Decisions whose reasons got lost.
+    </p>
+  </div>
+
+  <section class="wrap section-gap grid gap-x-10 gap-y-6 md:grid-cols-[4fr_8fr]">
+    <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">It started with potatoes</h2>
+    <div class="grid max-w-[42rem] gap-4 text-lg">
+      <p>
+        One of my first research projects was about the DNA of potatoes: which parts of it are linked to protein? Later I worked with the
+        samples of a long-running population study, and compared scoring systems that should recognise an infection in emergency care.
+      </p>
+      <p>
+        One of those projects was about what happens to a sample before anyone analyses it, and how that influences the result. I still think
+        about data that way. A figure has a history, and you need to know it before you can rely on the figure.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section-gap grid gap-x-10 gap-y-6 md:grid-cols-[4fr_8fr]">
+    <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">What I do now</h2>
+    <div class="grid max-w-[42rem] gap-4 text-lg">
+      <p>
+        I am a data architect in the mobility sector. I connect strategy, business processes and IT, with clear definitions and clear
+        agreements about who is responsible for what. Good data management should be the natural way of working, not an extra administrative
+        process.
+      </p>
+      <p>
+        I am also a member of a working group of DAMA-NL and NOREA. We are developing a public control framework, so that organisations can
+        assess their data management in the same way, and IT auditors can test it.
+      </p>
+    </div>
+  </section>
+
+  <section class="mt-24 bg-band py-20 text-band-text md:py-28">
+    <div class="wrap grid gap-10 md:grid-cols-[4fr_8fr]">
+      <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">How I work</h2>
+      <ul class="grid gap-8">
+        {
+          principles.map(([rule, why]) => (
+            <li class="border-t border-band-soft/30 pt-5">
+              <h3 class="text-2xl">{rule}</h3>
+              <p class="mt-1 text-lg text-band-soft">{why}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section-gap grid gap-x-10 gap-y-6 md:grid-cols-[4fr_8fr]">
+    <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">What I build</h2>
+    <div class="max-w-[42rem] text-lg">
+      <p>
+        In my own projects I bring complex public information together and show where it comes from: road safety in Europe, the laws and
+        standards that govern data, new Dutch and European legislation, and the reasons behind architecture decisions. All of it is open
+        source.
+      </p>
+      <p class="mt-6 flex flex-wrap gap-x-8 gap-y-2 font-semibold">
+        <a class="underline hover:text-accent" href="/projects/">See the projects</a>
+        <a class="underline hover:text-accent" href="/experience/">Experience and skills</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section-gap">
+    <h2 class="max-w-[18ch] text-[clamp(2.2rem,5.6vw,4.4rem)] leading-[1.02] tracking-[-0.04em]">Working on something tangled? Tell me about it.</h2>
+    <p class="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-lg font-semibold md:text-xl">
+      <a class="break-words underline hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="underline hover:text-accent" href={socialLinks[0].href}>LinkedIn</a>
+    </p>
+  </section>
+</BaseLayout>

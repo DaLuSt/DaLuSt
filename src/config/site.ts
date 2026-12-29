@@ -28,6 +28,6 @@ export const navigation = [
   { label: 'Insights', href: '/insights/' },
   { label: 'Experience', href: '/experience/' },
   { label: 'Skills', href: '/experience/#skills' },
-  { label: 'About', href: '/#about' },
+  { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/#contact' },
 ] as const;

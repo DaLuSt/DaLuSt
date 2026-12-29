@@ -19,11 +19,7 @@ read by anyone.
 **Short.** Daan Steur is a data architect in the mobility sector. Daan works on how organisations define, govern and use
 their data, and builds open-source projects that make complex public information easier to follow.
 
-**First person, draft for the About page.** I work at the intersection of data, technology and organisations. I like problems
-that nobody has quite drawn yet: laws that refer to each other, data that means something different in every department,
-decisions whose reasons got lost. My background is in biomedical, biotechnological and health sciences. Today I am a data
-architect in the mobility sector. I also build open tools that bring official information together and show where it
-comes from.
+**First person.** The text that Daan approved on 2026-12-29 is the About page, `src/pages/about.astro`.
 
 ## Positioning
 
