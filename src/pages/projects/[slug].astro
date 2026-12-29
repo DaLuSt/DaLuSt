@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import ArticleList from '../../components/insights/ArticleList.astro';
 import Figures from '../../components/projects/Figures.astro';
 import Flow from '../../components/projects/Flow.astro';
 import TryDecision from '../../components/projects/TryDecision.astro';
@@ -11,7 +12,8 @@ export async function getStaticPaths() {
   return pages.map((page) => ({ params: { slug: page.project.slug }, props: page }));
 }
 
-const { project, Content, related } = Astro.props;
+const { project, Content, articles, posts, related } = Astro.props;
+const recentPosts = posts.slice(0, 3);
 ---
 
 <BaseLayout title={project.title} description={project.description}>
@@ -93,6 +95,33 @@ const { project, Content, related } = Astro.props;
     {project.tryDecision && <TryDecision />}
   </article>
 
+  {
+    articles.length > 0 && (
+      <section class="wrap section-gap">
+        <h2 class="text-3xl">{articles.length > 1 ? 'Articles about this project' : 'Article about this project'}</h2>
+        <div class="mt-6">
+          <ArticleList articles={articles} />
+        </div>
+      </section>
+    )
+  }
+  {
+    recentPosts.length > 0 && (
+      <section class="wrap section-gap">
+        <h2 class="text-3xl">{recentPosts.length > 1 ? 'Short posts about this project' : 'Short post about this project'}</h2>
+        <div class="mt-6">
+          <ArticleList articles={recentPosts} base="/posts/" />
+        </div>
+        {posts.length > recentPosts.length && (
+          <p class="mt-4 font-semibold">
+            <a class="underline hover:text-accent" href="/posts/">
+              All short posts
+            </a>
+          </p>
+        )}
+      </section>
+    )
+  }
   {
     related.length > 0 && (
       <section class="wrap section-gap">
