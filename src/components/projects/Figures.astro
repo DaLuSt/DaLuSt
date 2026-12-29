@@ -1,0 +1,31 @@
+---
+/** How large a project is now, from its own data. Refreshed once a week by scripts/sync-figures.ts. */
+import data from '../../data/figures.json';
+
+interface Props {
+  project: string;
+  title: string;
+}
+
+const { project, title } = Astro.props;
+const found = (data.projects as Record<string, { date: string; figures: { value: number; label: string }[] } | undefined>)[project];
+const date = found && new Date(found.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+{
+  found && (
+    <section class="wrap pt-12 md:pt-16" aria-label={`${title} in figures`} data-figures>
+      <dl class="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4">
+        {found.figures.map(({ value, label }) => (
+          <div class="flex flex-col-reverse justify-end border-t-2 border-(--line-1) pt-3">
+            <dt class="max-w-[24ch] leading-snug text-soft">{label}</dt>
+            <dd class="font-serif text-[clamp(2rem,4.4vw,3.2rem)] leading-tight text-accent">{value.toLocaleString('en-GB')}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-6 text-[0.95rem] text-soft">
+        From the project’s own data of <time datetime={found.date}>{date}</time>.
+      </p>
+    </section>
+  )
+}

@@ -45,6 +45,15 @@ site as soon as it is approved, often before LinkedIn.
 - The closing link and the hashtags are left out. The page links to the project or to the entries in the Atlas.
 - The oldest six posts went out from the Atlas repository, so they are not in the queue.
 
+## Figures on the project pages
+
+`scripts/figures.ts` says which figures each project page shows and how they follow from the data that the project publishes.
+`npm run sync-figures` refreshes `src/data/figures.json`. The daily job `.github/workflows/posts.yml` does that once a week.
+
+- The page shows the day of the data, so an old figure is never presented as new.
+- If a project cannot be read, or its first figure halves, the old figures stay and the run on GitHub shows a warning.
+- LexScope leaves budget laws out of its own counts, so they are left out here too.
+
 ## The decision to try
 
 The page of the Architecture Knowledge Graph lets visitors try one decision. `src/data/da-adr-0006.json` is an unchanged copy of
