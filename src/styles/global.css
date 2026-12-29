@@ -49,6 +49,27 @@
   color-scheme: dark;
 }
 
+/* Safari before 17.5 does not know light-dark(). It gets the light theme, without the button to change it. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root,
+  :root[data-theme] {
+    --color-bg: #f5f3ee;
+    --color-surface: #eae6dd;
+    --color-text: #101b2d;
+    --color-soft: #566273;
+    --color-accent: #34588f;
+    --color-rule: #cfcbc0;
+    --color-band: #101b2d;
+    --line-1: #34588f;
+    --line-4: #8a5a1c;
+    --line-5: #101b2d;
+    color-scheme: light;
+  }
+  #theme-toggle {
+    display: none;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
