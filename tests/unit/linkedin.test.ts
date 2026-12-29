@@ -121,18 +121,25 @@ describe('next', () => {
 describe('decide', () => {
   const queue = [post('a'), post('b')];
   const target = targetMinute('2027-01-02');
-  it('waits for the time of the day, and catches up later that evening', () => {
+  it('waits for the time of the day, and sends nothing from 20:00', () => {
     expect(decide(queue, [], '2027-01-02', target - 1).due).toBe(false);
     expect(decide(queue, [], '2027-01-02', target)).toMatchObject({ due: true, id: 'a' });
-    expect(decide(queue, [], '2027-01-02', 23 * 60)).toMatchObject({ due: true, id: 'a' });
+    expect(decide(queue, [], '2027-01-02', 20 * 60 - 1)).toMatchObject({ due: true, id: 'a' });
+    expect(decide(queue, [], '2027-01-02', 20 * 60).due).toBe(false);
+    expect(decide(queue, [], '2027-01-02', 23 * 60).due).toBe(false);
   });
   it.each(['posted', 'failed', 'sending'] as const)('does nothing more on a day that has "%s"', (step) => {
     expect(decide(queue, [{ step, id: 'a', date: '2027-01-02' }], '2027-01-02', target).due).toBe(false);
   });
   it('keeps to the posting days, unless a post has that date', () => {
-    expect(decide(queue, [], '2027-01-05', 23 * 60).due).toBe(false);
-    expect(decide([post('a', { date: '2027-01-05' })], [], '2027-01-05', 23 * 60).due).toBe(true);
-    expect(decide([post('a', { date: '2027-01-01' })], [], '2027-01-01', 23 * 60).due).toBe(false);
+    expect(decide(queue, [], '2027-01-05', 19 * 60).due).toBe(false);
+    expect(decide([post('a', { date: '2027-01-05' })], [], '2027-01-05', 19 * 60).due).toBe(true);
+    expect(decide([post('a', { date: '2027-01-01' })], [], '2027-01-01', 19 * 60).due).toBe(false);
+  });
+  it('keeps a missed date for the next posting day', () => {
+    const missed = [post('a', { date: '2027-01-04' })];
+    expect(decide(missed, [], '2027-01-05', 19 * 60).due).toBe(false);
+    expect(decide(missed, [], '2027-01-09', 19 * 60)).toMatchObject({ due: true, id: 'a' });
   });
   it('sends every post once in a year of real runs', () => {
     const many = Array.from({ length: 60 }, (_, i) => (i % 2 ? post(`own-${i}`) : atlas(`atlas-${i}`)));
@@ -205,6 +212,9 @@ describe('the workflow', () => {
     expect(workflow).not.toMatch(/^ {2}(pull_request|push|pull_request_target|issues|issue_comment):\s*$/m);
     expect(postJob).toContain("vars.LINKEDIN_ENABLED == 'true'");
     expect(workflow).toContain('default: true');
+  });
+  it('checks the day and the time again just before it sends', () => {
+    expect(postJob).toContain('run.ts check "$ID" comments.json "$DAY"');
   });
   it('writes to the log before it sends', () => {
     expect(postJob.indexOf('Log the start')).toBeLessThan(postJob.indexOf('name: Send'));

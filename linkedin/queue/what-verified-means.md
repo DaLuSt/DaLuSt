@@ -3,6 +3,7 @@ title: What "verified" means when an AI agent says it
 order: 2
 article: what-counts-as-verified
 date: 2027-01-04
+hold: another version of this article is already planned on LinkedIn
 ---
 
 "Verified" is a comforting word. It sounds as if someone has looked, so you don't have to.
