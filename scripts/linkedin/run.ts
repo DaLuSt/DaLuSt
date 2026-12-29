@@ -2,6 +2,7 @@
  * The commands of .github/workflows/linkedin.yml. See docs/linkedin.md.
  *
  *   queue [comments.json]        what is waiting, and in which order it goes out
+ *   wait <comments.json>         minutes until today's post is due, 0 if there is nothing to wait for
  *   decide <comments.json>       is a post due now?
  *   check <id> <comments.json> <date>   stops if the post was sent already, it is too late, or its article is not live
  *   send <id> <date>             sends the post and writes the line for the log to result.md
@@ -52,6 +53,10 @@ switch (command) {
     const held = queue.filter(({ hold }) => hold).map(({ title, hold }) => `on hold: ${title} (${hold})`);
     console.log([...planned, ...held].join('\n') || 'Nothing is planned.');
     console.log(`\n${waiting(queue, log).length} posts are waiting, ${planned.length} have a day.`);
+    break;
+  }
+  case 'wait': {
+    console.log((!manual && decide(queue, readComments(args[0]), date, minute).wait) || 0);
     break;
   }
   case 'decide': {

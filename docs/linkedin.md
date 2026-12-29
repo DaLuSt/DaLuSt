@@ -3,7 +3,18 @@
 Approved posts go to Daan's LinkedIn profile by themselves, on a schedule. The workflow is
 [linkedin.yml](../.github/workflows/linkedin.yml), the code is in `scripts/linkedin/`, and the posts are in `linkedin/queue/`.
 
-**It is off** until Daan has done the steps under [Switch it on](#switch-it-on).
+It has been on since 29 December 2026. [Switch it on](#switch-it-on) says how that was done and how to stop it.
+
+## The route of a text
+
+dalust.me is the centre: every text leads there first, and from there to the project.
+
+1. A draft is written outside this repository, because everything here is public.
+2. Daan approves it.
+3. An article goes to `src/content/insights/` and is on dalust.me as soon as it is merged.
+4. The post for LinkedIn goes to `linkedin/queue/`. It links to the article, or to the page of the project on dalust.me, never
+   straight to the website of the project. The tests refuse anything else.
+5. The page on dalust.me links on to the project.
 
 ## Add a post
 
@@ -18,6 +29,8 @@ project: data-initiatives-atlas
 ---
 
 The text, exactly as LinkedIn should show it.
+
+Explore: https://dalust.me/projects/data-initiatives-atlas/
 
 #dataarchitecture
 ```
@@ -39,6 +52,8 @@ The tests check every file.
 
 - Every Saturday and one other weekday, which differs per week, between 16:00 and 20:00 in Amsterdam. Never
   outside those hours: if GitHub starts too late, the post goes out on the next posting day.
+- GitHub starts scheduled runs hours late. From 24 November to 28 December 2026, a run of the old Atlas schedule started within
+  these hours on only 8 of 32 days. So runs are now planned all day, and one that starts up to five and a half hours early waits.
 - Not on a Dutch public holiday. That post moves to the next free day.
 - At most one post or attempt a day.
 - At most one post in three is about the Atlas: after one, two others go first. If there are no others, nothing goes out.
@@ -77,7 +92,8 @@ Only Daan can do this. Nobody else needs to see the key: never put it in a file,
 4. **On.** *Settings → Secrets and variables → Actions → Variables*: add the repository variable `LINKEDIN_ENABLED` with the value
    `true`.
 
-**To stop:** delete `LINKEDIN_ENABLED`. **To post now:** run the workflow with "Only show" unticked. That needs the switch to be on, and
+**To stop:** delete `LINKEDIN_ENABLED`, and cancel a run under *Actions* that is still waiting. To stop one post, add a `hold` line.
+**To post now:** run the workflow with "Only show" unticked. That needs the switch to be on, and
 is the only way to post outside the hours above.
 
 ## Renew the key

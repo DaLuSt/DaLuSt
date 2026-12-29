@@ -1,12 +1,12 @@
 name: Post on LinkedIn
 
 # Posts from linkedin/queue/ to Daan's LinkedIn profile, on a schedule. How it works and how to switch it on: docs/linkedin.md.
-# Off until the repository variable LINKEDIN_ENABLED is "true". Any other value stops it at once.
+# Only runs while the repository variable LINKEDIN_ENABLED is "true". To stop: change it, and cancel a run that is waiting.
 on:
   schedule:
-    # Covers 16:00 to 20:00 in Amsterdam, in summer and winter. The script picks the day and the time, and sends nothing outside
-    # those hours, also when GitHub starts a run late.
-    - cron: "*/15 14-18 * * *"
+    # GitHub starts these runs hours late, and not all of them. So they are spread over the day, and a run that starts before
+    # today's time waits for it. The script picks the day and the time, and sends nothing outside 16:00 to 20:00 in Amsterdam.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,9 +18,9 @@ permissions:
   contents: read
   issues: write
 
-# One at a time, or two runs could send the same post.
+# One scheduled run at a time. A run started by hand does not have to wait for it.
 concurrency:
-  group: linkedin
+  group: linkedin-${{ github.event_name }}
   cancel-in-progress: false
 
 env:
@@ -32,7 +32,7 @@ jobs:
   decide:
     if: github.ref == 'refs/heads/main' && (vars.LINKEDIN_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     outputs:
       due: ${{ steps.decide.outputs.due }}
       id: ${{ steps.decide.outputs.id }}
@@ -40,6 +40,8 @@ jobs:
       issue: ${{ steps.log.outputs.issue }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
@@ -55,6 +57,18 @@ jobs:
           fi
           echo "issue=$issue" >> "$GITHUB_OUTPUT"
           gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$issue/comments?per_page=100" --jq '.[] | {body, user: {login: .user.login}}' | jq -s . > comments.json
+      # Afterwards the queue and the log are read again: a post can be put on hold or sent by hand in the meantime.
+      - name: Wait for today's time
+        env:
+          ISSUE: ${{ steps.log.outputs.issue }}
+        run: |
+          minutes=$(node scripts/linkedin/run.ts wait comments.json)
+          if [ "$minutes" -gt 0 ]; then
+            echo "Waiting $minutes minutes"
+            sleep "${minutes}m"
+            git pull --quiet --ff-only origin main
+            gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments?per_page=100" --jq '.[] | {body, user: {login: .user.login}}' | jq -s . > comments.json
+          fi
       - name: Is a post due?
         id: decide
         run: node scripts/linkedin/run.ts decide comments.json
@@ -64,6 +78,10 @@ jobs:
     if: needs.decide.outputs.due == 'true' && vars.LINKEDIN_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # One at a time, or two runs could send the same post.
+    concurrency:
+      group: linkedin-post
+      cancel-in-progress: false
     environment: linkedin
     env:
       ID: ${{ needs.decide.outputs.id }}
@@ -71,6 +89,8 @@ jobs:
       ISSUE: ${{ needs.decide.outputs.issue }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc

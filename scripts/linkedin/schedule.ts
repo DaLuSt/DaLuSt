@@ -25,6 +25,9 @@ const draw = (seed: string, size: number) => Number(BigInt(`0x${createHash('sha2
 /** Nothing goes out on schedule before 16:00 or from 20:00, however late GitHub starts a run. */
 export const inWindow = (minute: number) => minute >= START && minute < END;
 
+/** GitHub stops a job after six hours, so a run waits at most this many minutes for the time of the day. */
+export const LONGEST_WAIT = 330;
+
 /** Minute of the day from which that day's post may go out: 16:00 to 19:44. */
 export const targetMinute = (date: string) => START + draw(`${date}|`, END - WAKE_EVERY - START);
 
@@ -107,6 +110,8 @@ export interface Decision {
   due: boolean;
   id?: string;
   reason: string;
+  /** Minutes until the post is due, if a run that has started already can wait for it. */
+  wait?: number;
 }
 
 export function decide(queue: QueuedPost[], log: Entry[], date: string, minute: number): Decision {
@@ -120,7 +125,8 @@ export function decide(queue: QueuedPost[], log: Entry[], date: string, minute: 
     return no(waiting(queue, log).length ? 'Only posts about the Atlas or for a later date are left. Add other posts first.' : 'The queue is empty.');
   }
   const target = targetMinute(date);
-  if (minute < target) return no(`Too early: today's time is ${clock(target)}.`);
+  const wait = target - minute;
+  if (wait > 0) return { ...no(`Too early: today's time is ${clock(target)}.`), ...(wait <= LONGEST_WAIT ? { wait } : {}) };
   // GitHub can start a run hours late. Then the post waits for the next posting day.
   if (!inWindow(minute)) return no(`Too late: nothing goes out from ${clock(END)}.`);
   return { due: true, id: post.id, reason: `Today's time, ${clock(target)}, has passed.` };

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { logLine, readLog, type Entry } from '../../scripts/linkedin/log';
 import { ATLAS, parsePost, readQueue, type QueuedPost } from '../../scripts/linkedin/queue';
-import { addDays, amsterdam, decide, isHoliday, isPostingDay, next, targetMinute, WAKE_EVERY } from '../../scripts/linkedin/schedule';
+import { addDays, amsterdam, decide, isHoliday, isPostingDay, LONGEST_WAIT, next, targetMinute, WAKE_EVERY } from '../../scripts/linkedin/schedule';
 import { apiVersion, escapeText, send } from '../../scripts/linkedin/send';
 
 const post = (id: string, more: Partial<QueuedPost> = {}): QueuedPost => ({ id, title: id, order: 1, text: 'Text', entities: [], ...more });
@@ -20,6 +20,14 @@ describe('the posts in linkedin/queue', () => {
     expect(item.text).not.toMatch(/\*\*|^#+ |\]\(/m); // LinkedIn shows Markdown as it is typed.
     if (item.project) expect(existsSync(`src/content/projects/${item.project}.md`)).toBe(true);
     if (item.date) expect(isHoliday(item.date)).toBe(false);
+    // Every post leads to dalust.me, and from there to the project.
+    const links = [...item.text.matchAll(/https?:\/\/[^\s)]+/g)].map(([link]) => link);
+    expect(links).not.toEqual([]);
+    for (const link of links) {
+      const [, section, name] = /^https:\/\/dalust\.me\/(projects|insights)\/([a-z0-9-]+)\/$/.exec(link) ?? [];
+      expect(section, `${link} is not a project or an article on dalust.me`).toBeDefined();
+      expect(readFileSync(`src/content/${section}/${name}.md`, 'utf8')).toMatch(/^status: published\nvisibility: public$/m);
+    }
     if (item.article) {
       expect(item.text).toContain(`https://dalust.me/insights/${item.article}/`);
       expect(readFileSync(`src/content/insights/${item.article}.md`, 'utf8')).toMatch(/^status: published\nvisibility: public$/m);
@@ -128,6 +136,13 @@ describe('decide', () => {
     expect(decide(queue, [], '2027-01-02', 20 * 60).due).toBe(false);
     expect(decide(queue, [], '2027-01-02', 23 * 60).due).toBe(false);
   });
+  it('lets a run that starts early wait, but not longer than GitHub allows', () => {
+    expect(decide(queue, [], '2027-01-02', target - 90)).toMatchObject({ due: false, wait: 90 });
+    expect(decide(queue, [], '2027-01-02', target - LONGEST_WAIT).wait).toBe(LONGEST_WAIT);
+    expect(decide(queue, [], '2027-01-02', target - LONGEST_WAIT - 1).wait).toBeUndefined();
+    expect(decide(queue, [], '2027-01-05', target - 90).wait).toBeUndefined();
+    expect(decide(queue, [{ step: 'posted', id: 'a', date: '2027-01-02' }], '2027-01-02', target - 90).wait).toBeUndefined();
+  });
   it.each(['posted', 'failed', 'sending'] as const)('does nothing more on a day that has "%s"', (step) => {
     expect(decide(queue, [{ step, id: 'a', date: '2027-01-02' }], '2027-01-02', target).due).toBe(false);
   });
@@ -215,6 +230,13 @@ describe('the workflow', () => {
   });
   it('checks the day and the time again just before it sends', () => {
     expect(postJob).toContain('run.ts check "$ID" comments.json "$DAY"');
+  });
+  it('reads the queue and the log again after waiting', () => {
+    const wait = decideJob.slice(decideJob.indexOf("Wait for today's time"), decideJob.indexOf('Is a post due?'));
+    expect(wait.indexOf('git pull')).toBeGreaterThan(wait.indexOf('sleep'));
+    expect(wait.indexOf('> comments.json')).toBeGreaterThan(wait.indexOf('sleep'));
+    expect(workflow.match(/ref: main$/gm)).toHaveLength(2);
+    expect(Number(/timeout-minutes: (\d+)/.exec(decideJob)![1])).toBeGreaterThan(LONGEST_WAIT);
   });
   it('writes to the log before it sends', () => {
     expect(postJob.indexOf('Log the start')).toBeLessThan(postJob.indexOf('name: Send'));
