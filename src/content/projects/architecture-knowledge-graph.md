@@ -11,6 +11,7 @@ featured: true
 order: 4
 cover: ./images/architecture-knowledge-graph.png
 coverAlt: Homepage of the Architecture Knowledge Graph, with a drawing of connected concepts, patterns and principles
+tryDecision: true
 demo: https://archknowledge.github.io/
 repository: https://github.com/ArchKnowledge/Architecture-Knowledge-Graph
 flow:

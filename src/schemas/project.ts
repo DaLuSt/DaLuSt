@@ -26,6 +26,7 @@ export const projectSchema = <Image extends z.ZodType>(image: Image) =>
           fallback: z.string().min(1).optional().describe('What happens when a step cannot be completed'),
         })
         .optional(),
+      tryDecision: z.boolean().default(false).describe('Shows the interactive decision of the Architecture Knowledge Graph'),
       demo: httpsUrl.optional(),
       repository: httpsUrl.optional(),
     })
