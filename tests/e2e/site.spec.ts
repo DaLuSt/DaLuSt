@@ -46,6 +46,29 @@ for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/'
   });
 }
 
+for (const [path, label, value] of [
+  ['/projects/', 'Projects', 'page'],
+  ['/projects/lexscope/', 'Projects', 'true'],
+  ['/insights/', 'Insights', 'page'],
+  ['/insights/start-date-of-a-law/', 'Insights', 'true'],
+  ['/posts/', 'Insights', 'true'],
+  ['/posts/core-important-other/', 'Insights', 'true'],
+  ['/experience/', 'Experience', 'page'],
+  ['/', undefined, undefined],
+  ['/privacy/', undefined, undefined],
+] as const) {
+  test(`${path}: the menu marks ${label ?? 'nothing'}`, async ({ page }) => {
+    await page.goto(path);
+    const marked = page.getByRole('navigation', { name: 'Main' }).locator('[aria-current]');
+    await expect(marked).toHaveCount(label ? 1 : 0);
+    if (!label) return;
+    await expect(marked).toHaveText(label);
+    await expect(marked).toHaveAttribute('aria-current', value);
+    // Visible without relying on colour.
+    await expect(marked).toHaveCSS('text-decoration-line', 'underline');
+  });
+}
+
 test('every internal link on every page has a target', async ({ page, request }) => {
   const queue = ['/'];
   const seen = new Set<string>(queue);

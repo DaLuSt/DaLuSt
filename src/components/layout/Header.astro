@@ -1,6 +1,15 @@
 ---
 import { navigation, site } from '../../config/site';
 import ThemeToggle from './ThemeToggle.astro';
+
+// Short posts have no menu item of their own. They are reached from Insights.
+const path = Astro.url.pathname.replace(/^\/posts\/.*/, '/insights/posts/');
+
+/** "page" on the page itself, "true" on a page below it. Links to a part of a page are never marked. */
+const current = (href: string) => {
+  if (href === path) return 'page';
+  return !href.includes('#') && path.startsWith(href) ? 'true' : undefined;
+};
 ---
 
 <header class="wrap flex flex-wrap items-center gap-x-8 gap-y-2 py-6">
@@ -10,7 +19,11 @@ import ThemeToggle from './ThemeToggle.astro';
       {
         navigation.map(({ label, href }) => (
           <li>
-            <a class="inline-block py-1.5 font-medium no-underline hover:underline" href={href}>
+            <a
+              class="inline-block py-1.5 font-medium no-underline underline-offset-[0.4em] hover:underline aria-[current]:underline aria-[current]:decoration-2"
+              href={href}
+              aria-current={current(href)}
+            >
               {label}
             </a>
           </li>
