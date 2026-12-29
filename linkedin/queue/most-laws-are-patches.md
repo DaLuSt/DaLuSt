@@ -19,6 +19,6 @@ So the name of a law and the year in its title tell you surprisingly little. "Th
 
 If your register holds only the original text of each law, how do you know what actually applies today?
 
-Explore: https://dalust.github.io/Data-Initiatives-Atlas/
+Explore: https://dalust.me/projects/data-initiatives-atlas/
 
 #legaltech #consolidation #metadata #datagovernance #Git
