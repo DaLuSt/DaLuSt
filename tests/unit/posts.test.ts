@@ -1,55 +1,26 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { postFile, preparedPost, publishedPosts, slug, toMarkdown } from '../../scripts/posts';
+import { readQueue, type QueuedPost } from '../../scripts/linkedin/queue';
+import { field, forSite, postFile, toMarkdown, withLink } from '../../scripts/posts';
 import { postSchema } from '../../src/schemas/post';
 
 const link = 'https://www.linkedin.com/feed/update/urn:li:share:123/';
-const comment = (body: string, login = 'github-actions[bot]') => ({ body, created_at: '2026-12-27T18:39:49Z', user: { login } });
+const folder = 'src/content/posts/';
+const queue = readQueue();
+const advice = 'run "npm run sync-posts" and commit the result';
 
-describe('publishedPosts', () => {
-  it('reads what was logged as posted', () => {
-    expect(publishedPosts([comment(`Posted idea post 8 on 2026-12-27: ${link}`)])).toEqual([
-      { number: 8, date: '2026-12-27', link, loggedAt: '2026-12-27T18:39:49Z' },
-    ]);
+describe('the short posts on the site', () => {
+  it.each(queue.filter(forSite))('$id has a page with the approved text', (post) => {
+    expect(existsSync(`${folder}${post.id}.md`), advice).toBe(true);
+    const page = readFileSync(`${folder}${post.id}.md`, 'utf8');
+    // Once it is out on LinkedIn, the page may be corrected.
+    if (!field(page, 'linkedin')) expect(page.split('\n---\n\n')[1], advice).toBe(`${toMarkdown(post.text)}\n`);
   });
-  it.each([
-    ['a failure', comment('Failed idea post 9 on 2027-01-02: see the run')],
-    ['a post skipped by hand', comment('Posted idea post 9 on 2027-01-02: by hand')],
-    ['a comment by someone else', comment(`Posted idea post 9 on 2027-01-02: ${link}`, 'someone')],
-    ['a link to another site', comment('Posted idea post 9 on 2027-01-02: https://example.com/')],
-    ['text around the line', comment(`Posted idea post 9 on 2027-01-02: ${link}\nmore`)],
-  ])('ignores %s', (_, entry) => {
-    expect(publishedPosts([entry])).toEqual([]);
-  });
-});
-
-const bank = `## 3. Idea posts
-
-### Post 1. First
-
-*Kind: Fact. Atlas entities: AA-ONE, AA-, site statistics (edges).*
-
-\`\`\`text
-Is this "first"?
-
-Text.
-
-#data
-\`\`\`
-
-### Post 10. Tenth
-
-\`\`\`text
-UPCOMING
-\`\`\`
-`;
-
-describe('preparedPost', () => {
-  it('takes only the post that was asked for', () => {
-    const post = preparedPost(bank, 1);
-    expect(post).toEqual({ title: 'First', entities: ['AA-ONE', 'AA-', 'site statistics (edges)'], text: 'Is this "first"?\n\nText.\n\n#data' });
-  });
-  it('stops at a post that is missing', () => {
-    expect(() => preparedPost(bank, 2)).toThrow('Post 2');
+  it('were all approved: each is in the queue or has been on LinkedIn', () => {
+    for (const name of readdirSync(folder)) {
+      const queued = queue.some((post) => `${post.id}.md` === name && !post.article);
+      expect(queued || field(readFileSync(folder + name, 'utf8'), 'linkedin'), name).toBeTruthy();
+    }
   });
 });
 
@@ -62,19 +33,30 @@ describe('toMarkdown', () => {
   });
 });
 
-it('makes addresses from titles', () => {
-  expect(slug('Africa’s café: 98 percent, really?')).toBe('africas-cafe-98-percent-really');
+describe('postFile', () => {
+  const post: QueuedPost = { id: 'first', title: 'First', order: 1, project: 'visible', entities: ['AA-ONE'], text: 'Is this "first"?\n\nText.\n\n#data' };
+  const names = new Map([['AA-ONE', 'The "One" Act']]);
+  it('writes the fields and the text, without a link to LinkedIn', () => {
+    expect(postFile(post, '2026-12-29', names)).toBe(
+      '---\ntitle: "First"\ndescription: "Is this \\"first\\"?"\npublishedAt: 2026-12-29\nproject: visible\natlas:\n  - { id: AA-ONE, name: "The \\"One\\" Act" }\nstatus: published\nvisibility: public\n---\n\nIs this "first"?\n\nText.\n',
+    );
+  });
+  it('stops at an entry that is not in the Atlas', () => {
+    expect(() => postFile(post, '2026-12-29', new Map())).toThrow('AA-ONE');
+  });
+  it('adds the link once and keeps the date', () => {
+    const file = withLink(postFile(post, '2026-12-29', names), link);
+    expect(file).toContain(`publishedAt: 2026-12-29\nlinkedin: ${link}\n`);
+    expect(field(file, 'linkedin')).toBe(link);
+  });
+  it('leaves out posts on hold and posts about an article', () => {
+    expect([post, { ...post, hold: 'later' }, { ...post, article: 'a' }].filter(forSite)).toEqual([post]);
+  });
 });
 
-it('writes known Atlas entries only', () => {
-  const file = postFile({ date: '2026-12-27', link }, preparedPost(bank, 1), new Map([['AA-ONE', 'The "One" Act']]), 'visible');
-  expect(file).toContain(`linkedin: ${link}\nproject: visible\n`);
-  expect(file).toContain('atlas:\n  - { id: AA-ONE, name: "The \\"One\\" Act" }\nstatus: published');
-});
-
-it('the build refuses a post without a link to LinkedIn', () => {
-  const post = { title: 'A', description: 'B', publishedAt: '2026-12-27', linkedin: link, status: 'published', visibility: 'public' };
+it('the build accepts only real LinkedIn links', () => {
+  const post = { title: 'A', description: 'B', publishedAt: '2026-12-27', status: 'published', visibility: 'public' };
   expect(postSchema.safeParse(post).success).toBe(true);
-  expect(postSchema.safeParse({ ...post, linkedin: undefined }).success).toBe(false);
+  expect(postSchema.safeParse({ ...post, linkedin: link }).success).toBe(true);
   expect(postSchema.safeParse({ ...post, linkedin: 'https://example.com/' }).success).toBe(false);
 });

@@ -162,3 +162,27 @@ test('a build without a public address asks search engines to stay away', async 
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');
 });
+
+test('the decision to try drops options, gives advice and shows what would change it', async ({ page }) => {
+  await page.goto('/projects/architecture-knowledge-graph/');
+  const section = page.locator('#try-a-decision');
+  const questions = section.getByRole('group');
+  const answer = (index: number, name: 'yes' | 'no') => questions.nth(index).getByRole('radio', { name }).check();
+  await expect(questions).toHaveCount(1);
+  await answer(0, 'yes');
+  await expect(questions).toHaveCount(2);
+  await expect(section.getByRole('heading', { name: 'Still possible: 7 of 8' })).toBeVisible();
+  await answer(1, 'yes');
+  await expect(section.getByRole('status')).toHaveText('The advice: Keep both what was true and what you knew');
+  await expect(section.getByRole('link', { name: 'Bitemporal Data Model' })).toBeVisible();
+  await expect(section.locator('[data-changes] li')).toHaveCount(2);
+  expect((await new AxeBuilder({ page }).include('#try-a-decision').analyze()).violations).toEqual([]);
+
+  // Another first answer changes the advice and takes the second question away.
+  await answer(0, 'no');
+  await expect(questions).toHaveCount(1);
+  await expect(section.getByRole('heading', { name: 'Keep only the current state' })).toBeVisible();
+  await section.getByRole('button', { name: 'Start again' }).click();
+  await expect(section.getByRole('heading', { name: 'Still possible: 8 of 8' })).toBeVisible();
+  await expect(questions.first().getByRole('radio', { name: 'yes' })).toBeFocused();
+});

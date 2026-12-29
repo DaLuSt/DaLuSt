@@ -11,14 +11,15 @@ dalust.me is the centre: every text leads there first, and from there to the pro
 
 1. A draft is written outside this repository, because everything here is public.
 2. Daan approves it.
-3. An article goes to `src/content/insights/` and is on dalust.me as soon as it is merged.
-4. The post for LinkedIn goes to `linkedin/queue/`. It links to the article, or to the page of the project on dalust.me, never
+3. An article goes to `src/content/insights/`, a short post to `linkedin/queue/` with a page made by `npm run sync-posts`. Both are on
+   dalust.me as soon as they are merged.
+4. The post goes out on LinkedIn on its day. It links to the article, or to the page of the project on dalust.me, never
    straight to the website of the project. The tests refuse anything else.
 5. The page on dalust.me links on to the project.
 
 ## Add a post
 
-Add one file to `linkedin/queue/`. Being on `main` means that Daan has approved the text. This repository is public, so a
+Add one file to `linkedin/queue/`, and run `npm run sync-posts` to make its page on the site. Being on `main` means that Daan has approved the text. This repository is public, so a
 post can be read here before it goes out, and a draft does not belong here.
 
 ```
@@ -42,7 +43,7 @@ Explore: https://dalust.me/projects/data-initiatives-atlas/
 | `project` | Optional. File name of a project on the site. `data-initiatives-atlas` also counts for the one-in-three rule |
 | `article` | Optional. File name of an article. The post waits until that page is live |
 | `date` | Optional, such as `2027-01-31`. The post goes out on that day, whatever its order. If that fails, on the next posting day |
-| `hold` | Optional. A reason. The post is skipped until the line is gone |
+| `hold` | Optional. A reason. The post is skipped, and is not on the site, until the line is gone |
 | `entities` | Optional. Entries of the Atlas that the facts come from |
 
 LinkedIn shows plain text only, up to 3,000 characters. Do not rename a file after it went out: the log refers to its name.
@@ -69,7 +70,7 @@ count.
 | Comment | What happens next |
 |---|---|
 | `Sending <file> on <date>` | Written just before sending. With nothing after it, the result is unknown and the post is not sent again |
-| `Posted <file> on <date>: <link>` | Done. The next morning the post is also on the site, unless it announces an article |
+| `Posted <file> on <date>: <link>` | Done. The next morning its page on the site gets the link to LinkedIn |
 | `Failed <file> on <date>: <reason>` | LinkedIn did not take it. It is tried again on the next posting day |
 
 Did you post one by hand, or plan it on LinkedIn itself? Comment `Posted <file> on <date>: by hand` once it is out. Then it counts for

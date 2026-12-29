@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Flow from '../../components/projects/Flow.astro';
+import TryDecision from '../../components/projects/TryDecision.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjectPages } from '../../services/content';
 
@@ -33,6 +34,15 @@ const { project, Content, related } = Astro.props;
             <li>
               <a class="inline-block rounded-[3px] border border-soft px-4 py-2 no-underline hover:bg-surface" href={project.repository}>
                 View source code
+              </a>
+            </li>
+          )
+        }
+        {
+          project.tryDecision && (
+            <li>
+              <a class="inline-block rounded-[3px] border border-soft px-4 py-2 no-underline hover:bg-surface" href="#try-a-decision">
+                Try one decision
               </a>
             </li>
           )
@@ -77,6 +87,7 @@ const { project, Content, related } = Astro.props;
         </div>
       )
     }
+    {project.tryDecision && <TryDecision />}
   </article>
 
   {

@@ -1,6 +1,6 @@
-name: Add LinkedIn posts
+name: Update short posts
 
-# Shows posts that have gone out on LinkedIn on the site too. See docs/development.md.
+# Adds the LinkedIn link to short posts that have gone out. See docs/development.md.
 on:
   schedule:
     - cron: "23 5 * * *"
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - name: Look for new posts
+      - name: Look for changes
         id: sync
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -40,7 +40,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/content/posts
-          git commit -m "Add posts that went out on LinkedIn"
+          git commit -m "Update the short posts"
           git push --force origin HEAD:refs/heads/posts-sync
           sha=$(git rev-parse HEAD)
           gh workflow run ci.yml --ref posts-sync

@@ -1,0 +1,171 @@
+---
+/**
+ * One decision of the Architecture Knowledge Graph to try out. The data are an unchanged copy of what that site publishes; only the
+ * questions and the names of the outcomes are put in plainer words here. Everything is in the page already, the script only shows and hides.
+ */
+import data from '../../data/da-adr-0006.json';
+
+const site = 'https://archknowledge.github.io/';
+const plain: Record<keyof typeof data.facts, [question: string, example: string]> = {
+  'history.required': ['Do you need to see how the data looked in the past?', 'Where did this customer live last year?'],
+  'history.retroactive_corrections': [
+    'When the past is corrected, must you still see what you knew before?',
+    'In June you hear that someone moved in March. What did you believe in April, and what was true?',
+  ],
+  'history.analytical_attributes_only': [
+    'Is the history only for reports, about characteristics such as a region or a category?',
+    'Sales per region, with each sale in the region where the customer lived at the time.',
+  ],
+  'history.reproducibility_required': [
+    'Must you be able to reproduce a past report or decision exactly?',
+    'A regulator asks for the figures behind last year’s report.',
+  ],
+  'history.change_intent_required': ['Must you know why each change was made?', 'Did someone move, or was a typing error corrected?'],
+  'history.operational_queries': [
+    'Do people or applications look up the history in their daily work?',
+    'A service desk opens the contract as it was last month.',
+  ],
+  'history.event_replay_required': [
+    'Must the events themselves be kept and replayed?',
+    'To rebuild an earlier state, or to feed another system.',
+  ],
+};
+const names: Record<keyof typeof data.outcomes, string> = {
+  'current-state': 'Keep only the current state, and write down that you chose this',
+  scd2: 'Keep earlier values of the characteristics in your reports',
+  bitemporal: 'Keep both what was true and what you knew',
+  'kept-report': 'Keep every version, and each report with its figures',
+  'reason-field': 'Keep every version, with the reason for each change',
+  'system-versioned': 'Keep every version',
+  'event-sourcing': 'Keep the events themselves',
+  audit: 'Keep a trail of changes, without the reasons',
+};
+const questions = Object.entries(data.nodes).map(([id, { fact, answers }]) => ({ id, answers: Object.keys(answers), text: plain[fact as keyof typeof plain] }));
+const outcomes = Object.entries(data.outcomes).map(([id, outcome]) => ({ ...outcome, id, name: names[id as keyof typeof names] }));
+const tree = { start: data.start, nodes: data.nodes };
+---
+
+<section id="try-a-decision" class="wrap section-gap">
+  <h2 class="text-3xl md:text-4xl">Try one decision</h2>
+  <p class="mt-4 max-w-[42rem] text-lg">
+    How should you keep the history of your data? Answer a few questions and watch the options drop out. Change an answer, and the advice
+    changes with it.
+  </p>
+  <noscript><p class="mt-6">This needs JavaScript. You can <a class="underline" href={`${site}decide/da-adr-0006.html`}>read the whole decision as text</a>.</p></noscript>
+
+  <try-decision class="needs-js mt-10 grid gap-12 md:grid-cols-2 md:gap-20" data-tree={JSON.stringify(tree)}>
+    <div>
+      {
+        questions.map(({ id, answers, text: [question, example] }) => (
+          <fieldset class="border-t-2 border-rule py-6" data-question={id} hidden={id !== data.start}>
+            <legend class="float-left w-full text-xl font-bold tracking-tight">{question}</legend>
+            <p class="clear-both pt-2 text-soft">{example}</p>
+            <div class="mt-4 flex gap-2">
+              {answers.map((answer) => (
+                <label class="relative cursor-pointer rounded-[3px] border border-soft px-5 py-2 font-semibold capitalize hover:bg-surface has-checked:border-text has-checked:bg-text has-checked:text-bg has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-accent">
+                  <input class="absolute inset-0 cursor-pointer appearance-none outline-none" type="radio" name={id} value={answer} autocomplete="off" />
+                  {answer}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))
+      }
+      <button type="button" class="cursor-pointer font-semibold underline hover:text-accent" data-reset hidden>Start again</button>
+    </div>
+
+    <div class="md:sticky md:top-8 md:self-start">
+      <p class="sr-only" role="status"></p>
+      <div data-options>
+        <h3 class="text-xl">Still possible: <span data-count>{outcomes.length}</span> of {outcomes.length}</h3>
+        <ul class="mt-4 grid gap-3">
+          {
+            outcomes.map(({ id, name }) => (
+              <li class="border-l-2 border-(--line-1) pl-4 data-dropped:border-rule data-dropped:text-soft data-dropped:line-through" data-option={id}>
+                {name}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      {
+        outcomes.map(({ id, name, label, options }) => (
+          <div data-outcome={id} hidden>
+            <p class="font-semibold text-soft">The advice</p>
+            <h3 class="mt-1 font-serif text-[clamp(1.5rem,2.8vw,2rem)] font-normal text-accent">{name}</h3>
+            <p class="mt-2 text-soft">In the graph: {label}</p>
+            {options.length > 0 && <p class="mt-6 font-semibold">{options.length > 1 ? 'Look at these patterns' : 'Look at this pattern'}</p>}
+            <ul class="mt-3 grid gap-5">
+              {options.map(({ title, href, summary, disadvantages }) => (
+                <li class="border-l-2 border-(--line-1) pl-4">
+                  <a class="font-bold underline hover:text-accent" href={site + href}>
+                    {title}
+                  </a>
+                  <p class="mt-1">{summary}</p>
+                  <p class="mt-1 text-soft">Downside: {disadvantages[0]}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <div class="mt-8 border-t-2 border-rule pt-6" data-changes hidden>
+        <h3 class="text-xl">What would change it</h3>
+        <ul class="mt-4 grid gap-4"></ul>
+      </div>
+    </div>
+  </try-decision>
+
+  <p class="mt-10 max-w-[42rem] text-[0.95rem] text-soft">
+    This is a draft and a start for a conversation, not a decision. I have reviewed this decision tree, but nobody has approved it yet. Your answers stay
+    in your browser. From <a class="underline hover:text-accent" href={`${site}decide/da-adr-0006.html`}>{data.decision.title}</a> ({data.tree.id},
+    version {data.tree.version}), <a class="underline hover:text-accent" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with
+    questions and options in plainer words. <a class="underline hover:text-accent" href={`${site}decide.html`}>See all decisions</a>.
+  </p>
+</section>
+
+<script>
+  import { changes, possible, route, type Answers, type Tree } from './decision';
+
+  class TryDecision extends HTMLElement {
+    connectedCallback() {
+      const tree: Tree = JSON.parse(this.dataset['tree']!);
+      const all = (selector: string) => [...this.querySelectorAll<HTMLElement>(selector)];
+      const one = (selector: string) => this.querySelector<HTMLElement>(selector)!;
+      const label = (outcome: string) => one(`[data-option="${outcome}"]`).textContent!.trim();
+      const question = (id: string) => one(`[data-question="${id}"] legend`).textContent!.trim();
+      const reset = one('[data-reset]');
+
+      const show = () => {
+        const answers: Answers = Object.fromEntries(all('input:checked').map((input) => [(input as HTMLInputElement).name, (input as HTMLInputElement).value]));
+        const { questions, outcome } = route(tree, answers);
+        const left = possible(tree, answers);
+        for (const item of all('[data-question]')) item.hidden = !questions.includes(item.dataset['question']!);
+        for (const item of all('[data-option]')) item.toggleAttribute('data-dropped', !left.includes(item.dataset['option']!));
+        for (const item of all('[data-outcome]')) item.hidden = item.dataset['outcome'] !== outcome;
+        one('[data-options]').hidden = !!outcome;
+        one('[data-count]').textContent = String(left.length);
+        one('[role="status"]').textContent = outcome ? `The advice: ${label(outcome)}` : `${left.length} options still possible`;
+        reset.hidden = !Object.keys(answers).length;
+        one('[data-changes]').hidden = !outcome;
+        one('[data-changes] ul').replaceChildren(
+          ...(outcome ? changes(tree, answers) : []).map(({ question: id, answer, outcomes }) => {
+            const item = document.createElement('li');
+            const asked = document.createElement('span');
+            asked.className = 'block text-soft';
+            asked.textContent = `${question(id)} If ${answer}:`;
+            item.append(asked, outcomes.length === 1 ? label(outcomes[0]!) : `Another question follows, with ${outcomes.length} options left`);
+            return item;
+          }),
+        );
+      };
+      this.addEventListener('change', show);
+      reset.addEventListener('click', () => {
+        for (const input of all('input')) (input as HTMLInputElement).checked = false;
+        show();
+        one('input').focus();
+      });
+    }
+  }
+  customElements.define('try-decision', TryDecision);
+</script>

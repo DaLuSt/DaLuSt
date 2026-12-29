@@ -81,12 +81,12 @@ export async function getInsightPages() {
   );
 }
 
-/** Short posts that have appeared on LinkedIn, newest first. */
+/** Short posts, newest first. */
 export async function getPosts(): Promise<Post[]> {
   const entries = await getCollection('posts', ({ data }) => isPublic(data));
   return entries
     .map(({ id, data, body = '' }) => ({ ...data, slug: id, minutes: readingTime(body) }))
-    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime() || a.title.localeCompare(b.title));
 }
 
 export async function getPostPages() {

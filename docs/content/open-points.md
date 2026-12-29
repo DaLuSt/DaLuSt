@@ -7,7 +7,7 @@ Version 2026-12-29.
 - Skills on the site come from Daan's earlier profile README, at Daan's request.
 - Visitor statistics through Cloudflare Web Analytics stay on, with a privacy page (2026-12-27).
 - The first three articles, on start dates of laws, on what "verified" means and on missing road safety data, are approved (2026-12-28).
-- Short posts that went out on LinkedIn are also shown on the site (2026-12-28).
+- Short posts are on the site as soon as they are approved, also before LinkedIn (2026-12-29).
 - LinkedIn posts come from the [queue in this repository](../linkedin.md), twice a week, at most one in three about the Atlas.
   The schedule in the Atlas repository is off, the one here is on (2026-12-29).
 - dalust.me is the centre: posts link to an article or project page here, and that page links to the project (2026-12-29).
@@ -20,6 +20,7 @@ Version 2026-12-29.
 - Design approved. Name, title and contact details as in the [profile](professional-profile.md).
 - The text "I built and maintain them with AI coding agents" is correct.
 - The Architecture Knowledge Graph is featured from the start. Daan will improve it soon.
+- The page of the Architecture Knowledge Graph has one decision to try (2026-12-29).
 - The lesson on each project page comes from Daan. Daan also approved the texts under "Why I started it"; the one for Vision
   Zero Monitor was rewritten around the European vision on request.
 - The site address is dalust.me, registered at Cloudflare on 2026-12-27.
