@@ -20,7 +20,8 @@ for (const path of pages) {
 }
 
 for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/start-date-of-a-law/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/']) {
-  test(`${path} stays in place while it loads on a phone`, async ({ page }) => {
+  test(`${path} stays in place while it loads on a phone`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Only Chromium can measure this');
     await page.setViewportSize({ width: 412, height: 823 });
     const client = await page.context().newCDPSession(page);
     await client.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 90_000 });
@@ -153,6 +154,22 @@ test('the theme follows the system until the visitor chooses, and the choice is 
   await page.reload();
   expect(await background()).toBe('rgb(245, 243, 238)');
   await expect(page.getByRole('button', { name: 'Dark theme' })).toBeVisible();
+});
+
+test('a browser that does not know light-dark() gets a readable light theme', async ({ page }) => {
+  await page.route('**/*.css', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replaceAll('light-dark(', 'unknown(') });
+  });
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  for (const path of ['/', '/about/', '/projects/architecture-knowledge-graph/']) {
+    await page.goto(path);
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(245, 243, 238)');
+    const bands = await page.locator('.bg-band').evaluateAll((all) => all.map((band) => getComputedStyle(band).backgroundColor));
+    expect(bands).toEqual(path.startsWith('/projects/') ? [] : ['rgb(16, 27, 45)']);
+    await expect(page.locator('#theme-toggle')).toBeHidden();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  }
 });
 
 test('the first Tab reaches the skip link, which leads to the content', async ({ page }) => {

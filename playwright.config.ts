@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
-const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
+// BROWSER=firefox or BROWSER=webkit, the engine of Safari. CI runs all three.
+const browserName = (process.env.BROWSER ?? 'chromium') as 'chromium' | 'firefox' | 'webkit';
+const executablePath = browserName === 'chromium' && process.env.PLAYWRIGHT_CHROMIUM_PATH;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -8,7 +10,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   use: {
     baseURL: 'http://localhost:4322',
-    browserName: 'chromium',
+    browserName,
     launchOptions: executablePath ? { executablePath } : {},
   },
   webServer: {
