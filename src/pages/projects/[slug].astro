@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Figures from '../../components/projects/Figures.astro';
 import Flow from '../../components/projects/Flow.astro';
 import TryDecision from '../../components/projects/TryDecision.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -61,6 +62,8 @@ const { project, Content, related } = Astro.props;
         )
       }
     </header>
+
+    <Figures project={project.slug} title={project.title} />
 
     <div class="wrap grid gap-12 pt-16 md:grid-cols-[8fr_4fr] md:gap-20 md:pt-20">
       <div class="prose"><Content /></div>

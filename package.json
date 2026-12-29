@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "linkedin": "node scripts/linkedin/run.ts",
     "sync-posts": "node scripts/sync-posts.ts",
+    "sync-figures": "node scripts/sync-figures.ts",
     "share-image": "node scripts/share-image.ts"
   },
   "dependencies": {

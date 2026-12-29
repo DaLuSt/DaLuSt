@@ -37,4 +37,4 @@ Version 2026-12-29.
 ## To align later
 
 - GitHub: bio and avatar differ from the website. Only Daan can change those, in the GitHub settings.
-- Numbers from projects change every week. Leave them out of texts, or give the date.
+- Numbers from projects change every week. The project pages show current ones with their date. Leave them out of texts, or give the date.

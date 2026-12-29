@@ -1,0 +1,89 @@
+{
+  "refreshed": "2026-12-29",
+  "projects": {
+    "vision-zero-monitor": {
+      "date": "2026-12-24",
+      "figures": [
+        {
+          "value": 31,
+          "label": "countries side by side"
+        },
+        {
+          "value": 12,
+          "label": "national strategies, quoted word for word"
+        },
+        {
+          "value": 124,
+          "label": "EU acts on road safety in force"
+        },
+        {
+          "value": 19933,
+          "label": "road deaths in the EU in 2024"
+        }
+      ]
+    },
+    "architecture-knowledge-graph": {
+      "date": "2026-12-29",
+      "figures": [
+        {
+          "value": 436,
+          "label": "pieces of knowledge"
+        },
+        {
+          "value": 1097,
+          "label": "links between them"
+        },
+        {
+          "value": 9,
+          "label": "reviewed by a person"
+        },
+        {
+          "value": 0,
+          "label": "approved so far"
+        }
+      ]
+    },
+    "data-initiatives-atlas": {
+      "date": "2026-12-29",
+      "figures": [
+        {
+          "value": 204,
+          "label": "countries and territories"
+        },
+        {
+          "value": 891,
+          "label": "laws, treaties and other legal acts"
+        },
+        {
+          "value": 719,
+          "label": "organisations"
+        },
+        {
+          "value": 4702,
+          "label": "typed relationships"
+        }
+      ]
+    },
+    "lexscope": {
+      "date": "2026-12-29",
+      "figures": [
+        {
+          "value": 1312,
+          "label": "dossiers"
+        },
+        {
+          "value": 732,
+          "label": "from the Netherlands"
+        },
+        {
+          "value": 580,
+          "label": "from the European Union"
+        },
+        {
+          "value": 445,
+          "label": "still on their way to publication"
+        }
+      ]
+    }
+  }
+}
