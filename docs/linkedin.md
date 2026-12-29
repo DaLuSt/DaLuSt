@@ -42,6 +42,7 @@ The tests check every file.
 - Not on a Dutch public holiday. That post moves to the next free day.
 - At most one post or attempt a day.
 - At most one post in three is about the Atlas: after one, two others go first. If there are no others, nothing goes out.
+  A post with a `date` goes out on that day even if it breaks this rule, so check the rule when you give a post about the Atlas a date.
 
 `npm run linkedin queue` shows what is planned. The summary of a run on GitHub shows it too, and knows what has gone out.
 
@@ -56,7 +57,8 @@ count.
 | `Posted <file> on <date>: <link>` | Done. The next morning the post is also on the site, unless it announces an article |
 | `Failed <file> on <date>: <reason>` | LinkedIn did not take it. It is tried again on the next posting day |
 
-Did you post one by hand? Comment `Posted <file> on <date>: by hand`. If the result was unknown, look on LinkedIn and comment
+Did you post one by hand, or plan it on LinkedIn itself? Comment `Posted <file> on <date>: by hand` once it is out. Then it counts for
+the one-in-three rule and is never sent again, also when its `hold` line goes. If the result was unknown, look on LinkedIn and comment
 the `Posted` or the `Failed` line.
 
 ## Switch it on

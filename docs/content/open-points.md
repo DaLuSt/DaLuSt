@@ -1,6 +1,6 @@
 # Open points
 
-Version 2026-12-27.
+Version 2026-12-29.
 
 ## Decided
 
@@ -10,6 +10,8 @@ Version 2026-12-27.
 - Short posts that went out on LinkedIn are also shown on the site (2026-12-28).
 - LinkedIn posts come from the [queue in this repository](../linkedin.md), twice a week, at most one in three about the Atlas.
   The schedule in the Atlas repository is off (2026-12-29).
+- Nothing goes out on schedule before 16:00 or from 20:00. The posts on what "verified" means and on the start of the GDPR are on
+  hold, because other versions are planned on LinkedIn itself (2026-12-29).
 - Licence: MIT for the code, all rights reserved for texts and images (2026-12-28).
 - Employers are named on the site, dates are not (2026-12-27).
 - The timeline shows relevant roles and completed degrees only (2026-12-27).
@@ -26,6 +28,7 @@ Version 2026-12-27.
 | What | For |
 |---|---|
 | The LinkedIn key and the switch, see [the steps](../linkedin.md#switch-it-on) | Posting on LinkedIn |
+| New posts that are not about the Atlas | Posting after 23 January 2027 |
 | Photo, optional | About |
 
 ## To align later

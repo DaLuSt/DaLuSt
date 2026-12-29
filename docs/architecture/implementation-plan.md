@@ -1,8 +1,7 @@
 # Implementation plan
 
-Status on 2026-12-28: phases 0 to 5 finished, phase 4 without a photo;
-phases 6 to 9 finished, the site is on
-[dalust.me](https://dalust.me/). Each phase ends with a working build and a short report.
+Status on 2026-12-29: phases 0 to 9 finished, phase 4 without a photo. The site is on [dalust.me](https://dalust.me/).
+Phase 11 is built and waits for the key and the switch. Each phase ends with a working build and a short report.
 
 | Phase | Result | Needs from Daan |
 |---|---|---|
@@ -16,8 +15,8 @@ phases 6 to 9 finished, the site is on
 | 7 Profile README | Shorter README with projects and brand | Done |
 | 8 Quality | [Test round](../quality/2026-12-28.md) | Done |
 | 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Done |
-| 10 Later | [Ideas](../ideas.md); GitHub Issues is turned off for this repository | None |
-| 11 LinkedIn on a schedule | Built, still off. [How it works](../linkedin.md) | Approved posts, the key and the switch |
+| 10 Later | [Ideas](../ideas.md). GitHub Issues holds only the log of the LinkedIn posts | None |
+| 11 LinkedIn on a schedule | Built, still off. [How it works](../linkedin.md) | The key and the switch |
 
 The site names employers but gives no dates; it refers to LinkedIn for those.
 
@@ -31,8 +30,9 @@ Initiatives Atlas only. [How it works](../linkedin.md).
 | 1. Atlas posting off | Done, in the Atlas repository |
 | 2. Queue and posting here | Built, off until Daan switches it on |
 | 3. Site reads the new log | Built. The short posts already shown stay |
-| 4. Posts that are not about the Atlas | Needed before anything goes out: two for each post about the Atlas |
-| 5. Key, trial and switch | Daan, see [the steps](../linkedin.md#switch-it-on) |
+| 4. Posts that are not about the Atlas | Added on 2026-12-29. With the dates they have, five posts go out from 2 to 23 January 2027 |
+| 5. Posts after 23 January | Needed: only posts about the Atlas are left, and each needs two others before it |
+| 6. Key, trial and switch | Daan, see [the steps](../linkedin.md#switch-it-on) |
 
 ## Structure
 
