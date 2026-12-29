@@ -1,43 +1,8 @@
-/** Turns posts that went out on LinkedIn into content files. No network: see sync-posts.ts. */
+/** Turns approved posts into content files. No network: see sync-posts.ts. */
+import type { QueuedPost } from './linkedin/queue.ts';
 
-export interface LogComment {
-  body: string;
-  created_at: string;
-  user: { login: string } | null;
-}
-export interface Published {
-  number: number;
-  date: string;
-  link: string;
-  /** Moment of the log entry. The text is taken as it was then, because prepared posts are sometimes rewritten later. */
-  loggedAt: string;
-}
-export interface Prepared {
-  title: string;
-  entities: string[];
-  text: string;
-}
-
-const logLine = /^Posted idea post (\d+) on (\d{4}-\d{2}-\d{2}): (https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:(?:share|ugcPost|activity):\d+\/)$/;
-
-/** Only what the posting workflow itself logged as posted. Failures, other people's comments and posts without a link do not count. */
-export function publishedPosts(comments: LogComment[]): Published[] {
-  return comments.flatMap(({ body, created_at, user }) => {
-    const match = user?.login === 'github-actions[bot]' && logLine.exec(body.trim());
-    return match ? [{ number: Number(match[1]), date: match[2]!, link: match[3]!, loggedAt: created_at }] : [];
-  });
-}
-
-export function preparedPost(bank: string, number: number): Prepared {
-  const start = new RegExp(`^### Post ${number}\\. (.+)$`, 'm').exec(bank);
-  if (!start) throw new Error(`Post ${number} is not in the list of prepared posts`);
-  const rest = bank.slice(start.index + start[0].length);
-  const section = rest.slice(0, /^#{2,3} /m.exec(rest)?.index);
-  const text = /^```text\n([\s\S]*?)\n```$/m.exec(section)?.[1]?.trim();
-  if (!text) throw new Error(`Post ${number} has no text`);
-  const listed = /^\*Kind:.*?Atlas entities: (.*?)\.?\*$/m.exec(section)?.[1] ?? '';
-  return { title: start[1]!.trim(), entities: listed.split(',').map((id) => id.trim()), text };
-}
+/** A post about an article gets no page of its own: the article is on the site. */
+export const forSite = (post: QueuedPost) => !post.hold && !post.article;
 
 const isList = (line: string) => /^(• |- |\d+\. )/.test(line);
 
@@ -49,7 +14,7 @@ const plain = (line: string) =>
     .join('')
     .replace(/^([#+=-])/, '\\$1');
 
-/** Bullets become lists. The closing link to the Atlas and the hashtags are left out: the page has its own links. */
+/** Bullets become lists. The closing link and the hashtags are left out: the page has its own links. */
 export function toMarkdown(text: string): string {
   const lines = text
     .split('\n')
@@ -68,32 +33,30 @@ export function toMarkdown(text: string): string {
   return result.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-export const slug = (title: string) =>
-  title
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f'’]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-
 function summary(text: string): string {
   const first = text.split('\n')[0]!.trim();
   return first.length <= 240 ? first : `${first.slice(0, 239).replace(/\s+\S*$/, '')}…`;
 }
 
 /** The content file. JSON strings are valid YAML, so no title can break the fields. */
-export function postFile(published: Pick<Published, 'date' | 'link'>, prepared: Prepared, names: Map<string, string>, project?: string): string {
-  const atlas = prepared.entities.flatMap((id) => (names.has(id) ? [`  - { id: ${id}, name: ${JSON.stringify(names.get(id))} }`] : []));
+export function postFile(post: QueuedPost, date: string, names: Map<string, string>, visibility = 'public'): string {
+  const atlas = post.entities.map((id) => {
+    if (!names.has(id)) throw new Error(`${post.id}: ${id} is not in the Atlas`);
+    return `  - { id: ${id}, name: ${JSON.stringify(names.get(id))} }`;
+  });
   return `---
-title: ${JSON.stringify(prepared.title)}
-description: ${JSON.stringify(summary(prepared.text))}
-publishedAt: ${published.date}
-linkedin: ${published.link}
-${project ? `project: ${project}\n` : ''}${atlas.length ? `atlas:\n${atlas.join('\n')}` : 'atlas: []'}
+title: ${JSON.stringify(post.title)}
+description: ${JSON.stringify(summary(post.text))}
+publishedAt: ${date}
+${post.project ? `project: ${post.project}\n` : ''}${atlas.length ? `atlas:\n${atlas.join('\n')}` : 'atlas: []'}
 status: published
-visibility: public
+visibility: ${visibility}
 ---
 
-${toMarkdown(prepared.text)}
+${toMarkdown(post.text)}
 `;
 }
+
+export const field = (file: string, name: string) => new RegExp(`^${name}: (.+)$`, 'm').exec(file.split('\n---\n')[0]!)?.[1];
+
+export const withLink = (file: string, link: string) => file.replace(/^publishedAt: .+$/m, (line) => `${line}\nlinkedin: ${link}`);

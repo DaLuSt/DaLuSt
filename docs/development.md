@@ -31,19 +31,25 @@ Add one file to `src/content/insights/`; the file name becomes the address. It n
 `publishedAt`, `status` and `visibility`. `projects` links to projects by file name. The overview, the homepage (newest three)
 and the RSS feed follow by themselves. Write drafts outside this public repository until Daan approves them.
 
-## Short posts from LinkedIn
+## Short posts
 
-`src/content/posts/` holds the posts that have gone out on LinkedIn, with the text they had that day. [Posts on LinkedIn](linkedin.md)
-explains how they go out. Until December 2026 the
-[Data Initiatives Atlas repository](https://github.com/DaLuSt/Data-Initiatives-Atlas) did that.
-`.github/workflows/posts.yml` reads both logs once a day and adds what is new. It puts the new files on the branch `posts-sync`,
-runs the tests there, and moves `main` forward only if they pass; Cloudflare then publishes. To run it by hand: `npm run sync-posts`.
+An approved post is one file in `linkedin/queue/`, see [Posts on LinkedIn](linkedin.md). `npm run sync-posts` makes its page in
+`src/content/posts/`. Run it after adding or changing a post, and commit both; the tests check that they match. So a post is on the
+site as soon as it is approved, often before LinkedIn.
 
-- A post that announces an article is left out, because the article is on the site already.
-- A post that has not gone out has no LinkedIn link in the log, and without that link neither the script nor the build accepts it.
-- An existing file is never changed, so it can be corrected here.
-- To take a post off the site, set `visibility: private`. Do not delete the file, or the next run adds it again.
-- The closing link to the Atlas and the hashtags are left out. The page has links to the Atlas entries and to LinkedIn.
+- `.github/workflows/posts.yml` runs the same script once a day. When a post has gone out, it adds the link to LinkedIn. It puts
+  the change on the branch `posts-sync`, runs the tests there, and moves `main` forward only if they pass.
+- A page with that link is never changed again, so it can be corrected here.
+- A post that announces an article has no page of its own, because the article is on the site.
+- To take a post off the site: `visibility: private` in its page. A `hold` line in the queue does the same, and also stops LinkedIn.
+- The closing link and the hashtags are left out. The page links to the project or to the entries in the Atlas.
+- The oldest six posts went out from the Atlas repository, so they are not in the queue.
+
+## The decision to try
+
+The page of the Architecture Knowledge Graph lets visitors try one decision. `src/data/da-adr-0006.json` is an unchanged copy of
+`https://archknowledge.github.io/api/decisions/da-adr-0006.json`. When that decision changes, replace the file. Then check the plainer
+words in `TryDecision.astro`, the sentence there about who reviewed it, and the test.
 
 ## Add a job, education or skills
 

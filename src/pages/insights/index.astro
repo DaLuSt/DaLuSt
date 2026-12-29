@@ -23,7 +23,7 @@ const posts = await getPosts();
     posts.length > 0 && (
       <section class="wrap section-gap">
         <h2 class="text-3xl md:text-4xl">Short posts</h2>
-        <p class="mt-4 max-w-[38rem]">Facts and questions about data and legislation, first shared on LinkedIn.</p>
+        <p class="mt-4 max-w-[38rem]">Facts and questions from my projects. They also appear on LinkedIn, often later.</p>
         <div class="mt-8">
           <ArticleList articles={posts.slice(0, 3)} base="/posts/" />
         </div>
