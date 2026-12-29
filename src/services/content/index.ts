@@ -25,14 +25,22 @@ export async function getFeaturedProjects(): Promise<Project[]> {
   return (await getProjects()).filter((project) => project.featured);
 }
 
-/** One entry per project page: the project, its text, and other projects that share a category. */
+/** One entry per project page: the project, its text, what is written about it, and other projects that share a category. */
 export async function getProjectPages() {
   const projects = await getProjects();
+  const articles = await getInsights();
+  const posts = await getPosts();
   const entries = await getCollection('projects', ({ data }) => isPublic(data));
   return Promise.all(
     projects.map(async (project) => {
       const { Content } = await render(entries.find(({ id }) => id === project.slug)!);
-      return { project, Content, related: relatedItems(project, projects) };
+      return {
+        project,
+        Content,
+        articles: articles.filter((article) => article.projects.some(({ slug }) => slug === project.slug)),
+        posts: posts.filter((post) => post.project === project.slug),
+        related: relatedItems(project, projects),
+      };
     }),
   );
 }

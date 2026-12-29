@@ -89,6 +89,18 @@ test('every internal link on every page has a target', async ({ page, request })
   expect(seen.size).toBeGreaterThanOrEqual(6);
 });
 
+test('an article or post and the page of its project link to each other', async ({ page }) => {
+  for (const path of ['/insights/start-date-of-a-law/', '/posts/core-important-other/']) {
+    await page.goto(path);
+    await page.getByRole('main').locator('a[href="/projects/data-initiatives-atlas/"]').click();
+    await expect(page.locator('h1')).toHaveText('Data Initiatives Atlas');
+  }
+  await expect(page.locator('main a[href="/insights/start-date-of-a-law/"]')).toHaveCount(1);
+  // Only the latest three posts, with a link to the rest.
+  await expect(page.locator('main a[href^="/posts/"]:not([href="/posts/"])')).toHaveCount(3);
+  await expect(page.locator('main a[href="/posts/"]')).toHaveCount(1);
+});
+
 test('every page has its own title and description', async ({ page }) => {
   await page.goto('/projects/');
   const projects = await page.locator('[data-project-list] h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));

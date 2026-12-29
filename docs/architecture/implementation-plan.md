@@ -10,10 +10,10 @@ Phase 11 is on. Each phase ends with a working build and a short report.
 | 2 Design | [Proposal](../design-system/design-proposal.md) and homepage concept | Approved |
 | 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
 | 4 Core pages | Home with Contact; a page about Daan; a page for experience and skills | Photo (optional) |
-| 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
+| 5 Portfolio | Overview, filter, four project pages with diagrams, current figures, and the articles and posts about them | Done |
 | 6 Insights | Overview, article page, categories, RSS, the first four articles | Done |
 | 7 Profile README | Shorter README with projects and brand | Done |
-| 8 Quality | [Test round](../quality/2026-12-28.md) | Done |
+| 8 Quality | Test rounds of [28](../quality/2026-12-28.md) and [29 December](../quality/2026-12-29.md) | Done |
 | 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Done |
 | 10 Later | [Ideas](../ideas.md). GitHub Issues holds only the log of the LinkedIn posts | None |
 | 11 LinkedIn on a schedule | On since 2026-12-29. [How it works](../linkedin.md) | A new key about every 60 days |
