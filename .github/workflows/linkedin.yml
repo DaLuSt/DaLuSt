@@ -4,10 +4,9 @@ name: Post on LinkedIn
 # Off until the repository variable LINKEDIN_ENABLED is "true". Any other value stops it at once.
 on:
   schedule:
-    # Every 15 minutes from 16:00 to 20:00 in Amsterdam, in summer and winter. The script picks the day and the time.
+    # Covers 16:00 to 20:00 in Amsterdam, in summer and winter. The script picks the day and the time, and sends nothing outside
+    # those hours, also when GitHub starts a run late.
     - cron: "*/15 14-18 * * *"
-    # GitHub can skip runs or start them late. These catch up on the same evening.
-    - cron: "37 19-21 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -80,7 +79,7 @@ jobs:
       - name: Check the post
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments?per_page=100" --jq '.[] | {body, user: {login: .user.login}}' | jq -s . > comments.json
-          if ! node scripts/linkedin/run.ts check "$ID" comments.json 2> problem.txt; then
+          if ! node scripts/linkedin/run.ts check "$ID" comments.json "$DAY" 2> problem.txt; then
             cat problem.txt
             echo "Not sent on $DAY: \`$ID\` did not pass the check. See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > note.md
             if ! jq -e --arg id "$ID" --arg day "$DAY" 'any(.[]; .body | contains("Not sent on \($day): `\($id)`"))' comments.json > /dev/null; then
