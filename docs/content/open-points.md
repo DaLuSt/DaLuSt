@@ -7,6 +7,7 @@ Version 2026-12-29.
 - Skills on the site come from Daan's earlier profile README, at Daan's request.
 - Visitor statistics through Cloudflare Web Analytics stay on, with a privacy page (2026-12-27).
 - The first three articles, on start dates of laws, on what "verified" means and on missing road safety data, are approved (2026-12-28).
+- The fourth article, on architecture advice that shows its reasons, is approved (2026-12-29).
 - Short posts are on the site as soon as they are approved, also before LinkedIn (2026-12-29).
 - LinkedIn posts come from the [queue in this repository](../linkedin.md), twice a week, at most one in three about the Atlas.
   The schedule in the Atlas repository is off, the one here is on (2026-12-29).
