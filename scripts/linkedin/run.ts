@@ -3,13 +3,13 @@
  *
  *   queue [comments.json]        what is waiting, and in which order it goes out
  *   decide <comments.json>       is a post due now?
- *   check <id> <comments.json>   stops if the post was sent already or its article is not live
+ *   check <id> <comments.json> <date>   stops if the post was sent already, it is too late, or its article is not live
  *   send <id> <date>             sends the post and writes the line for the log to result.md
  */
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { logLine, readLog, type Entry, type LogComment } from './log.ts';
 import { readQueue, type QueuedPost } from './queue.ts';
-import { addDays, amsterdam, clock, decide, isPostingDay, next, targetMinute, waiting } from './schedule.ts';
+import { addDays, amsterdam, clock, decide, inWindow, isPostingDay, next, targetMinute, waiting } from './schedule.ts';
 import { daysLeft, send } from './send.ts';
 
 const env = (name: string) => process.env[name]?.trim() ?? '';
@@ -22,6 +22,8 @@ const readComments = (file: string | undefined): Entry[] =>
 const [command, ...args] = process.argv.slice(2);
 const queue = readQueue();
 const { date, minute } = amsterdam(new Date());
+/** Only Daan can start a run by hand. Then the day and the time do not count. */
+const manual = env('GITHUB_EVENT_NAME') === 'workflow_dispatch';
 
 function find(id: string | undefined): QueuedPost {
   const post = queue.find((item) => item.id === id);
@@ -35,8 +37,8 @@ function forecast(log: Entry[]): string[] {
   const plan = [...log];
   for (let day = 0; day < 120 && lines.length < 12; day++) {
     const on = addDays(date, day);
-    const { id } = decide(queue, plan, on, 24 * 60);
-    if (!id) continue;
+    const { id } = decide(queue, plan, on, targetMinute(on));
+    if (!id || (day === 0 && minute >= targetMinute(on) && !inWindow(minute))) continue;
     plan.push({ step: 'posted', id, date: on });
     lines.push(`${on} from ${clock(targetMinute(on))}  ${find(id).title}`);
   }
@@ -54,7 +56,6 @@ switch (command) {
   }
   case 'decide': {
     const log = readComments(args[0]);
-    const manual = env('GITHUB_EVENT_NAME') === 'workflow_dispatch';
     // Started by hand: the next post now, whatever the day and the time.
     const chosen = manual ? next(queue, log, date) : undefined;
     const decision = manual
@@ -70,6 +71,8 @@ switch (command) {
   case 'check': {
     const post = find(args[0]);
     if (!waiting(queue, readComments(args[1])).includes(post)) throw new Error(`"${post.id}" is on hold or was sent already`);
+    // This job can start later than the decision, or be run again on another day.
+    if (!manual && (args[2] !== date || !inWindow(minute))) throw new Error(`It is ${date} ${clock(minute)}: outside the posting time`);
     if (post.article) {
       const page = `https://dalust.me/insights/${post.article}/`;
       const { status } = await fetch(page, { signal: AbortSignal.timeout(20_000) });

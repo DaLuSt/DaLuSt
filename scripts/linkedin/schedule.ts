@@ -22,6 +22,9 @@ export const addDays = (date: string, days: number) => iso(utc(date).getTime() +
 const weekday = (date: string) => utc(date).getUTCDay();
 const draw = (seed: string, size: number) => Number(BigInt(`0x${createHash('sha256').update(seed).digest('hex')}`) % BigInt(size));
 
+/** Nothing goes out on schedule before 16:00 or from 20:00, however late GitHub starts a run. */
+export const inWindow = (minute: number) => minute >= START && minute < END;
+
 /** Minute of the day from which that day's post may go out: 16:00 to 19:44. */
 export const targetMinute = (date: string) => START + draw(`${date}|`, END - WAKE_EVERY - START);
 
@@ -87,7 +90,7 @@ export function waiting(queue: QueuedPost[], log: Entry[]): QueuedPost[] {
   return queue.filter(({ id, hold }) => !hold && (steps.get(id) ?? 'failed') === 'failed');
 }
 
-/** The next post. One with a date goes on that day, and first if the day was missed. The others go by order, at most one in three about the Atlas. */
+/** The next post. One with a date goes on that day, and first on the next posting day if it was missed. The others go by order, at most one in three about the Atlas. */
 export function next(queue: QueuedPost[], log: Entry[], date: string): QueuedPost | undefined {
   const open = waiting(queue, log);
   const dated = open.filter((post) => post.date && post.date <= date).sort((a, b) => a.date!.localeCompare(b.date!));
@@ -109,14 +112,16 @@ export interface Decision {
 export function decide(queue: QueuedPost[], log: Entry[], date: string, minute: number): Decision {
   const no = (reason: string): Decision => ({ due: false, reason });
   if (isHoliday(date)) return no('A public holiday: nothing goes out today.');
-  const post = next(queue, log, date);
-  if (!isPostingDay(date) && !post?.date) return no('Not a posting day.');
+  // On any other day only a post with exactly that date goes out. One that was missed waits for a posting day.
+  const post = isPostingDay(date) ? next(queue, log, date) : waiting(queue, log).find((item) => item.date === date);
+  if (!post && !isPostingDay(date)) return no('Not a posting day.');
   if (log.some((entry) => entry.date === date)) return no('There was a post or an attempt today already.');
   if (!post) {
     return no(waiting(queue, log).length ? 'Only posts about the Atlas or for a later date are left. Add other posts first.' : 'The queue is empty.');
   }
   const target = targetMinute(date);
   if (minute < target) return no(`Too early: today's time is ${clock(target)}.`);
-  // GitHub can start a run hours late. Later the same evening is better than not at all.
+  // GitHub can start a run hours late. Then the post waits for the next posting day.
+  if (!inWindow(minute)) return no(`Too late: nothing goes out from ${clock(END)}.`);
   return { due: true, id: post.id, reason: `Today's time, ${clock(target)}, has passed.` };
 }
