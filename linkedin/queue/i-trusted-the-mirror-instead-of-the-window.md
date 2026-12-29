@@ -17,6 +17,6 @@ I still start with the database, because it is so much easier to read. But when 
 
 Which of your trusted sources is really a mirror?
 
-Explore: https://dalust.github.io/Data-Initiatives-Atlas/
+Explore: https://dalust.me/projects/data-initiatives-atlas/
 
 #Netherlands #archives #provenance #dataquality #confession

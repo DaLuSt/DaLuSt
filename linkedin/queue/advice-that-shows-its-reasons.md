@@ -23,6 +23,6 @@ Building something that gives an answer is the quick part. An answer you can rel
 
 Which decision in your architecture has outlived its reasons?
 
-Explore: https://archknowledge.github.io/
+Explore: https://dalust.me/projects/architecture-knowledge-graph/
 
 #dataarchitecture #enterprisearchitecture #knowledgegraph #AI

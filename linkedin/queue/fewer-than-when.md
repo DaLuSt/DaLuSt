@@ -24,6 +24,6 @@ A percentage without a baseline sounds precise and cannot be checked. You will f
 
 Which target in your organisation has a percentage, but no starting point?
 
-Explore: https://dalust.github.io/Vision-Zero-Monitor/
+Explore: https://dalust.me/projects/vision-zero-monitor/
 
 #roadsafety #VisionZero #opendata #datagovernance

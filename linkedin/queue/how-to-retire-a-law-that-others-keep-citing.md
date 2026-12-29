@@ -17,4 +17,6 @@ It does stop at the border. The UK's re-use regulations of 2015 implement the ol
 
 When you retire a code list or a table, do you leave a redirect behind, or a pile of broken links?
 
+Explore: https://dalust.me/projects/data-initiatives-atlas/
+
 #opendata #referencedata #metadata #EUlaw

@@ -15,6 +15,6 @@ That makes a withdrawn standard harder to spot than a repealed law, which at lea
 
 Do you have such a list, and how old is the oldest date on it?
 
-Explore: https://dalust.github.io/Data-Initiatives-Atlas/
+Explore: https://dalust.me/projects/data-initiatives-atlas/
 
 #standards #governance #metadata #compliance #privacy

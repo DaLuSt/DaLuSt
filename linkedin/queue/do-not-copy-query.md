@@ -19,6 +19,6 @@ Data catalogues were built for the first world. The second needs service catalog
 
 Are you still managing copies, or already managing contracts between sources?
 
-Explore: https://dalust.github.io/Data-Initiatives-Atlas/
+Explore: https://dalust.me/projects/data-initiatives-atlas/
 
 #dataarchitecture #Xroad #CommonGround #egovernment #interoperability

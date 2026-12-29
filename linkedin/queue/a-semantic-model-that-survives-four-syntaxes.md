@@ -17,6 +17,6 @@ A clean separation of meaning and syntax, with local variants as constrained sub
 
 Where do you draw the line between the semantic model and the file format?
 
-Explore: https://dalust.github.io/Data-Initiatives-Atlas/
+Explore: https://dalust.me/projects/data-initiatives-atlas/
 
 #einvoicing #EN16931 #semantics #interoperability #metadata

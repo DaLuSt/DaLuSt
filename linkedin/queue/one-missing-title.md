@@ -24,6 +24,6 @@ The first version went live in December 2026 and is still being built. It is not
 
 What does your pipeline do when one record is wrong: stop, skip it, or say nothing?
 
-Explore: https://dalust.github.io/LexScope/en/
+Explore: https://dalust.me/projects/lexscope/
 
 #legislation #dataquality #opendata #datapipelines
