@@ -44,6 +44,15 @@ builds fail, switch them off; the build of `main` does not depend on them.
 - the profile README gets a link to the site;
 - in the dashboard, **SSL/TLS** > **Edge Certificates** > **Always Use HTTPS** is on.
 
+## www
+
+`www.dalust.me` leads to the same page on `dalust.me`. This is set in the dashboard, not in this repository:
+
+- **Rules:** redirect rule from `http*://www.dalust.me/*` to `https://dalust.me/${2}`, status 301, query string preserved.
+- **DNS:** `A` record `www` to `192.0.2.1`, proxied. That address is a placeholder: the redirect answers first.
+
+To undo it, delete both.
+
 ## DNS
 
 The domain was registered at Cloudflare on 2026-12-27, so the zone is already there and nothing has to be moved. The site
