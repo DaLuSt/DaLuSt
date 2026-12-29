@@ -29,6 +29,12 @@ beforeAll(() => {
 });
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
+/** A PNG file gives its width and height at these positions. */
+const size = (file: string) => {
+  const png = readFileSync(file);
+  return [png.readUInt32BE(16), png.readUInt32BE(20)];
+};
+
 it('publishes public content', () => {
   expect(output).toContain('VISIBLE-PROJECT');
   expect(output).toContain('VISIBLE-JOB');
@@ -74,7 +80,16 @@ it('shows the preview image with shared links', () => {
   for (const page of ['index.html', join('experience', 'index.html'), join('projects', 'visible', 'index.html')]) {
     expect(readFileSync(join(dist, page), 'utf8')).toContain(`<meta property="og:image" content="https://example.com${shareImage.path}">`);
   }
-  // A PNG file gives its width and height at these positions.
-  const png = readFileSync(join(dist, shareImage.path));
-  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([shareImage.width, shareImage.height]);
+  expect(readFileSync(join(dist, 'index.html'), 'utf8')).toContain(`<meta property="og:image:alt" content="${shareImage.alt}">`);
+  expect(size(join(dist, shareImage.path))).toEqual([shareImage.width, shareImage.height]);
+});
+it.each(['projects', 'insights'])('has a preview image for each of the published %s', (section) => {
+  const names = readdirSync(join('src/content', section)).filter((name) => name.endsWith('.md'));
+  const live = names.filter((name) => /^status: published$/m.test(readFileSync(join('src/content', section, name), 'utf8')));
+  expect(live.length).toBeGreaterThan(0);
+  // Exactly these, so that a withdrawn page leaves no picture behind. Not equal? Run `npm run share-image`.
+  expect(readdirSync(join('public/share', section)).sort()).toEqual(live.map((name) => name.replace(/md$/, 'png')).sort());
+  for (const name of live) {
+    expect(size(join('public/share', section, name.replace(/md$/, 'png')))).toEqual([shareImage.width, shareImage.height]);
+  }
 });

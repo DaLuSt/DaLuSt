@@ -6,7 +6,6 @@ Nothing here is planned or promised. Pick one when there is a clear need for it.
 |---|---|
 | Filter articles by category | There are about five articles |
 | Search | Visitors can no longer find things through the menu and filters |
-| Preview image per project and article | Links to single pages are shared often |
 | `www.dalust.me` leads to the site | Anyone types it |
 | Recent GitHub activity on the site | It says more than the project pages do |
 | Interactive architecture diagram | The Architecture Knowledge Graph has been reviewed |

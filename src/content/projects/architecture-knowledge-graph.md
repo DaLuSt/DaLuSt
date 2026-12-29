@@ -49,7 +49,8 @@ used on the website, from the command line, or by an AI assistant through a loca
 ## Where it stands
 
 This is an early preview. The content was written with AI assistance and is still a draft: use it for ideas and discussion,
-not as an authority. Checking sources and getting the first reviews by people comes next.
+not as an authority. I have reviewed the first few decisions myself, and that changed the advice. Nothing has been approved yet:
+checking more sources and finding more reviewers comes next.
 
 ## What I learned
 

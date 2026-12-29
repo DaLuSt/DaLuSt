@@ -61,7 +61,7 @@ runs the tests there, and moves `main` forward only if they pass; Cloudflare the
 | Colours, fonts | `src/styles/global.css` |
 | Reading content | `src/services/content/`, the only place that may use `astro:content` |
 | Opening drawing | `src/components/home/strands.ts` |
-| Preview image for shared links | `public/share.png`, drawn by `npm run share-image` |
+| Preview images for shared links | `public/share.png` and `public/share/`, drawn by `npm run share-image`. Run it after adding or renaming a project or article |
 
 ## Public address
 
