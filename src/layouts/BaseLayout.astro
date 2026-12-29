@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import '../styles/global.css';
 import mainFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import Footer from '../components/layout/Footer.astro';
@@ -15,6 +16,9 @@ interface Props {
 const { title, description = site.description, index = true, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.brand}` : `${site.brand} | ${site.name}`;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+// Projects and articles have their own picture, at the same path as the page. Other pages share one.
+const ownImage = `/share${Astro.url.pathname.replace(/\/$/, '')}.png`;
+const image = title && existsSync(`public${ownImage}`) ? { path: ownImage, alt: `${title}. ${site.name}, ${site.jobTitle}.` } : shareImage;
 ---
 
 <!doctype html>
@@ -36,10 +40,10 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
       canonical && index && (
         <>
           <meta property="og:url" content={canonical} />
-          <meta property="og:image" content={new URL(shareImage.path, canonical)} />
+          <meta property="og:image" content={new URL(image.path, canonical)} />
           <meta property="og:image:width" content={String(shareImage.width)} />
           <meta property="og:image:height" content={String(shareImage.height)} />
-          <meta property="og:image:alt" content={shareImage.alt} />
+          <meta property="og:image:alt" content={image.alt} />
           <meta name="twitter:card" content="summary_large_image" />
         </>
       )

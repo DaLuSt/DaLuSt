@@ -63,9 +63,10 @@ const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'l
           <li class="grid gap-x-10 gap-y-3 border-t-2 border-rule py-7 md:grid-cols-[4fr_8fr]">
             <h3 class="text-2xl">{title}</h3>
             <div>
-              <ul class="grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
+              {/* One running line on a phone, where a list would take several screens. */}
+              <ul class="max-sm:leading-relaxed sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-1.5">
                 {items.map((item) => (
-                  <li>{item}</li>
+                  <li class="max-sm:inline max-sm:not-last:after:content-['_·_']">{item}</li>
                 ))}
               </ul>
               {projects.length > 0 && (
