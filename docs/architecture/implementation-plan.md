@@ -9,7 +9,7 @@ Phase 11 is on. Each phase ends with a working build and a short report.
 | 1 Discovery | [Profile](../content/professional-profile.md) and [open points](../content/open-points.md). Notes that are not for the public stay outside this repository | Done |
 | 2 Design | [Proposal](../design-system/design-proposal.md) and homepage concept | Approved |
 | 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
-| 4 Core pages | Home with About and Contact; a page for experience and skills | Photo (optional) |
+| 4 Core pages | Home with Contact; a page about Daan; a page for experience and skills | Photo (optional) |
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
 | 6 Insights | Overview, article page, categories, RSS, the first four articles | Done |
 | 7 Profile README | Shorter README with projects and brand | Done |
