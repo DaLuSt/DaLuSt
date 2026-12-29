@@ -28,7 +28,7 @@ The text, exactly as LinkedIn should show it.
 | `order` | The lowest goes first. Steps of 10 leave room in between |
 | `project` | Optional. File name of a project on the site. `data-initiatives-atlas` also counts for the one-in-three rule |
 | `article` | Optional. File name of an article. The post waits until that page is live |
-| `date` | Optional, such as `2027-01-31`. The post goes out on that day, whatever its order |
+| `date` | Optional, such as `2027-01-31`. The post goes out on that day, whatever its order. If that fails, on the next posting day |
 | `hold` | Optional. A reason. The post is skipped until the line is gone |
 | `entities` | Optional. Entries of the Atlas that the facts come from |
 
@@ -37,8 +37,8 @@ The tests check every file.
 
 ## When posts go out
 
-- Every Saturday and one other weekday, which differs per week, between 16:00 and 20:00 in Amsterdam. If GitHub starts late,
-  later that evening.
+- Every Saturday and one other weekday, which differs per week, between 16:00 and 20:00 in Amsterdam. Never
+  outside those hours: if GitHub starts too late, the post goes out on the next posting day.
 - Not on a Dutch public holiday. That post moves to the next free day.
 - At most one post or attempt a day.
 - At most one post in three is about the Atlas: after one, two others go first. If there are no others, nothing goes out.
@@ -75,7 +75,8 @@ Only Daan can do this. Nobody else needs to see the key: never put it in a file,
 4. **On.** *Settings → Secrets and variables → Actions → Variables*: add the repository variable `LINKEDIN_ENABLED` with the value
    `true`.
 
-**To stop:** delete `LINKEDIN_ENABLED`. **To post now:** run the workflow with "Only show" unticked. That needs the switch to be on.
+**To stop:** delete `LINKEDIN_ENABLED`. **To post now:** run the workflow with "Only show" unticked. That needs the switch to be on, and
+is the only way to post outside the hours above.
 
 ## Renew the key
 
