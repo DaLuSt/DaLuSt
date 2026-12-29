@@ -12,7 +12,7 @@ dalust.me is the centre: every text leads there first, and from there to the pro
 1. A draft is written outside this repository, because everything here is public.
 2. Daan approves it.
 3. An article goes to `src/content/insights/`, a short post to `linkedin/queue/` with a page made by `npm run sync-posts`. Both are on
-   dalust.me as soon as they are merged.
+   dalust.me as soon as they are merged, unless the page says `visibility: private`.
 4. The post goes out on LinkedIn on its day. It links to the article, or to the page of the project on dalust.me, never
    straight to the website of the project. The tests refuse anything else.
 5. The page on dalust.me links on to the project.
@@ -45,6 +45,10 @@ Explore: https://dalust.me/projects/data-initiatives-atlas/
 | `date` | Optional, such as `2027-01-31`. The post goes out on that day, whatever its order. If that fails, on the next posting day |
 | `hold` | Optional. A reason. The post is skipped, and is not on the site, until the line is gone |
 | `entities` | Optional. Entries of the Atlas that the facts come from |
+
+To keep a post off the site, change `visibility` in its page in `src/content/posts/` to `private`. The import leaves that as it is,
+and LinkedIn does not look at it. To publish the page before the post goes out, delete the file and run `npm run sync-posts`: it comes
+back as public, with the date of that day. Afterwards, change `visibility` and `publishedAt` by hand.
 
 LinkedIn shows plain text only, up to 3,000 characters. Do not rename a file after it went out: the log refers to its name.
 The tests check every file.
