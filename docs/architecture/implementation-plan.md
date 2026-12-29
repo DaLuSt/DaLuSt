@@ -11,7 +11,7 @@ Phase 11 is on. Each phase ends with a working build and a short report.
 | 3 Foundation | Astro project, tokens, layout, navigation, theme, schemas, content service, CI, homepage | Done |
 | 4 Core pages | Home with About and Contact; a page for experience and skills | Photo (optional) |
 | 5 Portfolio | Overview, filter, four project pages, diagrams | Done |
-| 6 Insights | Overview, article page, categories, RSS, the first three articles | Done |
+| 6 Insights | Overview, article page, categories, RSS, the first four articles | Done |
 | 7 Profile README | Shorter README with projects and brand | Done |
 | 8 Quality | [Test round](../quality/2026-12-28.md) | Done |
 | 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Done |

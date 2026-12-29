@@ -2,6 +2,7 @@
 title: Advice that shows its reasons
 order: 6
 project: architecture-knowledge-graph
+article: advice-that-shows-its-reasons
 date: 2027-01-23
 ---
 
@@ -23,6 +24,7 @@ Building something that gives an answer is the quick part. An answer you can rel
 
 Which decision in your architecture has outlived its reasons?
 
-Explore: https://dalust.me/projects/architecture-knowledge-graph/
+The full article, with sources:
+https://dalust.me/insights/advice-that-shows-its-reasons/
 
 #dataarchitecture #enterprisearchitecture #knowledgegraph #AI
