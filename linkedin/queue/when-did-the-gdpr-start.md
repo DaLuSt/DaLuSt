@@ -4,6 +4,7 @@ order: 3
 project: data-initiatives-atlas
 article: start-date-of-a-law
 date: 2027-01-09
+hold: another version of this article is already planned on LinkedIn
 ---
 
 When did the GDPR start? If you said 25 May 2018, the law had already been in force for two years.
