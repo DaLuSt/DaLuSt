@@ -6,15 +6,20 @@ interface Props {
   articles: (Insight | Post)[];
   /** Address of the overview they belong to. */
   base?: string;
+  /** The category filter on the page works on this list. */
+  filterable?: boolean;
 }
 
-const { articles, base = '/insights/' } = Astro.props;
+const { articles, base = '/insights/', filterable } = Astro.props;
 ---
 
-<ul>
+<ul data-filter-list={filterable}>
   {
     articles.map((article) => (
-      <li class="grid gap-x-12 gap-y-3 border-t-2 border-rule py-8 md:grid-cols-2">
+      <li
+        class="grid gap-x-12 gap-y-3 border-t-2 border-rule py-8 md:grid-cols-2"
+        data-categories={filterable && 'categories' in article ? JSON.stringify(article.categories) : undefined}
+      >
         <h3 class="text-2xl">
           <a class="no-underline hover:underline" href={`${base}${article.slug}/`}>
             {article.title}

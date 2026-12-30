@@ -19,7 +19,7 @@ for (const path of pages) {
   }
 }
 
-for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/start-date-of-a-law/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/']) {
+for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/']) {
   test(`${path} stays in place while it loads on a phone`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'Only Chromium can measure this');
     await page.setViewportSize({ width: 412, height: 823 });
@@ -104,7 +104,7 @@ test('an article or post and the page of its project link to each other', async 
 
 test('every page has its own title and description', async ({ page }) => {
   await page.goto('/projects/');
-  const projects = await page.locator('[data-project-list] h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+  const projects = await page.locator('[data-filter-list] h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
   const titles = new Set<string>();
   const descriptions = new Set<string | null>();
   const paths = ['/', '/about/', '/experience/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/core-important-other/', '/privacy/', '/projects/', ...projects];
@@ -128,20 +128,39 @@ test('every project image loads when the visitor scrolls to it', async ({ page }
   }
 });
 
-test('the category filter shows matching projects and can be undone', async ({ page }) => {
-  await page.goto('/projects/');
-  const items = page.locator('[data-project-list] > li');
-  const total = await items.count();
-  const button = page.getByRole('button', { name: 'Regulation' });
-  await button.click();
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
-  const shown = await items.filter({ visible: true }).evaluateAll((all) => all.map((item) => JSON.parse((item as HTMLElement).dataset['categories']!)));
-  expect(shown.length).toBeGreaterThan(0);
-  expect(shown.length).toBeLessThan(total);
-  for (const categories of shown) expect(categories).toContain('Regulation');
-  await expect(page.getByRole('status')).toHaveText(`${shown.length} of ${total} projects shown`);
-  await page.getByRole('button', { name: 'All' }).click();
-  await expect(items.filter({ visible: true })).toHaveCount(total);
+for (const [path, noun, category] of [
+  ['/projects/', 'projects', 'Regulation'],
+  ['/insights/', 'articles', 'AI agents'],
+] as const) {
+  test(`${path}: the category filter shows matching ${noun} and can be undone`, async ({ page }) => {
+    await page.goto(path);
+    const items = page.locator('[data-filter-list] > li');
+    const total = await items.count();
+    const others = page.locator('main li:visible:not([data-filter-list] > li)');
+    const before = await others.count();
+    const button = page.getByRole('button', { name: category });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    const shown = await items.filter({ visible: true }).evaluateAll((all) => all.map((item) => JSON.parse((item as HTMLElement).dataset['categories']!)));
+    expect(shown.length).toBeGreaterThan(0);
+    expect(shown.length).toBeLessThan(total);
+    for (const categories of shown) expect(categories).toContain(category);
+    await expect(page.getByRole('status')).toHaveText(`${shown.length} of ${total} ${noun} shown`);
+    // Other lists on the page, such as the short posts, stay as they are.
+    await expect(others).toHaveCount(before);
+    await page.getByRole('button', { name: 'All', exact: true }).click();
+    await expect(items.filter({ visible: true })).toHaveCount(total);
+  });
+}
+
+test('every category button leads to at least one item', async ({ page }) => {
+  for (const path of ['/projects/', '/insights/']) {
+    await page.goto(path);
+    for (const button of await page.locator('#category-filter button').all()) {
+      await button.click();
+      expect(await page.locator('[data-filter-list] > li:visible').count(), `${await button.textContent()} on ${path}`).toBeGreaterThan(0);
+    }
+  }
 });
 
 test('the theme follows the system until the visitor chooses, and the choice is kept', async ({ page }) => {
@@ -204,9 +223,11 @@ test('the page works without JavaScript', async ({ browser }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Turning Complexity into Clarity.');
   await expect(page.locator('#theme-toggle')).toBeHidden();
-  await page.goto('/projects/');
-  await expect(page.locator('#category-filter')).toBeHidden();
-  await expect(page.locator('[data-project-list] > li').first()).toBeVisible();
+  for (const path of ['/projects/', '/insights/']) {
+    await page.goto(path);
+    await expect(page.locator('#category-filter')).toBeHidden();
+    await expect(page.locator('[data-filter-list] > li').first()).toBeVisible();
+  }
   await context.close();
 });
 

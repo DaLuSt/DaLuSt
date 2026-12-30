@@ -1,11 +1,10 @@
 ---
-import CategoryFilter from '../../components/projects/CategoryFilter.astro';
+import CategoryFilter from '../../components/common/CategoryFilter.astro';
 import ProjectRow from '../../components/projects/ProjectRow.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects } from '../../services/content';
 
 const projects = await getProjects();
-const categories = [...new Set(projects.flatMap((project) => project.categories))].sort();
 ---
 
 <BaseLayout
@@ -18,9 +17,9 @@ const categories = [...new Set(projects.flatMap((project) => project.categories)
       Each project starts with a question. They are independent and open source, and I built and maintain them with AI coding
       agents.
     </p>
-    <div class="mt-12"><CategoryFilter categories={categories} /></div>
+    <div class="mt-12"><CategoryFilter items={projects} noun="projects" /></div>
     <h2 class="sr-only">All projects</h2>
-    <ul class="mt-8" data-project-list>
+    <ul class="mt-8" data-filter-list>
       {
         projects.map((project) => (
           <li class="border-t-2 border-rule py-8" data-categories={JSON.stringify(project.categories)}>

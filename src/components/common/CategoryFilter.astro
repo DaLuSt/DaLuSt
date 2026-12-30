@@ -1,12 +1,18 @@
 ---
-/** Filters the list marked with `data-project-list`. Without JavaScript the buttons stay hidden and the list is complete. */
+/**
+ * Filters the list marked with `data-filter-list`, one per page. Each item has its categories in `data-categories`.
+ * Without JavaScript the buttons stay hidden and the list is complete.
+ */
 interface Props {
-  categories: string[];
+  items: { categories: string[] }[];
+  /** What the list holds, for screen readers: "2 of 4 articles shown". */
+  noun: string;
 }
-const { categories } = Astro.props;
+const { items, noun } = Astro.props;
+const categories = [...new Set(items.flatMap((item) => item.categories))].sort();
 ---
 
-<div id="category-filter" class="needs-js">
+<div id="category-filter" class="needs-js" data-noun={noun}>
   <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
     {
       ['', ...categories].map((category) => (
@@ -27,14 +33,14 @@ const { categories } = Astro.props;
 <script>
   const filter = document.querySelector<HTMLElement>('#category-filter')!;
   const buttons = [...filter.querySelectorAll('button')];
-  const items = [...document.querySelectorAll<HTMLElement>('[data-project-list] > li')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-filter-list] > li')];
   const status = filter.querySelector('[role="status"]')!;
 
   const select = (category: string) => {
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset['category'] === category));
     for (const item of items) item.hidden = !!category && !JSON.parse(item.dataset['categories']!).includes(category);
     const shown = items.filter((item) => !item.hidden).length;
-    status.textContent = `${shown} of ${items.length} projects shown`;
+    status.textContent = `${shown} of ${items.length} ${filter.dataset['noun']} shown`;
   };
 
   for (const button of buttons) button.addEventListener('click', () => select(button.dataset['category']!));
