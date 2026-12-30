@@ -63,6 +63,11 @@ The page of the Architecture Knowledge Graph lets visitors try one decision. `sr
 `https://archknowledge.github.io/api/decisions/da-adr-0006.json`. When that decision changes, replace the file. Then check the plainer
 words in `TryDecision.astro`, the sentence there about who reviewed it, and the test.
 
+## Add a question to "Guess first"
+
+The homepage asks the questions in `src/data/guesses.ts`, one at a time. Check the figure at its source, link that source, and let
+Daan approve the question and the answer. Use nothing that a planned LinkedIn post still has to tell. Guesses are not saved or sent.
+
 ## Add a job, education or skills
 
 - Timeline: one file in `src/content/experience/`. `order` 1 is the most recent; raise the others. `kind` is `work`, `internship`,

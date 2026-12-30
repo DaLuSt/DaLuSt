@@ -4,7 +4,7 @@ Nothing here is planned or promised. Pick one when there is a clear need for it.
 
 | Idea | Worth it when |
 |---|---|
-| Guess first: a question with a surprising answer. You guess, then see the figure and its source | The short posts with these questions have been on LinkedIn |
+| A question about road types in "Guess first" on the homepage | After 6 March 2027, when the post "Not the motorway" is on LinkedIn |
 | Follow one law, from proposal to the day it applies, with LexScope's data | One law has a story that needs no legal knowledge |
 | How this site works: one picture of the tests, the weekly figures and the scheduled posts | Posting on LinkedIn has run for a while |
 | Words that mean two things, such as "done", "verified" and "in force" | There are enough examples from the projects themselves |

@@ -1,4 +1,5 @@
 ---
+import GuessFirst from '../components/home/GuessFirst.astro';
 import Strands from '../components/home/Strands.astro';
 import { MAX_STRANDS } from '../components/home/strands';
 import { site, socialLinks } from '../config/site';
@@ -73,6 +74,8 @@ const lineOf = (i: number) => (i < MAX_STRANDS ? `var(--line-${i + 1})` : 'var(-
     </ul>
     <p class="mt-4 font-semibold"><a class="underline hover:text-accent" href="/projects/">All projects</a></p>
   </section>
+
+  <GuessFirst />
 
   <section class="mt-24 bg-band py-20 text-band-text md:py-28" id="expertise" aria-label="Expertise">
     <div class="wrap grid gap-12 md:grid-cols-[6fr_5fr] md:gap-24">

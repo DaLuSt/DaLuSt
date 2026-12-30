@@ -122,7 +122,8 @@ const count = projects.length;
     appearance: none;
     width: 100%;
     max-width: 24rem;
-    height: 2.75rem;
+    height: 3.9rem;
+    margin: 0.5rem 0 -1rem;
     background: transparent;
     outline-offset: 0;
     cursor: pointer;
@@ -135,20 +136,34 @@ const count = projects.length;
     height: 2px;
     background: var(--color-soft);
   }
+  /* The handle is a bulldozer. It is drawn in the upper half, so that it stands on the line in every browser. */
+  .pull input {
+    --bulldozer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 52'%3E%3Cpath fill-rule='evenodd' d='M8 0h12a2 2 0 0 1 2 2v5h3V2.5h3V7h2.5a2.5 2.5 0 0 1 2.5 2.5V14H6V2a2 2 0 0 1 2-2ZM9.5 3v6H18V3ZM7 15.5h22a5.2 5.2 0 0 1 0 10.4H7a5.2 5.2 0 0 1 0-10.4ZM8 18.7a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM18 18.7a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM28 18.7a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z'/%3E%3Cpath d='M33 17h7v3.2h-7Z'/%3E%3Cpath d='M42 5h4c-4 6-4 14 2 21h-6c-5.5-6-5.5-15 0-21Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
   .pull input::-webkit-slider-thumb {
     appearance: none;
-    width: 1.5rem;
-    height: 1.5rem;
-    margin-top: calc(1px - 0.75rem);
-    border-radius: 50%;
-    background: var(--color-text);
+    width: 3.6rem;
+    height: 3.9rem;
+    margin-top: calc(1px - 1.95rem);
+    background: var(--line-4);
+    -webkit-mask: var(--bulldozer);
+    mask: var(--bulldozer);
   }
   .pull input::-moz-range-thumb {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 3.6rem;
+    height: 3.9rem;
     border: 0;
-    border-radius: 50%;
-    background: var(--color-text);
+    border-radius: 0;
+    background: var(--line-4);
+    mask: var(--bulldozer);
+  }
+  @media (forced-colors: active) {
+    .pull input::-webkit-slider-thumb {
+      background: ButtonText;
+    }
+    .pull input::-moz-range-thumb {
+      background: ButtonText;
+    }
   }
   svg {
     width: 100%;
