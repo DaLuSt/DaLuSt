@@ -42,7 +42,7 @@ const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'l
     education.length > 0 && (
       <section class="wrap section-gap grid gap-10 md:grid-cols-[4fr_8fr]" id="education">
         <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Education</h2>
-        <ul class="grid gap-8">
+        <ul role="list" class="grid gap-8">
           {education.map(({ title, organisation, description }) => (
             <li>
               <h3 class="text-2xl">{title}</h3>
@@ -57,14 +57,14 @@ const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'l
 
   <section class="wrap section-gap" id="skills">
     <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Skills</h2>
-    <ul class="mt-10">
+    <ul role="list" class="mt-10">
       {
         skills.map(({ title, items, projects }) => (
           <li class="grid gap-x-10 gap-y-3 border-t-2 border-rule py-7 md:grid-cols-[4fr_8fr]">
             <h3 class="text-2xl">{title}</h3>
             <div>
               {/* One running line on a phone, where a list would take several screens. */}
-              <ul class="max-sm:leading-relaxed sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-1.5">
+              <ul role="list" class="max-sm:leading-relaxed sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-1.5">
                 {items.map((item) => (
                   <li class="max-sm:inline max-sm:not-last:after:content-['_·_']">{item}</li>
                 ))}
@@ -113,7 +113,7 @@ const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'l
           {extras.map(({ title, items }) => (
             <div>
               <h3 class="text-xl">{title}</h3>
-              <ul class="mt-2 grid gap-1.5">
+              <ul role="list" class="mt-2 grid gap-1.5">
                 {items.map((item) => (
                   <li>{item}</li>
                 ))}

@@ -22,7 +22,7 @@ const recentPosts = posts.slice(0, 3);
       <p><a class="underline hover:text-accent" href="/projects/">Projects</a></p>
       <h1 class="mt-4 max-w-[16ch] text-[clamp(2.5rem,6.4vw,5rem)] leading-none tracking-[-0.045em]">{project.title}</h1>
       <p class="mt-6 max-w-[26ch] font-serif text-[clamp(1.5rem,2.8vw,2.2rem)] leading-tight text-accent">{project.question}</p>
-      <ul class="mt-8 flex flex-wrap gap-3 font-semibold">
+      <ul role="list" class="mt-8 flex flex-wrap gap-3 font-semibold">
         {
           project.demo && (
             <li>
@@ -126,7 +126,7 @@ const recentPosts = posts.slice(0, 3);
     related.length > 0 && (
       <section class="wrap section-gap">
         <h2 class="text-3xl">Related projects</h2>
-        <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
+        <ul role="list" class="mt-6 grid gap-x-12 md:grid-cols-2">
           {related.map((other) => (
             <li class="border-t-2 border-rule py-6">
               <a class="text-xl font-bold tracking-tight no-underline hover:underline" href={`/projects/${other.slug}/`}>

@@ -155,9 +155,6 @@ html:not(.js) .needs-js {
     display: grid;
     gap: 0.75rem;
   }
-  .prose ol {
-    list-style: decimal inside;
-  }
   .prose li {
     padding-left: 1.25rem;
     border-left: 2px solid var(--color-rule);

@@ -102,6 +102,21 @@ test('an article or post and the page of its project link to each other', async 
   await expect(page.locator('main a[href="/posts/"]')).toHaveCount(1);
 });
 
+// VoiceOver in Safari needs the role for a list without bullets. No browser shows that in a test, so this checks the rule itself.
+test('every list without bullets says that it is a list', async ({ page }) => {
+  let lists = 0;
+  for (const path of [...pages, '/projects/data-initiatives-atlas/', '/projects/lexscope/', '/posts/do-not-copy-query/']) {
+    await page.goto(path);
+    const [total, without] = await page.locator('ul, ol').evaluateAll((all) => [
+      all.length,
+      all.filter((list) => getComputedStyle(list).listStyleType === 'none' && list.getAttribute('role') !== 'list').map((list) => list.outerHTML.slice(0, 120)),
+    ] as const);
+    expect(without, path).toEqual([]);
+    lists += total;
+  }
+  expect(lists).toBeGreaterThan(pages.length * 2);
+});
+
 test('every page has its own title and description', async ({ page }) => {
   await page.goto('/projects/');
   const projects = await page.locator('[data-filter-list] h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));

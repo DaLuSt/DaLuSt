@@ -62,7 +62,7 @@ const lineOf = (i: number) => (i < MAX_STRANDS ? `var(--line-${i + 1})` : 'var(-
   <section class="wrap section-gap" id="projects">
     <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Things I’ve built to find out</h2>
     <p class="mt-4 text-soft">Independent open-source projects. I built and maintain them with AI coding agents.</p>
-    <ul class="mt-12">
+    <ul role="list" class="mt-12">
       {
         projects.map((project, i) => (
           <li class="border-t-2 py-8" style={`border-color: ${lineOf(i)}`}>
@@ -80,7 +80,7 @@ const lineOf = (i: number) => (i < MAX_STRANDS ? `var(--line-${i + 1})` : 'var(-
         How do we turn organisational data from something we have to manage into something we can deliberately design?
       </p>
       <div>
-        <ol>
+        <ol role="list">
           {
             layers.map((layer) => (
               <li class:list={['border-b border-band-soft/30 py-2.5', focus.includes(layer) ? 'text-xl font-extrabold' : 'font-medium']}>
@@ -113,7 +113,7 @@ const lineOf = (i: number) => (i < MAX_STRANDS ? `var(--line-${i + 1})` : 'var(-
   <section class="wrap section-gap grid gap-8 md:grid-cols-[4fr_8fr]" id="experience">
     <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Experience</h2>
     <div>
-      <ul class="grid gap-6">
+      <ul role="list" class="grid gap-6">
         {
           experience.map(({ title, organisation, context }) => (
             <li>

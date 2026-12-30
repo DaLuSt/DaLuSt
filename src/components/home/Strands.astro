@@ -25,7 +25,7 @@ const count = projects.length;
       </svg>
     ))
   }
-  <ul aria-label="Featured projects">
+  <ul role="list" aria-label="Featured projects">
     {
       projects.map((project, i) => (
         <li style={`--lane: ${lane(i, count) * 100}%; --line: var(--line-${i + 1})`}>
