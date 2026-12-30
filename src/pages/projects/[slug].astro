@@ -50,6 +50,15 @@ const recentPosts = posts.slice(0, 3);
             </li>
           )
         }
+        {
+          project.followOneLaw && (
+            <li>
+              <a class="inline-block rounded-[3px] border border-soft px-4 py-2 no-underline hover:bg-surface" href="/follow-one-law/">
+                Follow one law
+              </a>
+            </li>
+          )
+        }
       </ul>
       {
         project.cover && (

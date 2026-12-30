@@ -1,0 +1,10 @@
+---
+import type { Link } from '../../data/one-law';
+
+const { links } = Astro.props as { links: Link[] };
+---
+
+<p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem] text-soft">
+  <span>{links.length > 1 ? 'Sources:' : 'Source:'}</span>
+  {links.map(({ label, href }) => <a class="underline hover:text-accent" href={href}>{label}</a>)}
+</p>

@@ -27,6 +27,7 @@ export const projectSchema = <Image extends z.ZodType>(image: Image) =>
         })
         .optional(),
       tryDecision: z.boolean().default(false).describe('Shows the interactive decision of the Architecture Knowledge Graph'),
+      followOneLaw: z.boolean().default(false).describe('Links to the page "Follow one law"'),
       demo: httpsUrl.optional(),
       repository: httpsUrl.optional(),
     })
