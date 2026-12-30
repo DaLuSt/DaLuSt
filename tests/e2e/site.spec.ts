@@ -438,6 +438,14 @@ test('each word on Insights leads to its own place on the page with words', asyn
   await expect(page.locator('main section[id]')).toHaveCount(count);
 });
 
+for (const path of ['/', '/insights/start-date-of-a-law/']) {
+  test(`${path} links to the page about one law`, async ({ page }) => {
+    await page.goto(path);
+    await page.locator('main').getByRole('link', { name: 'Follow one law' }).click();
+    await expect(page).toHaveURL(/\/follow-one-law\/$/);
+  });
+}
+
 test('the page of LexScope leads to one law, step by step', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/projects/lexscope/');
