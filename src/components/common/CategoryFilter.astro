@@ -7,13 +7,15 @@ interface Props {
   items: { categories: string[] }[];
   /** What the list holds, for screen readers: "2 of 4 articles shown". */
   noun: string;
+  /** What the buttons stand for. */
+  by?: string;
 }
-const { items, noun } = Astro.props;
+const { items, noun, by = 'category' } = Astro.props;
 const categories = [...new Set(items.flatMap((item) => item.categories))].sort();
 ---
 
 <div id="category-filter" class="needs-js" data-noun={noun}>
-  <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+  <div class="flex flex-wrap gap-2" role="group" aria-label={`Filter by ${by}`}>
     {
       ['', ...categories].map((category) => (
         <button

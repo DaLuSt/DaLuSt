@@ -19,7 +19,7 @@ for (const path of pages) {
   }
 }
 
-for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/']) {
+for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/']) {
   test(`${path} stays in place while it loads on a phone`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'Only Chromium can measure this');
     await page.setViewportSize({ width: 412, height: 823 });
@@ -131,8 +131,9 @@ test('every project image loads when the visitor scrolls to it', async ({ page }
 for (const [path, noun, category] of [
   ['/projects/', 'projects', 'Regulation'],
   ['/insights/', 'articles', 'AI agents'],
+  ['/posts/', 'posts', 'Vision Zero Monitor'],
 ] as const) {
-  test(`${path}: the category filter shows matching ${noun} and can be undone`, async ({ page }) => {
+  test(`${path}: the filter shows matching ${noun} and can be undone`, async ({ page }) => {
     await page.goto(path);
     const items = page.locator('[data-filter-list] > li');
     const total = await items.count();
@@ -153,8 +154,8 @@ for (const [path, noun, category] of [
   });
 }
 
-test('every category button leads to at least one item', async ({ page }) => {
-  for (const path of ['/projects/', '/insights/']) {
+test('every filter button leads to at least one item', async ({ page }) => {
+  for (const path of ['/projects/', '/insights/', '/posts/']) {
     await page.goto(path);
     for (const button of await page.locator('#category-filter button').all()) {
       await button.click();
@@ -223,7 +224,7 @@ test('the page works without JavaScript', async ({ browser }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Turning Complexity into Clarity.');
   await expect(page.locator('#theme-toggle')).toBeHidden();
-  for (const path of ['/projects/', '/insights/']) {
+  for (const path of ['/projects/', '/insights/', '/posts/']) {
     await page.goto(path);
     await expect(page.locator('#category-filter')).toBeHidden();
     await expect(page.locator('[data-filter-list] > li').first()).toBeVisible();
