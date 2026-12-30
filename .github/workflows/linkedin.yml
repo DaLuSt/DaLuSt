@@ -4,9 +4,10 @@ name: Post on LinkedIn
 # Only runs while the repository variable LINKEDIN_ENABLED is "true". To stop: change it, and cancel a run that is waiting.
 on:
   schedule:
-    # GitHub starts these runs hours late, and not all of them. So they are spread over the day, and a run that starts before
-    # today's time waits for it. The script picks the day and the time, and sends nothing outside 16:00 to 20:00 in Amsterdam.
-    - cron: "17 */2 * * *"
+    # GitHub starts these runs hours late, and most of them not at all. So one is planned every hour, and a run that starts up to
+    # eleven hours before today's time waits for it. The script picks the day and the time, and sends nothing outside 16:00 to
+    # 20:00 in Amsterdam.
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -28,9 +29,34 @@ env:
   OWNER: ${{ github.repository_owner }}
 
 jobs:
-  # Runs often, so it never sees the key.
+  # GitHub stops a job after six hours. If today's time is further away, this job waits first. Nothing else depends on it.
+  wait:
+    if: github.ref == 'refs/heads/main' && vars.LINKEDIN_ENABLED == 'true' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Wait if today's time is more than five and a half hours away
+        run: |
+          issue=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=linkedin-log&state=all&sort=created&direction=asc" --jq '.[0].number // empty')
+          echo '[]' > comments.json
+          if [ -n "$issue" ]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$issue/comments?per_page=100" --jq '.[] | {body, user: {login: .user.login}}' | jq -s . > comments.json
+          fi
+          minutes=$(node scripts/linkedin/run.ts first-wait comments.json)
+          echo "Waiting $minutes minutes"
+          sleep "${minutes}m"
+
+  # Runs often, so it never sees the key. Goes on if the first wait failed or was left out, not if the run was cancelled.
   decide:
-    if: github.ref == 'refs/heads/main' && (vars.LINKEDIN_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))
+    needs: wait
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (vars.LINKEDIN_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     outputs:
@@ -75,7 +101,8 @@ jobs:
 
   post:
     needs: decide
-    if: needs.decide.outputs.due == 'true' && vars.LINKEDIN_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    # Without !cancelled(), GitHub also skips this job when the first wait was left out.
+    if: ${{ !cancelled() && needs.decide.result == 'success' && needs.decide.outputs.due == 'true' && vars.LINKEDIN_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # One at a time, or two runs could send the same post.

@@ -2,7 +2,8 @@
  * The commands of .github/workflows/linkedin.yml. See docs/linkedin.md.
  *
  *   queue [comments.json]        what is waiting, and in which order it goes out
- *   wait <comments.json>         minutes until today's post is due, 0 if there is nothing to wait for
+ *   first-wait <comments.json>   minutes the first job waits for today's post, 0 if there is nothing to wait for
+ *   wait <comments.json>         the same for the second job
  *   decide <comments.json>       is a post due now?
  *   check <id> <comments.json> <date>   stops if the post was sent already, it is too late, or its article is not live
  *   send <id> <date>             sends the post and writes the line for the log to result.md
@@ -10,7 +11,7 @@
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { logLine, readLog, type Entry, type LogComment } from './log.ts';
 import { readQueue, type QueuedPost } from './queue.ts';
-import { addDays, amsterdam, clock, decide, inWindow, isPostingDay, next, targetMinute, waiting } from './schedule.ts';
+import { addDays, amsterdam, clock, decide, firstWait, inWindow, isPostingDay, next, secondWait, targetMinute, waiting } from './schedule.ts';
 import { daysLeft, send } from './send.ts';
 
 const env = (name: string) => process.env[name]?.trim() ?? '';
@@ -55,8 +56,10 @@ switch (command) {
     console.log(`\n${waiting(queue, log).length} posts are waiting, ${planned.length} have a day.`);
     break;
   }
+  case 'first-wait':
   case 'wait': {
-    console.log((!manual && decide(queue, readComments(args[0]), date, minute).wait) || 0);
+    const { wait } = decide(queue, readComments(args[0]), date, minute);
+    console.log(manual ? 0 : command === 'wait' ? secondWait(wait) : firstWait(wait));
     break;
   }
   case 'decide': {
@@ -109,5 +112,5 @@ switch (command) {
     break;
   }
   default:
-    throw new Error('Use queue, decide, check or send');
+    throw new Error('Use queue, first-wait, wait, decide, check or send');
 }

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { logLine, readLog, type Entry } from '../../scripts/linkedin/log';
 import { ATLAS, parsePost, readQueue, type QueuedPost } from '../../scripts/linkedin/queue';
-import { addDays, amsterdam, decide, isHoliday, isPostingDay, LONGEST_WAIT, next, targetMinute, WAKE_EVERY } from '../../scripts/linkedin/schedule';
+import { addDays, amsterdam, decide, firstWait, isHoliday, isPostingDay, LONGEST_WAIT, next, secondWait, targetMinute, WAKE_EVERY } from '../../scripts/linkedin/schedule';
 import { apiVersion, escapeText, send } from '../../scripts/linkedin/send';
 
 const post = (id: string, more: Partial<QueuedPost> = {}): QueuedPost => ({ id, title: id, order: 1, text: 'Text', entities: [], ...more });
@@ -136,12 +136,18 @@ describe('decide', () => {
     expect(decide(queue, [], '2027-01-02', 20 * 60).due).toBe(false);
     expect(decide(queue, [], '2027-01-02', 23 * 60).due).toBe(false);
   });
-  it('lets a run that starts early wait, but not longer than GitHub allows', () => {
+  it('knows how long it is until the post of today', () => {
     expect(decide(queue, [], '2027-01-02', target - 90)).toMatchObject({ due: false, wait: 90 });
-    expect(decide(queue, [], '2027-01-02', target - LONGEST_WAIT).wait).toBe(LONGEST_WAIT);
-    expect(decide(queue, [], '2027-01-02', target - LONGEST_WAIT - 1).wait).toBeUndefined();
     expect(decide(queue, [], '2027-01-05', target - 90).wait).toBeUndefined();
     expect(decide(queue, [{ step: 'posted', id: 'a', date: '2027-01-02' }], '2027-01-02', target - 90).wait).toBeUndefined();
+  });
+  it('sends the post once two jobs have waited, for every start in the eleven hours before its time', () => {
+    for (let start = 0; start < 20 * 60; start++) {
+      const first = firstWait(decide(queue, [], '2027-01-02', start).wait);
+      const second = secondWait(decide(queue, [], '2027-01-02', start + first).wait);
+      expect(Math.max(first, second)).toBeLessThanOrEqual(LONGEST_WAIT);
+      expect(decide(queue, [], '2027-01-02', start + first + second).due, `start ${start}`).toBe(start >= target - 2 * LONGEST_WAIT);
+    }
   });
   it.each(['posted', 'failed', 'sending'] as const)('does nothing more on a day that has "%s"', (step) => {
     expect(decide(queue, [{ step, id: 'a', date: '2027-01-02' }], '2027-01-02', target).due).toBe(false);
@@ -235,8 +241,14 @@ describe('the workflow', () => {
     const wait = decideJob.slice(decideJob.indexOf("Wait for today's time"), decideJob.indexOf('Is a post due?'));
     expect(wait.indexOf('git pull')).toBeGreaterThan(wait.indexOf('sleep'));
     expect(wait.indexOf('> comments.json')).toBeGreaterThan(wait.indexOf('sleep'));
-    expect(workflow.match(/ref: main$/gm)).toHaveLength(2);
-    expect(Number(/timeout-minutes: (\d+)/.exec(decideJob)![1])).toBeGreaterThan(LONGEST_WAIT);
+    expect(workflow.match(/ref: main$/gm)).toHaveLength(3);
+    const limits = [...decideJob.matchAll(/timeout-minutes: (\d+)/g)].map(([, minutes]) => Number(minutes));
+    expect(limits).toHaveLength(2);
+    for (const minutes of limits) expect(minutes).toBeGreaterThan(LONGEST_WAIT);
+  });
+  it('goes on when there was no first wait, and stops when the run is cancelled', () => {
+    expect(decideJob).toContain('needs: wait\n    if: ${{ !cancelled() && ');
+    expect(postJob).toContain("if: ${{ !cancelled() && needs.decide.result == 'success' && needs.decide.outputs.due == 'true' && ");
   });
   it('writes to the log before it sends', () => {
     expect(postJob.indexOf('Log the start')).toBeLessThan(postJob.indexOf('name: Send'));

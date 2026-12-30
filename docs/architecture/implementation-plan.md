@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status on 2026-12-29: phases 0 to 9 finished, phase 4 without a photo. The site is on [dalust.me](https://dalust.me/).
+Status on 2026-12-30: phases 0 to 9 finished, phase 4 without a photo. The site is on [dalust.me](https://dalust.me/).
 Phase 11 is on. Each phase ends with a working build and a short report.
 
 | Phase | Result | Needs from Daan |
@@ -29,10 +29,11 @@ Initiatives Atlas only. [How it works](../linkedin.md).
 |---|---|
 | 1. Atlas posting off | Done, in the Atlas repository |
 | 2. Queue and posting here | Done. Every post links to dalust.me |
-| 3. Short posts on the site | Done. They are there as soon as they are approved, and get the LinkedIn link later |
-| 4. Posts that are not about the Atlas | Added on 2026-12-29. With the dates they have, five posts go out from 2 to 23 January 2027 |
-| 5. Posts after 23 January | Needed: only posts about the Atlas are left, and each needs two others before it |
-| 6. Key, trial and switch | Done by Daan on 2026-12-29 |
+| 3. Short posts on the site | Done. They are there as soon as they are approved, and get the LinkedIn link later. Nine are kept off the site for now |
+| 4. Posts that are not about the Atlas | Done. There is a post for every posting day until 13 March 2027, except the days that Daan planned on LinkedIn itself |
+| 5. Key, trial and switch | Done by Daan on 2026-12-29 |
+| 6. Less dependent on when GitHub starts a run | Done on 2026-12-30: a run every hour, and one that is up to eleven hours early waits |
+| 7. First post that goes out by itself | Planned for 31 December 2026 |
 
 ## Structure
 
