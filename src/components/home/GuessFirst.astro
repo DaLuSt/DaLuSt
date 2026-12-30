@@ -1,0 +1,111 @@
+---
+/** One question at a time: a visitor guesses, then sees the answer and its source. Nothing is saved or sent. */
+import { guesses } from '../../data/guesses';
+---
+
+<section class="wrap section-gap grid gap-8 md:grid-cols-[4fr_8fr]" id="guess">
+  <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Guess first</h2>
+  <div class="grid gap-14">
+    {
+      guesses.map(({ question, options, right, explanation, source, more }, i) => (
+        <div class:list={['question', { now: i === 0 }]} data-right={right}>
+          <h3 class="max-w-[24ch] font-serif text-[clamp(1.6rem,3vw,2.4rem)] font-normal tracking-normal" tabindex="-1">
+            {question}
+          </h3>
+          <div class="needs-js mt-6 flex flex-wrap gap-3" role="group" aria-label="Your guess">
+            {options.map((option) => (
+              <button type="button">{option}</button>
+            ))}
+          </div>
+          <p class="verdict mt-6 text-xl font-bold empty:hidden" role="status" />
+          <details class="mt-2">
+            <summary>Show the answer</summary>
+            <p class="without-js mt-3 text-xl font-bold">{options[right]}</p>
+            <p class="max-w-[38rem]">{explanation}</p>
+            <p class="mt-3 text-[0.95rem] text-soft">
+              Source:{' '}
+              <a class="underline hover:text-accent" href={source.href}>
+                {source.title}
+              </a>
+            </p>
+            <p class="mt-1 text-[0.95rem] text-soft">
+              Read more:{' '}
+              <a class="underline hover:text-accent" href={more.href}>
+                {more.title}
+              </a>
+            </p>
+            {i < guesses.length - 1 && (
+              <button type="button" class="next needs-js mt-6">
+                Next question
+              </button>
+            )}
+          </details>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const questions = [...document.querySelectorAll<HTMLElement>('#guess .question')];
+  questions.forEach((question, i) => {
+    const options = [...question.querySelectorAll<HTMLButtonElement>('[role=group] button')];
+    const right = options[Number(question.dataset['right'])]!;
+    const answer = question.querySelector('details')!;
+    for (const option of options) {
+      option.addEventListener('click', () => {
+        if (answer.open) return;
+        for (const other of options) other.setAttribute('aria-disabled', 'true');
+        option.classList.add('chosen');
+        right.classList.add('right');
+        const text = right.textContent;
+        question.querySelector('.verdict')!.textContent = option === right ? `${text}, that’s right.` : `Not ${option.textContent!.toLowerCase()}, but ${text!.toLowerCase()}.`;
+        answer.open = true;
+      });
+    }
+    question.querySelector('.next')?.addEventListener('click', () => {
+      question.classList.remove('now');
+      questions[i + 1]!.classList.add('now');
+      questions[i + 1]!.querySelector('h3')!.focus();
+    });
+  });
+</script>
+
+<style>
+  /* With JavaScript there is one question at a time, and only a guess shows the answer. */
+  :global(.js) .question:not(.now),
+  :global(.js) summary,
+  :global(.js) .without-js {
+    display: none;
+  }
+  h3:focus-visible {
+    outline: none;
+  }
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button {
+    border: 1px solid var(--color-soft);
+    border-radius: 3px;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--color-surface);
+  }
+  button[aria-disabled] {
+    background: none;
+    cursor: default;
+  }
+  .chosen {
+    text-decoration: line-through;
+  }
+  .right[aria-disabled] {
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-bg);
+    text-decoration: none;
+  }
+</style>

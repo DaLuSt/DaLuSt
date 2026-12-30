@@ -385,3 +385,37 @@ test('every project page tells one mistake and what changed because of it', asyn
     await expect(page.getByText('What changed:'), link).toHaveCount(1);
   }
 });
+
+test('a visitor guesses, then sees the answer and its source, and gets the next question', async ({ page }) => {
+  await page.goto('/');
+  const block = page.locator('#guess');
+  await expect(block.getByRole('heading', { level: 3 })).toHaveCount(1);
+  await expect(block.getByRole('link')).toHaveCount(0);
+
+  await block.getByRole('button', { name: 'By 41%' }).click();
+  await expect(block.getByRole('status')).toHaveText('Not by 41%, but by 64%.');
+  await expect(block.getByRole('link', { name: 'Eurostat' })).toBeVisible();
+  // The first guess counts.
+  await block.getByRole('button', { name: 'By 18%' }).click({ force: true });
+  await expect(block.getByRole('status')).toHaveText('Not by 41%, but by 64%.');
+  expect((await new AxeBuilder({ page }).include('#guess').analyze()).violations).toEqual([]);
+
+  await block.getByRole('button', { name: 'Next question' }).press('Enter');
+  await expect(block.getByRole('heading', { level: 3 })).toHaveText(/GDPR/);
+  await expect(block.getByRole('heading', { level: 3 })).toBeFocused();
+  await block.getByRole('button', { name: '2016' }).click();
+  await expect(block.getByRole('status')).toHaveText('2016, that’s right.');
+  await expect(block.getByRole('button', { name: 'Next question' })).toHaveCount(0);
+});
+
+test('without JavaScript, every question opens to its answer', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  const block = page.locator('#guess');
+  await expect(block.getByRole('heading', { level: 3 })).toHaveCount(2);
+  await expect(block.getByRole('button')).toHaveCount(0);
+  await block.getByText('Show the answer').first().click();
+  await expect(block.getByText('By 64%', { exact: true }).last()).toBeVisible();
+  await context.close();
+});
