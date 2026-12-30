@@ -1,4 +1,5 @@
 ---
+import CategoryFilter from '../../components/common/CategoryFilter.astro';
 import ArticleList from '../../components/insights/ArticleList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getInsights, getPosts } from '../../services/content';
@@ -15,8 +16,9 @@ const posts = await getPosts();
         >RSS</a
       >.
     </p>
+    <div class="mt-12"><CategoryFilter items={articles} noun="articles" /></div>
     <h2 class="sr-only">All articles</h2>
-    <div class="mt-12"><ArticleList articles={articles} /></div>
+    <div class="mt-8"><ArticleList articles={articles} filterable /></div>
   </div>
 
   {
