@@ -4,7 +4,6 @@ Nothing here is planned or promised. Pick one when there is a clear need for it.
 
 | Idea | Worth it when |
 |---|---|
-| Search | Visitors can no longer find things through the menu and filters |
 | Recent GitHub activity on the site | It says more than the project pages do |
 | Interactive architecture diagram | The Architecture Knowledge Graph has been reviewed |
 | CV made from the content in this repository | A CV is needed; dates have to come from elsewhere |

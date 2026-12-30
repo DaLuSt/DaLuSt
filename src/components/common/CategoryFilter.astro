@@ -1,20 +1,36 @@
 ---
 /**
- * Filters the list marked with `data-filter-list`, one per page. Each item has its categories in `data-categories`.
- * Without JavaScript the buttons stay hidden and the list is complete.
+ * Narrows down the list marked with `data-filter-list`, one per page. Each item has its categories in `data-categories`.
+ * Without JavaScript all of this stays hidden and the list is complete.
  */
 interface Props {
   items: { categories: string[] }[];
-  /** What the list holds, for screen readers: "2 of 4 articles shown". */
+  /** What the list holds: "2 of 4 articles shown". */
   noun: string;
   /** What the buttons stand for. */
   by?: string;
+  /** Adds a search bar. `other` is the list to try when a word is not here. The search happens in the browser and sends nothing. */
+  search?: { other: { label: string; href: string } };
 }
-const { items, noun, by = 'category' } = Astro.props;
+const { items, noun, by = 'category', search } = Astro.props;
 const categories = [...new Set(items.flatMap((item) => item.categories))].sort();
 ---
 
 <div id="category-filter" class="needs-js" data-noun={noun}>
+  {
+    search && (
+      <search class="mb-6 block max-w-[38rem]">
+        <label class="mb-2 block font-semibold" for="search">{`Search the ${noun}`}</label>
+        <input
+          id="search"
+          type="search"
+          autocomplete="off"
+          enterkeyhint="search"
+          class="w-full rounded-[3px] border border-soft bg-bg px-3 py-2.5 text-base text-text"
+        />
+      </search>
+    )
+  }
   <div class="flex flex-wrap gap-2" role="group" aria-label={`Filter by ${by}`}>
     {
       ['', ...categories].map((category) => (
@@ -29,21 +45,80 @@ const categories = [...new Set(items.flatMap((item) => item.categories))].sort()
       ))
     }
   </div>
-  <p class="sr-only" role="status"></p>
+  <p class={search ? 'mt-4 min-h-[1.6em] text-soft' : 'sr-only'} role="status"></p>
+  {
+    search && (
+      <p data-other hidden>
+        <a class="underline hover:text-accent" href={search.other.href}>{`Search the ${search.other.label} instead`}</a>
+      </p>
+    )
+  }
 </div>
 
 <script>
+  import { matches, words } from './search';
+
   const filter = document.querySelector<HTMLElement>('#category-filter')!;
   const buttons = [...filter.querySelectorAll('button')];
-  const items = [...document.querySelectorAll<HTMLElement>('[data-filter-list] > li')];
+  const input = filter.querySelector('input');
+  const other = filter.querySelector<HTMLElement>('[data-other]');
   const status = filter.querySelector('[role="status"]')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-filter-list] > li')].map((element) => {
+    const categories: string[] = JSON.parse(element.dataset['categories']!);
+    const visible = [...element.querySelectorAll('h3, p')].map((part) => part.textContent).slice(0, 2);
+    return { element, categories, path: element.querySelector('a')!.pathname, words: words([...visible, ...categories].join(' ')) };
+  });
+  let category = '';
+  let timer = 0;
 
-  const select = (category: string) => {
+  const update = (delay = 0) => {
+    const query = input?.value.trim() ?? '';
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset['category'] === category));
-    for (const item of items) item.hidden = !!category && !JSON.parse(item.dataset['categories']!).includes(category);
-    const shown = items.filter((item) => !item.hidden).length;
-    status.textContent = `${shown} of ${items.length} ${filter.dataset['noun']} shown`;
+    for (const item of items) item.element.hidden = !((!category || item.categories.includes(category)) && matches(query, item.words));
+    const shown = items.filter(({ element }) => !element.hidden).length;
+    // Wait for a pause in typing, or a screen reader reads out every letter's result.
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      status.textContent = shown || !query ? `${shown} of ${items.length} ${filter.dataset['noun']} shown` : `No ${filter.dataset['noun']} found`;
+    }, delay);
+    if (other) {
+      other.hidden = !query;
+      // After the #, so that the browser does not send it to the server.
+      other.querySelector('a')!.hash = query ? `search=${encodeURIComponent(query)}` : '';
+    }
   };
 
-  for (const button of buttons) button.addEventListener('click', () => select(button.dataset['category']!));
+  for (const button of buttons)
+    button.addEventListener('click', () => {
+      category = button.dataset['category']!;
+      update();
+    });
+
+  if (input) {
+    let loaded: Promise<void> | undefined;
+    // Until the full texts are there, or if they do not come, the search uses titles, summaries and categories.
+    const load = () =>
+      (loaded ??= fetch('/search.json')
+        .then((response) => response.json())
+        .then((all: Record<string, string>) => {
+          for (const item of items) item.words.push(...(all[item.path] ?? '').split(' '));
+          if (input.value) update();
+        })
+        .catch(() => (loaded = undefined)));
+    input.addEventListener('focus', load);
+    input.addEventListener('input', () => {
+      void load();
+      update(300);
+    });
+    const asked = new URLSearchParams(location.hash.slice(1)).get('search');
+    if (asked) {
+      input.value = asked;
+      // Before the page has loaded, so that the visitor statistics do not see the words in the address.
+      history.replaceState(null, '', location.pathname);
+    }
+    if (input.value) {
+      void load();
+      update();
+    }
+  }
 </script>

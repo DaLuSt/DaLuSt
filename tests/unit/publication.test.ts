@@ -59,6 +59,11 @@ it('makes a page and a feed item for the public article only', () => {
 it('makes a page for the public posts only', () => {
   expect(readdirSync(join(dist, 'posts')).sort()).toEqual(['index.html', 'visible', 'visible-about-hidden-project']);
 });
+it('lets visitors search public articles and posts only', () => {
+  const found = JSON.parse(readFileSync(join(dist, 'search.json'), 'utf8')) as Record<string, string>;
+  expect(Object.keys(found).sort()).toEqual(['/insights/visible/', '/posts/visible-about-hidden-project/', '/posts/visible/']);
+  expect(found['/insights/visible/']).toBe('visible article body');
+});
 it('has a filter button for public projects only', () => {
   const html = readFileSync(join(dist, 'posts', 'index.html'), 'utf8');
   expect([...html.matchAll(/data-category="([^"]*)"/g)].map(([, name]) => name)).toEqual(['VISIBLE-PROJECT']);

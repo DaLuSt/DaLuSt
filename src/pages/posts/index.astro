@@ -17,7 +17,7 @@ const posts = (await getPosts()).map((post) => ({
     <p><a class="underline hover:text-accent" href="/insights/">Insights</a></p>
     <h1 class="mt-4 text-[clamp(2.6rem,7vw,5.4rem)] leading-none tracking-[-0.045em]">Short posts</h1>
     <p class="mt-6 max-w-[38rem] text-lg md:text-xl">Facts and questions from my projects. They also appear on LinkedIn, often later.</p>
-    <div class="mt-12"><CategoryFilter items={posts} noun="posts" by="project" /></div>
+    <div class="mt-12"><CategoryFilter items={posts} noun="short posts" by="project" search={{ other: { label: 'articles', href: '/insights/' } }} /></div>
     <h2 class="sr-only">All short posts</h2>
     <div class="mt-8"><ArticleList articles={posts} base="/posts/" filterable /></div>
   </div>

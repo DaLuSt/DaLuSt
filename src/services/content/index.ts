@@ -3,6 +3,7 @@
  * so that another source can replace it and nothing can skip the publication filter.
  */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { words } from '../../components/common/search';
 import { isPublic } from '../../schemas/publication';
 import { readingTime } from './reading-time';
 import { relatedItems } from './related';
@@ -103,4 +104,19 @@ export async function getPostPages() {
   return Promise.all(
     posts.map(async (post) => ({ post, Content: (await render(entries.find(({ id }) => id === post.slug)!)).Content })),
   );
+}
+
+/** The different words in each public article and short post, by address, for the search bar. Addresses of links do not count. */
+export async function getSearchWords(): Promise<Record<string, string>> {
+  const found: [string, string][] = [];
+  for (const [section, entries] of [
+    ['insights', await getCollection('insights', ({ data }) => isPublic(data))],
+    ['posts', await getCollection('posts', ({ data }) => isPublic(data))],
+  ] as const) {
+    for (const { id, body = '' } of entries) {
+      const text = body.replace(/\]\([^)]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' ');
+      found.push([`/${section}/${id}/`, [...new Set(words(text))].join(' ')]);
+    }
+  }
+  return Object.fromEntries(found);
 }
