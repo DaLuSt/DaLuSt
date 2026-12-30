@@ -11,8 +11,8 @@ const kinds = { work: 'Work', independent: 'Alongside', internship: 'Internship'
 
 <ol role="list" class="timeline">
   {
-    entries.map(({ title, kind, current, organisation, context, description, projects }) => (
-      <li class:list={{ branch: kind === 'independent', current }}>
+    entries.map(({ slug, title, kind, current, organisation, context, description, projects }) => (
+      <li id={slug} class:list={{ branch: kind === 'independent', current }}>
         <p class="font-semibold text-accent">
           {kinds[kind]}
           {current && ', now'}

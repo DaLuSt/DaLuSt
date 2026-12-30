@@ -3,6 +3,7 @@
  * so that another source can replace it and nothing can skip the publication filter.
  */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { readQueue } from '../../../scripts/linkedin/queue';
 import { words } from '../../components/common/search';
 import { isPublic } from '../../schemas/publication';
 import { readingTime } from './reading-time';
@@ -11,7 +12,12 @@ import { relatedItems } from './related';
 export type Project = CollectionEntry<'projects'>['data'] & { slug: string };
 type WithProjects<Data> = Omit<Data, 'projects'> & { slug: string; projects: Project[] };
 export type Experience = WithProjects<CollectionEntry<'experience'>['data']>;
-export type SkillGroup = WithProjects<CollectionEntry<'skills'>['data']>;
+export interface Skill {
+  name: string;
+  shows?: string;
+  links: { title: string; href: string }[];
+}
+export type SkillGroup = Omit<CollectionEntry<'skills'>['data'], 'items'> & { slug: string; items: Skill[] };
 export type Insight = WithProjects<CollectionEntry<'insights'>['data']> & { minutes: number };
 export type Post = CollectionEntry<'posts'>['data'] & { slug: string; minutes: number };
 
@@ -63,10 +69,33 @@ export async function getExperience(): Promise<Experience[]> {
   return entries.map(({ id, data }) => ({ ...data, slug: id, projects: find(data.projects, id) })).sort(byOrder);
 }
 
+/** A skill keeps its sentence only if at least one of its links is public. A link to something that does not exist stops the build. */
 export async function getSkills(): Promise<SkillGroup[]> {
+  const onPage = '/experience/#';
+  const targets = new Map<string, { title: string; href: string } | undefined>();
+  // A post with a `hold` line exists, but is not in the collection.
+  for (const { id, hold } of readQueue('linkedin/queue/')) if (hold) targets.set(`posts/${id}`, undefined);
+  for (const collection of ['projects', 'insights', 'posts', 'experience', 'skills'] as const) {
+    for (const { id, data } of await getCollection(collection)) {
+      const href = collection === 'experience' || collection === 'skills' ? `${onPage}${id}` : `/${collection}/${id}/`;
+      targets.set(`${collection}/${id}`, isPublic(data) ? { title: data.title, href } : undefined);
+    }
+  }
   const entries = await getCollection('skills', ({ data }) => isPublic(data));
-  const find = await projectFinder();
-  return entries.map(({ id, data }) => ({ ...data, slug: id, projects: find(data.projects, id) })).sort(byOrder);
+  return entries
+    .map(({ id, data }) => ({
+      ...data,
+      slug: id,
+      items: data.items.map((item): Skill => {
+        if (typeof item === 'string') return { name: item, links: [] };
+        const links = item.links.flatMap((link) => {
+          if (!targets.has(link)) throw new Error(`The skill "${item.name}" links to "${link}", which does not exist`);
+          return targets.get(link) ?? [];
+        });
+        return links.length ? { name: item.name, shows: item.shows, links } : { name: item.name, links };
+      }),
+    }))
+    .sort(byOrder);
 }
 
 /** Articles, newest first. */
