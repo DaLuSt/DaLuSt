@@ -38,8 +38,8 @@ describe('the posts in linkedin/queue', () => {
 describe('parsePost', () => {
   const file = (fields: string, text = 'Text') => `---\n${fields}\n---\n\n${text}\n`;
   it('reads every field', () => {
-    expect(parsePost('a-b', file('title: One: two\norder: 3\nproject: x\narticle: y\ndate: 2027-02-01\nhold: later\nentities: A-1, B-2'))).toEqual({
-      id: 'a-b', title: 'One: two', order: 3, text: 'Text', project: 'x', article: 'y', date: '2027-02-01', hold: 'later', entities: ['A-1', 'B-2'],
+    expect(parsePost('a-b', file('title: One: two\norder: 3\nproject: x\narticle: y\ndate: 2027-02-01\nhold: later\nsite: after-linkedin\nentities: A-1, B-2'))).toEqual({
+      id: 'a-b', title: 'One: two', order: 3, text: 'Text', project: 'x', article: 'y', date: '2027-02-01', hold: 'later', site: 'after-linkedin', entities: ['A-1', 'B-2'],
     });
   });
   it.each([
@@ -48,6 +48,7 @@ describe('parsePost', () => {
     ['a misspelled field', 'title: A\norder: 1\nhodl: wait', 'Text', 'hodl'],
     ['a field without a value', 'title: A\norder: 1\nhold:', 'Text', 'cannot read'],
     ['a day that does not exist', 'title: A\norder: 1\ndate: 2027-02-30', 'Text', 'real day'],
+    ['an unknown moment for the site', 'title: A\norder: 1\nsite: later', 'Text', 'after-linkedin'],
     ['no text', 'title: A\norder: 1', '', 'text'],
     ['too much text', 'title: A\norder: 1', 'x'.repeat(3001), '3001'],
   ])('refuses %s', (_, fields, text, message) => {

@@ -1,6 +1,7 @@
 /**
  * Keeps src/content/posts/ in step with the approved posts in linkedin/queue/. Run it after adding or changing a post:
- * `npm run sync-posts`. .github/workflows/posts.yml runs it every day, to add the link once a post is out on LinkedIn.
+ * `npm run sync-posts`. .github/workflows/posts.yml runs it every day, to add the link once a post is out on LinkedIn,
+ * and to show the posts that wait for that.
  * A page that has that link is never changed again, so a correction made there stays.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { readLog, type LogComment } from './linkedin/log.ts';
 import { readQueue } from './linkedin/queue.ts';
 import { amsterdam } from './linkedin/schedule.ts';
-import { field, forSite, postFile, withLink } from './posts.ts';
+import { field, forSite, pageFor } from './posts.ts';
 
 const own = 'https://api.github.com/repos/DaLuSt/DaLuSt';
 const graph = 'https://dalust.github.io/Data-Initiatives-Atlas/graph.json';
@@ -33,7 +34,7 @@ async function readComments(): Promise<LogComment[]> {
   return comments;
 }
 
-const links = new Map(readLog(await readComments(), 'DaLuSt').flatMap(({ id, link }) => (link ? [[id, link]] : [])));
+const out = new Map(readLog(await readComments(), 'DaLuSt').flatMap((entry) => (entry.step === 'posted' ? [[entry.id, entry]] : [])));
 const open = readQueue()
   .filter(forSite)
   .map((post) => ({ post, old: existsSync(path(post.id)) ? readFileSync(path(post.id), 'utf8') : undefined }))
@@ -45,12 +46,10 @@ if (open.some(({ post }) => post.entities.length)) {
   const { nodes } = await json<{ nodes: { id: string; label: string; name_en?: string }[] }>(graph);
   for (const { id, label, name_en } of nodes) names.set(id, name_en ?? label);
 }
+const today = amsterdam(new Date()).date;
 let changed = 0;
 for (const { post, old } of open) {
-  const date = (old && field(old, 'publishedAt')) || amsterdam(new Date()).date;
-  const page = postFile(post, date, names, old && field(old, 'visibility'));
-  const link = links.get(post.id);
-  const file = link ? withLink(page, link) : page;
+  const file = pageFor(post, old, out.get(post.id), today, names);
   if (file === old) continue;
   writeFileSync(path(post.id), file);
   console.log(`${old ? 'Changed' : 'Added'}: ${post.title}`);

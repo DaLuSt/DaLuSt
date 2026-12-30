@@ -19,11 +19,13 @@ export interface QueuedPost {
   date?: string;
   /** Reason to skip the post for now. */
   hold?: string;
+  /** The page on the site appears once the post is out on LinkedIn, instead of at once. */
+  site?: 'after-linkedin';
   /** Entries of the Data Initiatives Atlas that the facts come from. */
   entities: string[];
 }
 
-const fields = ['title', 'order', 'project', 'article', 'date', 'hold', 'entities'];
+const fields = ['title', 'order', 'project', 'article', 'date', 'hold', 'site', 'entities'];
 
 export function parsePost(id: string, file: string): QueuedPost {
   const fail = (message: string): never => {
@@ -44,11 +46,12 @@ export function parsePost(id: string, file: string): QueuedPost {
   if (!Number.isInteger(order)) fail('order must be a whole number');
   const date = values.get('date');
   if (date && !isDate(date)) fail('date must be a real day, written as 2027-01-31');
+  if (values.has('site') && values.get('site') !== 'after-linkedin') fail('site can only be after-linkedin');
   const text = match[2]!.trim();
   if (!text) fail('the text is missing');
   if (text.length > LIMIT) fail(`the text has ${text.length} characters, the limit is ${LIMIT}`);
   const entities = (values.get('entities') ?? '').split(',').map((entity) => entity.trim()).filter(Boolean);
-  const optional = (['project', 'article', 'date', 'hold'] as const).flatMap((key) => (values.has(key) ? [[key, values.get(key)!]] : []));
+  const optional = (['project', 'article', 'date', 'hold', 'site'] as const).flatMap((key) => (values.has(key) ? [[key, values.get(key)!]] : []));
   return { id, title, order, text, entities, ...Object.fromEntries(optional) };
 }
 

@@ -3,6 +3,7 @@ title: Up 117 percent, or seven people
 order: 110
 project: vision-zero-monitor
 date: 2027-02-16
+site: after-linkedin
 ---
 
 Between 2019 and 2024, road deaths in Iceland rose by 117%.

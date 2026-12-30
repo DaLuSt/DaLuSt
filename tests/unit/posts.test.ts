@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readQueue, type QueuedPost } from '../../scripts/linkedin/queue';
-import { field, forSite, postFile, toMarkdown, withLink } from '../../scripts/posts';
+import { field, forSite, pageFor, postFile, toMarkdown, withLink } from '../../scripts/posts';
 import { postSchema } from '../../src/schemas/post';
 
 const link = 'https://www.linkedin.com/feed/update/urn:li:share:123/';
@@ -51,6 +51,32 @@ describe('postFile', () => {
   });
   it('leaves out posts on hold and posts about an article', () => {
     expect([post, { ...post, hold: 'later' }, { ...post, article: 'a' }].filter(forSite)).toEqual([post]);
+  });
+});
+
+describe('pageFor', () => {
+  const names = new Map<string, string>();
+  const post: QueuedPost = { id: 'a', title: 'A', order: 1, entities: [], text: 'Text' };
+  const late: QueuedPost = { ...post, site: 'after-linkedin' };
+  const out = { step: 'posted', id: 'a', date: '2027-01-27', link } as const;
+  const show = (page: string) => ['visibility', 'publishedAt', 'linkedin'].map((name) => field(page, name));
+  const hidden = pageFor(late, undefined, undefined, '2026-12-30', names);
+  it('hides a post that waits for LinkedIn, and shows it with that day once it is out', () => {
+    expect(show(hidden)).toEqual(['private', '2026-12-30', undefined]);
+    expect(pageFor(late, hidden, undefined, '2027-01-26', names)).toBe(hidden);
+    expect(show(pageFor(late, hidden, out, '2027-01-28', names))).toEqual(['public', '2027-01-27', link]);
+  });
+  it('also shows it when Daan posted it by hand, without a link', () => {
+    const byHand = { step: 'posted', id: 'a', date: '2027-01-27' } as const;
+    const page = pageFor(late, hidden, byHand, '2027-01-28', names);
+    expect(show(page)).toEqual(['public', '2027-01-27', undefined]);
+    expect(pageFor(late, page, byHand, '2027-01-29', names)).toBe(page);
+  });
+  it('leaves the date and the visibility of other posts alone', () => {
+    const old = pageFor(post, undefined, undefined, '2026-12-30', names);
+    expect(show(pageFor(post, old, out, '2027-01-28', names))).toEqual(['public', '2026-12-30', link]);
+    const off = old.replace('visibility: public', 'visibility: private');
+    expect(show(pageFor(post, off, out, '2027-01-28', names))).toEqual(['private', '2026-12-30', link]);
   });
 });
 

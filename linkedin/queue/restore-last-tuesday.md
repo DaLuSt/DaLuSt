@@ -3,6 +3,7 @@ title: Restore last Tuesday
 order: 150
 project: architecture-knowledge-graph
 date: 2027-03-09
+site: after-linkedin
 ---
 
 "We have two copies of everything, so we do not need a backup."

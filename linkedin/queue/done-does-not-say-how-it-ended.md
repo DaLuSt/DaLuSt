@@ -3,6 +3,7 @@ title: "Done" does not say how it ended
 order: 70
 project: lexscope
 date: 2027-01-27
+site: after-linkedin
 ---
 
 In the open data of the Dutch parliament, every bill has a field called "Afgedaan": done, true or false.

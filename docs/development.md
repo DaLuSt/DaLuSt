@@ -38,7 +38,8 @@ An approved post is one file in `linkedin/queue/`, see [Posts on LinkedIn](linke
 `src/content/posts/`. Run it after adding or changing a post, and commit both; the tests check that they match. So a post is on the
 site as soon as it is approved, often before LinkedIn.
 
-- `.github/workflows/posts.yml` runs the same script once a day. When a post has gone out, it adds the link to LinkedIn. It puts
+- `.github/workflows/posts.yml` runs the same script once a day. When a post has gone out, it adds the link to LinkedIn, and shows
+  the page if it [waited for that](linkedin.md#add-a-post). It puts
   the change on the branch `posts-sync`, runs the tests there, and moves `main` forward only if they pass.
 - A page with that link is never changed again, so it can be corrected here.
 - A post that announces an article has no page of its own, because the article is on the site.

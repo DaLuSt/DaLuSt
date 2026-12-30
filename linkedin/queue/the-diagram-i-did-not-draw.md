@@ -3,6 +3,7 @@ title: The diagram I did not draw
 order: 130
 project: lexscope
 date: 2027-02-27
+site: after-linkedin
 ---
 
 Laws change other laws. The obvious way to show that is a network diagram. I did not draw it.

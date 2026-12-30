@@ -3,6 +3,7 @@ title: The average that hides motorcyclists
 order: 80
 project: vision-zero-monitor
 date: 2027-02-01
+site: after-linkedin
 ---
 
 Road deaths in the EU fell by 12% between 2019 and 2024. For one group, they rose.
