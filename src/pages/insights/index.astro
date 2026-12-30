@@ -16,7 +16,7 @@ const posts = await getPosts();
         >RSS</a
       >.
     </p>
-    <div class="mt-12"><CategoryFilter items={articles} noun="articles" /></div>
+    <div class="mt-12"><CategoryFilter items={articles} noun="articles" search={{ other: { label: 'short posts', href: '/posts/' } }} /></div>
     <h2 class="sr-only">All articles</h2>
     <div class="mt-8"><ArticleList articles={articles} filterable /></div>
   </div>

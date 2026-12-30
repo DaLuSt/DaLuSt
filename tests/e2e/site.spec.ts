@@ -146,7 +146,7 @@ test('every project image loads when the visitor scrolls to it', async ({ page }
 for (const [path, noun, category] of [
   ['/projects/', 'projects', 'Regulation'],
   ['/insights/', 'articles', 'AI agents'],
-  ['/posts/', 'posts', 'Vision Zero Monitor'],
+  ['/posts/', 'short posts', 'Vision Zero Monitor'],
 ] as const) {
   test(`${path}: the filter shows matching ${noun} and can be undone`, async ({ page }) => {
     await page.goto(path);
@@ -168,6 +168,46 @@ for (const [path, noun, category] of [
     await expect(items.filter({ visible: true })).toHaveCount(total);
   });
 }
+
+test('the search bar looks through the whole text, works together with the filter, and sends nothing', async ({ page }) => {
+  const urls: string[] = [];
+  page.on('request', (request) => urls.push(request.url()));
+  await page.goto('/insights/');
+  const items = page.locator('[data-filter-list] > li').filter({ visible: true });
+  const total = await items.count();
+  const box = page.getByRole('searchbox', { name: 'Search the articles' });
+  // Eurostat is only in the text of the article, not in its title or summary.
+  await box.fill('EUROST');
+  await expect(items).toHaveCount(1);
+  await expect(items).toContainText('Why missing road safety data stays missing');
+  await expect(page.getByRole('status')).toHaveText(`1 of ${total} articles shown`);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole('button', { name: 'AI agents' }).click();
+  await expect(items).toHaveCount(0);
+  await expect(page.getByRole('status')).toHaveText('No articles found');
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(items).toHaveCount(1);
+  await box.fill('');
+  await expect(items).toHaveCount(total);
+
+  // The same words in the other list.
+  await box.fill('GDPR & privacy');
+  await page.getByRole('link', { name: 'Search the short posts instead' }).click();
+  await expect(page.getByRole('searchbox', { name: 'Search the short posts' })).toHaveValue('GDPR & privacy');
+  // The statistics on the real site read the address when the page has loaded.
+  await expect(page).toHaveURL(/\/posts\/$/);
+  expect(urls.some((url) => url.endsWith('/search.json'))).toBe(true);
+  expect(urls.filter((url) => /eurost|gdpr/i.test(url.split('#')[0]!))).toEqual([]);
+});
+
+test('the search bar still finds titles when the full texts do not load', async ({ page }) => {
+  await page.route('**/search.json', (route) => route.abort());
+  await page.goto('/posts/');
+  await page.getByRole('searchbox').fill('retire law');
+  const items = page.locator('[data-filter-list] > li').filter({ visible: true });
+  await expect(items).toHaveCount(1);
+  await expect(items).toContainText('How to retire a law that others keep citing');
+});
 
 test('every filter button leads to at least one item', async ({ page }) => {
   for (const path of ['/projects/', '/insights/', '/posts/']) {
