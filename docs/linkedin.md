@@ -58,7 +58,9 @@ The tests check every file.
 - Every Saturday and one other weekday, which differs per week, between 16:00 and 20:00 in Amsterdam. Never
   outside those hours: if GitHub starts too late, the post goes out on the next posting day.
 - GitHub starts scheduled runs hours late. From 24 November to 28 December 2026, a run of the old Atlas schedule started within
-  these hours on only 8 of 32 days. So runs are now planned all day, and one that starts up to five and a half hours early waits.
+  these hours on only 8 of 32 days. So a run is planned every hour, and one that starts up to eleven hours early waits. GitHub stops
+  a job after six hours, so two jobs wait one after the other. If a whole day passes without a run, the post goes out on the next
+  posting day, or start it [by hand](#switch-it-on).
 - Not on a Dutch public holiday. That post moves to the next free day.
 - At most one post or attempt a day.
 - At most one post in three is about the Atlas: after one, two others go first. If there are no others, nothing goes out.
