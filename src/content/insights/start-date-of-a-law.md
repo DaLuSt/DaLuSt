@@ -51,6 +51,8 @@ The European AI Act has been in force since 1 August 2024, but its rules apply i
 August 2026 and August 2027. In July 2026 the EU moved them to 2 December 2027 and 2 August 2028. If you wrote down the date
 in 2024 and never looked again, your planning is now wrong.
 
+You can also [follow one law](/follow-one-law/), step by step, from the European plan to the day it applies.
+
 ## What I learned
 
 In December 2026 the Atlas checked 47 laws with a doubtful start date against official sources. Twenty of them had to be
