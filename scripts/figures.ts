@@ -8,8 +8,16 @@ export interface ProjectFigures {
   /** Day on which the project made these data. */
   date: string;
   figures: Figure[];
+  activity?: Activity;
+}
+export interface Activity {
+  /** Day of the last change by a person or by a coding agent that works for one, not by a scheduled bot. */
+  changed: string;
+  release?: { name: string; date: string; url: string };
 }
 interface Source {
+  /** On GitHub, for the last change and the latest release. */
+  repo: string;
   urls: string[];
   // The data come from outside and are checked by `checked`, not by types.
   read: (...data: any[]) => ProjectFigures;
@@ -33,6 +41,7 @@ const active = [
 /** By file name of the project in src/content/projects/. */
 export const sources: Record<string, Source> = {
   'vision-zero-monitor': {
+    repo: 'DaLuSt/Vision-Zero-Monitor',
     urls: ['latest', 'countries', 'commitments', 'legislation'].map((name) => `https://dalust.github.io/Vision-Zero-Monitor/data/${name}.json`),
     read: (latest, countries, commitments, legislation) => ({
       date: day(latest.generated_at),
@@ -45,6 +54,7 @@ export const sources: Record<string, Source> = {
     }),
   },
   'data-initiatives-atlas': {
+    repo: 'DaLuSt/Data-Initiatives-Atlas',
     urls: ['https://dalust.github.io/Data-Initiatives-Atlas/graph.json'],
     read: ({ generated_at, stats }) => ({
       date: day(generated_at),
@@ -57,6 +67,7 @@ export const sources: Record<string, Source> = {
     }),
   },
   lexscope: {
+    repo: 'DaLuSt/LexScope',
     urls: ['https://dalust.github.io/LexScope/export/dossiers.json'],
     read: ({ generated, dossiers }) => {
       // LexScope leaves budget laws out of its own figures.
@@ -73,6 +84,7 @@ export const sources: Record<string, Source> = {
     },
   },
   'architecture-knowledge-graph': {
+    repo: 'ArchKnowledge/Architecture-Knowledge-Graph',
     urls: ['https://archknowledge.github.io/api/graph.json'],
     read: ({ version, nodes, edges }) => ({
       date: day(version),
@@ -96,4 +108,17 @@ export function checked(next: ProjectFigures, old?: ProjectFigures): ProjectFigu
   const before = old?.figures.find(({ label }) => label === first!.label)?.value ?? 0;
   if (!first!.value || first!.value < before / 2) throw new Error(`${first!.label}: went from ${before} to ${first!.value}`);
   return next;
+}
+
+/** From GitHub's lists of commits and releases, newest first. */
+export function readActivity(repo: string, commits: any[], releases: any[]): Activity {
+  const commit = commits.find(({ author, commit }) => author?.type !== 'Bot' && !String(commit.author.name).endsWith('[bot]'));
+  if (!commit) throw new Error('no change by a person in the latest commits');
+  const changed = day(commit.commit.committer.date);
+  const release = releases.find(({ draft, prerelease }) => !draft && !prerelease);
+  const result: Activity = { changed };
+  if (release) result.release = { name: String(release.name || release.tag_name).trim().replace(/\.$/, ''), date: day(release.published_at), url: String(release.html_url) };
+  for (const date of [changed, result.release?.date ?? changed]) if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`"${date}" is not a date`);
+  if (result.release && !result.release.url.startsWith(`https://github.com/${repo}/releases/`)) throw new Error(`${result.release.url} is not a release of ${repo}`);
+  return result;
 }

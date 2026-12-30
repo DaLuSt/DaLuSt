@@ -52,6 +52,7 @@ site as soon as it is approved, often before LinkedIn.
 `scripts/figures.ts` says which figures each project page shows and how they follow from the data that the project publishes.
 `npm run sync-figures` refreshes `src/data/figures.json`. The daily job `.github/workflows/posts.yml` does that once a week.
 
+- The same run looks up the latest release on GitHub and the last change that was not made by a scheduled bot. If GitHub does not answer, the old ones stay.
 - The page shows the day of the data, so an old figure is never presented as new.
 - If a project cannot be read, or its first figure halves, the old figures stay and the run on GitHub shows a warning.
 - LexScope leaves budget laws out of its own counts, so they are left out here too.
