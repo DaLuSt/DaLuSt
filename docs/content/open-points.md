@@ -25,6 +25,7 @@ Version 2026-12-30.
 - The page of the Architecture Knowledge Graph has one decision to try (2026-12-29).
 - The lesson on each project page comes from Daan. Daan also approved the texts under "Why I started it"; the one for Vision
   Zero Monitor was rewritten around the European vision on request.
+- Each project page has one story under "What I got wrong", based on the records of that project. Daan approved all four (2026-12-30).
 - The site address is dalust.me, registered at Cloudflare on 2026-12-27.
 
 ## Needed from Daan

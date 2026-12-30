@@ -56,3 +56,14 @@ check a date or citation against the original before you rely on it.
 **It is more complicated than it looks.** Take the date on which a law takes effect. That sounds like a simple fact, but it is
 not always in the law itself. For one Argentine law it follows from a general rule in the civil code, and for one in Monaco
 from the constitution.
+
+## What I got wrong
+
+**A birthday that nobody checked.** Some entries in the Atlas started on 1 January. For 33 of them the source gave only a year. The day had been filled in, because
+the field asked for a full date.
+
+The Atlas already had a rule against this. It was in the documentation, where nobody trips over it. The European directive on
+electronic invoicing, for example, stood at 1 January 2014. Its own text leads to 26 May.
+
+**What changed:** those 33 dates are now empty, with the year in the text. And the rule became a check: a start date on 1 January
+gives a warning, unless the entry also mentions that day in its text.
