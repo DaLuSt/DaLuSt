@@ -1,5 +1,6 @@
 ---
-/** How large a project is now, from its own data. Refreshed once a week by scripts/sync-figures.ts. */
+/** How large a project is now, from its own data, and when it last changed. Refreshed once a week by scripts/sync-figures.ts. */
+import type { ProjectFigures } from '../../../scripts/figures';
 import data from '../../data/figures.json';
 
 interface Props {
@@ -8,8 +9,8 @@ interface Props {
 }
 
 const { project, title } = Astro.props;
-const found = (data.projects as Record<string, { date: string; figures: { value: number; label: string }[] } | undefined>)[project];
-const date = found && new Date(found.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const found = (data.projects as Record<string, ProjectFigures | undefined>)[project];
+const format = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 {
@@ -24,7 +25,25 @@ const date = found && new Date(found.date).toLocaleDateString('en-GB', { day: 'n
         ))}
       </dl>
       <p class="mt-6 text-[0.95rem] text-soft">
-        From the project’s own data of <time datetime={found.date}>{date}</time>.
+        From the project’s own data of <time datetime={found.date}>{format(found.date)}</time>.
+        {
+          found.activity && (
+            <>
+              {' '}Worked on as recently as <time datetime={found.activity.changed}>{format(found.activity.changed)}</time>.
+            </>
+          )
+        }
+        {
+          found.activity?.release && (
+            <>
+              {' '}Latest release:{' '}
+              <a class="underline hover:text-accent" href={found.activity.release.url}>
+                {found.activity.release.name}
+              </a>
+              , <time datetime={found.activity.release.date}>{format(found.activity.release.date)}</time>.
+            </>
+          )
+        }
       </p>
     </section>
   )

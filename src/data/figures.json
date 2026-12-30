@@ -20,7 +20,15 @@
           "value": 19933,
           "label": "road deaths in the EU in 2024"
         }
-      ]
+      ],
+      "activity": {
+        "changed": "2026-12-30",
+        "release": {
+          "name": "Vision Zero Monitor 1.2.0",
+          "date": "2026-12-25",
+          "url": "https://github.com/DaLuSt/Vision-Zero-Monitor/releases/tag/v1.2.0"
+        }
+      }
     },
     "architecture-knowledge-graph": {
       "date": "2026-12-29",
@@ -41,7 +49,10 @@
           "value": 0,
           "label": "approved so far"
         }
-      ]
+      ],
+      "activity": {
+        "changed": "2026-12-30"
+      }
     },
     "data-initiatives-atlas": {
       "date": "2026-12-29",
@@ -62,7 +73,15 @@
           "value": 4702,
           "label": "typed relationships"
         }
-      ]
+      ],
+      "activity": {
+        "changed": "2026-12-30",
+        "release": {
+          "name": "Data release 2026.12.1",
+          "date": "2026-12-02",
+          "url": "https://github.com/DaLuSt/Data-Initiatives-Atlas/releases/tag/data-2026.12.1"
+        }
+      }
     },
     "lexscope": {
       "date": "2026-12-29",
@@ -83,7 +102,10 @@
           "value": 445,
           "label": "still on their way to publication"
         }
-      ]
+      ],
+      "activity": {
+        "changed": "2026-12-30"
+      }
     }
   }
 }

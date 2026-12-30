@@ -317,3 +317,10 @@ test('the decision to try drops options, gives advice and shows what would chang
   await expect(section.getByRole('heading', { name: 'Still possible: 8 of 8' })).toBeVisible();
   await expect(questions.first().getByRole('radio', { name: 'yes' })).toBeFocused();
 });
+
+test('a project page says when the project was last worked on, and links to its latest release', async ({ page }) => {
+  await page.goto('/projects/vision-zero-monitor/');
+  const figures = page.locator('[data-figures]');
+  await expect(figures).toContainText(/own data of \d+ \w+ \d{4}\. Worked on as recently as \d+ \w+ \d{4}\. Latest release: .+, \d+ \w+ \d{4}\./);
+  await expect(figures.getByRole('link')).toHaveAttribute('href', /^https:\/\/github\.com\/DaLuSt\/Vision-Zero-Monitor\/releases\//);
+});

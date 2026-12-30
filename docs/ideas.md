@@ -4,7 +4,6 @@ Nothing here is planned or promised. Pick one when there is a clear need for it.
 
 | Idea | Worth it when |
 |---|---|
-| Recent GitHub activity on the site | It says more than the project pages do |
 | Interactive architecture diagram | The Architecture Knowledge Graph has been reviewed |
 | CV made from the content in this repository | A CV is needed; dates have to come from elsewhere |
 | CMS | Editing Markdown files gets in the way. Only `src/services/content/` has to change |
