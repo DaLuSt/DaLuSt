@@ -13,7 +13,7 @@ Phase 11 is on. Each phase ends with a working build and a short report.
 | 5 Portfolio | Overview, filter, four project pages with diagrams, current figures, and the articles and posts about them | Done |
 | 6 Insights | Overview, article page, filters for articles and short posts, RSS, the first four articles | Done |
 | 7 Profile README | Shorter README with projects and brand | Done |
-| 8 Quality | Test rounds of [28](../quality/2026-12-28.md) and [29 December](../quality/2026-12-29.md) | Done |
+| 8 Quality | Test rounds of [28](../quality/2026-12-28.md), [29](../quality/2026-12-29.md) and [30 December](../quality/2026-12-30.md) | Done |
 | 9 Deployment preparation | [Configuration and steps](../deployment/cloudflare.md), DNS and rollback notes | Done |
 | 10 Later | [Ideas](../ideas.md). GitHub Issues holds only the log of the LinkedIn posts | None |
 | 11 LinkedIn on a schedule | On since 2026-12-29. [How it works](../linkedin.md) | A new key about every 60 days |

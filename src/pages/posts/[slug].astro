@@ -42,7 +42,7 @@ const atlas = 'https://dalust.github.io/Data-Initiatives-Atlas/';
         </p>
         {
           post.atlas.length > 0 && (
-            <ul class="mt-4 grid max-w-[42rem] gap-2">
+            <ul role="list" class="mt-4 grid max-w-[42rem] gap-2">
               {post.atlas.map(({ id, name }) => (
                 <li>
                   <a class="inline-block py-1 underline hover:text-accent" href={`${atlas}entity/${id}.html`}>

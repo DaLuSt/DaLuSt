@@ -1,3 +1,4 @@
+import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -12,5 +13,13 @@ export default defineConfig({
   // The publication test builds a second set of content and needs its own cache.
   cacheDir: process.env.ASTRO_CACHE_DIR || './node_modules/.astro',
   integrations: site ? [sitemap()] : [],
+  markdown: {
+    processor: satteri({
+      hastPlugins: [
+        // VoiceOver in Safari does not announce a list without bullets as a list, unless it has this role.
+        { name: 'list-role', element: { filter: ['ul', 'ol'], visit: (node, ctx) => ctx.setProperty(node, 'role', 'list') } },
+      ],
+    }),
+  },
   vite: { plugins: [tailwindcss()] },
 });

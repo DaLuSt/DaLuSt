@@ -9,7 +9,7 @@ const { entries } = Astro.props;
 const kinds = { work: 'Work', independent: 'Alongside', internship: 'Internship', education: 'Education' };
 ---
 
-<ol class="timeline">
+<ol role="list" class="timeline">
   {
     entries.map(({ title, kind, current, organisation, context, description, projects }) => (
       <li class:list={{ branch: kind === 'independent', current }}>
@@ -22,7 +22,7 @@ const kinds = { work: 'Work', independent: 'Alongside', internship: 'Internship'
         {context && <p class="mt-1 text-soft">{context}</p>}
         {description && <p class="mt-3 max-w-[38rem]">{description}</p>}
         {projects.length > 0 && (
-          <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <ul role="list" class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
             {projects.map((project) => (
               <li>
                 <a class="underline hover:text-accent" href={`/projects/${project.slug}/`}>

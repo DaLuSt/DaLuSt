@@ -13,7 +13,7 @@ interface Props {
 const { articles, base = '/insights/', filterable } = Astro.props;
 ---
 
-<ul data-filter-list={filterable}>
+<ul role="list" data-filter-list={filterable}>
   {
     articles.map((article) => (
       <li
