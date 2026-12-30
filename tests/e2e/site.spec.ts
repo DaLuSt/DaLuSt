@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/about/', '/experience/', '/projects/', '/projects/vision-zero-monitor/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/', '/privacy/', '/does-not-exist'];
+const pages = ['/', '/about/', '/experience/', '/projects/', '/projects/vision-zero-monitor/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/', '/words/', '/privacy/', '/does-not-exist'];
 const widths = [390, 768, 1440];
 
 for (const path of pages) {
@@ -19,7 +19,7 @@ for (const path of pages) {
   }
 }
 
-for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/']) {
+for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/', '/words/']) {
   test(`${path} stays in place while it loads on a phone`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'Only Chromium can measure this');
     await page.setViewportSize({ width: 412, height: 823 });
@@ -54,6 +54,7 @@ for (const [path, label, value] of [
   ['/insights/start-date-of-a-law/', 'Insights', 'true'],
   ['/posts/', 'Insights', 'true'],
   ['/posts/core-important-other/', 'Insights', 'true'],
+  ['/words/', 'Insights', 'true'],
   ['/experience/', 'Experience', 'page'],
   ['/about/', 'About', 'page'],
   ['/', undefined, undefined],
@@ -122,7 +123,7 @@ test('every page has its own title and description', async ({ page }) => {
   const projects = await page.locator('[data-filter-list] h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
   const titles = new Set<string>();
   const descriptions = new Set<string | null>();
-  const paths = ['/', '/about/', '/experience/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/core-important-other/', '/privacy/', '/projects/', ...projects];
+  const paths = ['/', '/about/', '/experience/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/core-important-other/', '/words/', '/privacy/', '/projects/', ...projects];
   for (const path of paths) {
     await page.goto(path);
     titles.add(await page.title());
@@ -422,4 +423,16 @@ test('without JavaScript, every question opens to its answer', async ({ browser 
   await block.getByText('Show the answer').first().click();
   await expect(block.getByText('By 64%', { exact: true }).last()).toBeVisible();
   await context.close();
+});
+
+test('each word on Insights leads to its own place on the page with words', async ({ page }) => {
+  await page.goto('/insights/');
+  const links = page.locator('main a[href^="/words/#"]');
+  const count = await links.count();
+  expect(count).toBeGreaterThan(0);
+  await links.last().click();
+  await expect(page).toHaveURL(/\/words\/#[a-z-]+$/);
+  const id = new URL(page.url()).hash;
+  await expect(page.locator(`${id} h2`)).toBeInViewport();
+  await expect(page.locator('main section[id]')).toHaveCount(count);
 });

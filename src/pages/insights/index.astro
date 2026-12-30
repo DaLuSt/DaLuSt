@@ -1,6 +1,7 @@
 ---
 import CategoryFilter from '../../components/common/CategoryFilter.astro';
 import ArticleList from '../../components/insights/ArticleList.astro';
+import { words } from '../../data/words';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getInsights, getPosts } from '../../services/content';
 
@@ -35,4 +36,21 @@ const posts = await getPosts();
       </section>
     )
   }
+
+  <section class="wrap section-gap">
+    <h2 class="text-3xl md:text-4xl">Words that mean two things</h2>
+    <p class="mt-4 max-w-[38rem]">Some words look so clear that nobody asks what they mean. These caused confusion in my own projects.</p>
+    <ul role="list" class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-serif text-2xl">
+      {
+        words.map(({ id, word }) => (
+          <li>
+            <a class="underline decoration-1 hover:text-accent" href={`/words/#${id}`}>
+              {word}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-6"><a class="font-semibold underline hover:text-accent" href="/words/">All words</a></p>
+  </section>
 </BaseLayout>

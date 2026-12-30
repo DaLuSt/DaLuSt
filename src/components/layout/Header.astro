@@ -2,8 +2,8 @@
 import { navigation, site } from '../../config/site';
 import ThemeToggle from './ThemeToggle.astro';
 
-// Short posts have no menu item of their own. They are reached from Insights.
-const path = Astro.url.pathname.replace(/^\/posts\/.*/, '/insights/posts/');
+// Short posts and words have no menu item of their own. They are reached from Insights.
+const path = Astro.url.pathname.replace(/^\/(posts|words)\/.*/, '/insights/$1/');
 
 /** "page" on the page itself, "true" on a page below it. Links to a part of a page are never marked. */
 const current = (href: string) => {
