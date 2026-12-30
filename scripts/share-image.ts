@@ -1,6 +1,6 @@
 /**
  * Draws the pictures that LinkedIn and others show with a link to the site: public/share.png for the site, and one in
- * public/share/ for each published project and article.
+ * public/share/ for each published project and article, and for the page with words.
  * Run `npm run share-image` after a change to a title, the tagline, name, job title, colours or drawing, and commit the result.
  */
 import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -67,7 +67,12 @@ const html = ({ title, size, question }: Picture) => `<!doctype html>
   ${lines.map((color, i) => `<path d="${strandPath(i, lines.length, drawing)}" stroke="${color}" />`).join('')}
 </svg>`;
 
-const pictures: Picture[] = [{ path: shareImage.path, title: site.tagline, size: 104 }, ...published('projects'), ...published('insights')];
+const pictures: Picture[] = [
+  { path: shareImage.path, title: site.tagline, size: 104 },
+  { path: '/share/words.png', title: 'Words that mean two things', size: 76, question: 'Verified. In force. Signed. Zero. Up to date.' },
+  ...published('projects'),
+  ...published('insights'),
+];
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
 const browser = await chromium.launch(executablePath ? { executablePath } : {});
 rmSync(`${root}public/share`, { recursive: true, force: true });

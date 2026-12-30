@@ -68,6 +68,12 @@ words in `TryDecision.astro`, the sentence there about who reviewed it, and the 
 The homepage asks the questions in `src/data/guesses.ts`, one at a time. Check the figure at its source, link that source, and let
 Daan approve the question and the answer. Use nothing that a planned LinkedIn post still has to tell. Guesses are not saved or sent.
 
+## Add a word that means two things
+
+The page `/words/` shows the words in `src/data/words.ts`. Each needs an example that really happened in a project, and a public article
+or post about it. Daan approves each word. Then run `npm run share-image`: the picture for shared links names the words, in
+`scripts/share-image.ts`.
+
 ## Add a job, education or skills
 
 - Timeline: one file in `src/content/experience/`. `order` 1 is the most recent; raise the others. `kind` is `work`, `internship`,
