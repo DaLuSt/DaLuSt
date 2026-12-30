@@ -5,7 +5,7 @@ Nothing here is planned or promised. Pick one when there is a clear need for it.
 | Idea | Worth it when |
 |---|---|
 | A question about road types in "Guess first" on the homepage | After 6 March 2027, when the post "Not the motorway" is on LinkedIn |
-| Follow one law, from proposal to the day it applies, with LexScope's data | One law has a story that needs no legal knowledge |
+| The two sentences on "Follow one law" that can go out of date: the court case and the next clock change | After 28 March 2027, or when the EU publishes a case against the Netherlands |
 | How this site works: one picture of the tests, the weekly figures and the scheduled posts | Posting on LinkedIn has run for a while |
 | The word "Done" on the page with words that mean two things | After 27 January 2027, when the post "Done does not say how it ended" is on LinkedIn |
 | Interactive architecture diagram | The Architecture Knowledge Graph has been reviewed |

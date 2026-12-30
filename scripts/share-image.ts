@@ -1,6 +1,6 @@
 /**
  * Draws the pictures that LinkedIn and others show with a link to the site: public/share.png for the site, and one in
- * public/share/ for each published project and article, and for the page with words.
+ * public/share/ for each published project and article, for the page with words and for "Follow one law".
  * Run `npm run share-image` after a change to a title, the tagline, name, job title, colours or drawing, and commit the result.
  */
 import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { strandPath } from '../src/components/home/strands.ts';
 import { shareImage, site } from '../src/config/site.ts';
+import { intro } from '../src/data/one-law.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const font = (name: string) =>
@@ -70,6 +71,7 @@ const html = ({ title, size, question }: Picture) => `<!doctype html>
 const pictures: Picture[] = [
   { path: shareImage.path, title: site.tagline, size: 104 },
   { path: '/share/words.png', title: 'Words that mean two things', size: 76, question: 'Verified. In force. Signed. Zero. Up to date.' },
+  { path: '/share/follow-one-law.png', title: 'Follow one law', size: 76, question: intro.question },
   ...published('projects'),
   ...published('insights'),
 ];

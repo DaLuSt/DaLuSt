@@ -11,6 +11,7 @@ featured: true
 order: 3
 cover: ./images/lexscope.png
 coverAlt: English dashboard of LexScope, with a search field and the number of dossiers per stage
+followOneLaw: true
 demo: https://dalust.github.io/LexScope/en/
 repository: https://github.com/DaLuSt/LexScope
 flow:

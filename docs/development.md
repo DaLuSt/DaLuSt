@@ -74,6 +74,13 @@ The page `/words/` shows the words in `src/data/words.ts`. Each needs an example
 or post about it. Daan approves each word. Then run `npm run share-image`: the picture for shared links names the words, in
 `scripts/share-image.ts`.
 
+## Follow one law
+
+The page `/follow-one-law/` shows the steps in `src/data/one-law.ts`. The length of the line follows from the dates, and its colour changes
+after the deadline. Daan approved the text, so ask before changing it. Two sentences can go out of date: the one about the court, which
+names the day it was checked, and the one about the clocks, which names the next change. Run `npm run share-image` after a change to the
+question at the top.
+
 ## Add a job, education or skills
 
 - Timeline: one file in `src/content/experience/`. `order` 1 is the most recent; raise the others. `kind` is `work`, `internship`,

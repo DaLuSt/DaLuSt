@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/about/', '/experience/', '/projects/', '/projects/vision-zero-monitor/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/', '/words/', '/privacy/', '/does-not-exist'];
+const pages = ['/', '/about/', '/experience/', '/projects/', '/projects/vision-zero-monitor/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/', '/words/', '/follow-one-law/', '/privacy/', '/does-not-exist'];
 const widths = [390, 768, 1440];
 
 for (const path of pages) {
@@ -19,7 +19,7 @@ for (const path of pages) {
   }
 }
 
-for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/', '/words/']) {
+for (const path of ['/', '/projects/', '/projects/architecture-knowledge-graph/', '/insights/', '/insights/start-date-of-a-law/', '/posts/', '/posts/an-adequacy-decision-is-a-record-with-a-review-clock/', '/words/', '/follow-one-law/']) {
   test(`${path} stays in place while it loads on a phone`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'Only Chromium can measure this');
     await page.setViewportSize({ width: 412, height: 823 });
@@ -55,6 +55,7 @@ for (const [path, label, value] of [
   ['/posts/', 'Insights', 'true'],
   ['/posts/core-important-other/', 'Insights', 'true'],
   ['/words/', 'Insights', 'true'],
+  ['/follow-one-law/', 'Projects', 'true'],
   ['/experience/', 'Experience', 'page'],
   ['/about/', 'About', 'page'],
   ['/', undefined, undefined],
@@ -123,7 +124,7 @@ test('every page has its own title and description', async ({ page }) => {
   const projects = await page.locator('[data-filter-list] h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
   const titles = new Set<string>();
   const descriptions = new Set<string | null>();
-  const paths = ['/', '/about/', '/experience/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/core-important-other/', '/words/', '/privacy/', '/projects/', ...projects];
+  const paths = ['/', '/about/', '/experience/', '/insights/', '/insights/start-date-of-a-law/', '/insights/what-counts-as-verified/', '/insights/missing-road-safety-data/', '/insights/advice-that-shows-its-reasons/', '/posts/', '/posts/core-important-other/', '/words/', '/follow-one-law/', '/privacy/', '/projects/', ...projects];
   for (const path of paths) {
     await page.goto(path);
     titles.add(await page.title());
@@ -435,4 +436,39 @@ test('each word on Insights leads to its own place on the page with words', asyn
   const id = new URL(page.url()).hash;
   await expect(page.locator(`${id} h2`)).toBeInViewport();
   await expect(page.locator('main section[id]')).toHaveCount(count);
+});
+
+test('the page of LexScope leads to one law, step by step', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/projects/lexscope/');
+  await page.getByRole('link', { name: 'Follow one law' }).click();
+  await expect(page).toHaveURL(/\/follow-one-law\/$/);
+  const steps = page.locator('main ol > li');
+  await expect(steps).toHaveCount(10);
+  const colours = await steps.evaluateAll((all) => all.map((step) => getComputedStyle(step, '::before').backgroundColor));
+  // Five steps before the deadline, five after it.
+  expect(colours.map((colour) => colour === colours[0])).toEqual([...Array(5).fill(true), ...Array(5).fill(false)]);
+  for (const step of await steps.all()) {
+    await step.scrollIntoViewIfNeeded();
+    await expect(step.getByRole('heading')).toBeInViewport();
+    expect(await step.locator('a[href^="https://"]').count()).toBeGreaterThan(0);
+  }
+});
+
+test('the line between the steps of the law grows with the scrolling, unless the visitor wants less motion', async ({ page }) => {
+  const grown = () =>
+    page.locator('main ol > li').nth(4).evaluate((step) => {
+      const { transform } = getComputedStyle(step, '::after');
+      return transform === 'none' ? 1 : new DOMMatrix(transform).d;
+    });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/follow-one-law/');
+  expect(await grown()).toBe(1);
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // Browsers without this kind of animation show the whole line.
+  const supported = await page.evaluate(() => CSS.supports('animation-timeline', 'view()'));
+  await expect.poll(grown).toBe(supported ? 0 : 1);
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  await expect.poll(grown).toBe(1);
 });
