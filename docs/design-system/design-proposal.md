@@ -53,6 +53,9 @@ WCAG AA asks for 4.5 for normal text. `warm` is an addition to the brief: one wa
 The lines draw themselves once, in about two seconds. Hover and focus give direct feedback. With reduced motion the lines
 are simply there. No scroll effects.
 
+Visitors can pull the lines straight, by dragging them or with the slider below. Straight lines show the question that each
+project answers. Nothing moves unless the visitor does it, and without JavaScript the drawing is a picture.
+
 ## Navigation
 
 Projects, Expertise, Insights, Experience, About, with Contact added; the wordmark leads to Home. Insights

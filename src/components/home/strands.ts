@@ -26,7 +26,8 @@ const smooth = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 /** Vertical centre of a lane, as a fraction of the height. */
 export const lane = (index: number, count: number) => (index + 0.5) / count;
 
-export function strandPath(index: number, count: number, { width, height, settleAt, loops }: Drawing): string {
+/** `pulled` goes from 0, the tangle, to 1, straight lanes. The lines straighten from their ends on the right, as threads do when you pull them. */
+export function strandPath(index: number, count: number, { width, height, settleAt, loops }: Drawing, pulled = 0): string {
   // These values were chosen together: other combinations give kinks, which the unit test reports.
   const turn = index % 2 ? 1 : -1;
   const phase = index * 1.9;
@@ -35,7 +36,8 @@ export function strandPath(index: number, count: number, { width, height, settle
 
   for (let i = 0; i <= POINTS; i++) {
     const t = i / POINTS;
-    const order = t < 0.5 ? 0 : smooth((t - 0.5) / 0.5);
+    // Rounding can lift the result just above 1, and the root of a negative number would erase the line.
+    const order = Math.min(1, smooth(Math.min(1, Math.max(0, (t - 0.5 + pulled) / 0.5))));
     // Loops on top of a slow wave. They shrink faster than the wave, which prevents kinks near the lanes.
     const angle = turn * t * pitch * 2 * Math.PI + phase;
     const radius = (1 - order) ** 1.5 * (0.8 + 0.2 * Math.sin(t * 9 + phase));

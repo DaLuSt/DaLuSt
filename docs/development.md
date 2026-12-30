@@ -78,7 +78,7 @@ words in `TryDecision.astro`, the sentence there about who reviewed it, and the 
 | Name, tagline, email, links, navigation | `src/config/site.ts` |
 | Colours, fonts | `src/styles/global.css` |
 | Reading content | `src/services/content/`, the only place that may use `astro:content` |
-| Opening drawing | `src/components/home/strands.ts` |
+| Opening drawing | `src/components/home/strands.ts` for the lines, `Strands.astro` for pulling them straight |
 | Preview images for shared links | `public/share.png` and `public/share/`, drawn by `npm run share-image`. Run it after adding or renaming a project or article |
 
 ## Public address
