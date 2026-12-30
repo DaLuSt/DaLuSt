@@ -3,6 +3,10 @@
 Checked against Cloudflare's documentation on 2026-12-27. The site is a folder of static files, served by a Worker without
 code of its own. The settings are in `wrangler.jsonc`, response headers in `public/_headers`.
 
+An update reaches all of Cloudflare within about a minute. Until then, a new page can ask for a file that is not found yet. So every
+page contains its own styles, and browsers keep files from `/_astro/` for an hour at most: Cloudflare sends the same rule with "not
+found", and a longer time would leave the page broken for that visitor.
+
 | Build of | Address | Search engines |
 |---|---|---|
 | `main` | dalust.me | Allowed |

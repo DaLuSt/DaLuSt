@@ -232,9 +232,13 @@ test('the theme follows the system until the visitor chooses, and the choice is 
 });
 
 test('a browser that does not know light-dark() gets a readable light theme', async ({ page }) => {
-  await page.route('**/*.css', async (route) => {
+  // The styles are in the page itself.
+  await page.route('**/*', async (route) => {
+    if (route.request().resourceType() !== 'document') return route.continue();
     const response = await route.fetch();
-    await route.fulfill({ response, body: (await response.text()).replaceAll('light-dark(', 'unknown(') });
+    const body = await response.text();
+    expect(body).toContain('light-dark(');
+    await route.fulfill({ response, body: body.replaceAll('light-dark(', 'unknown(') });
   });
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   for (const path of ['/', '/about/', '/projects/architecture-knowledge-graph/']) {
