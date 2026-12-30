@@ -64,8 +64,12 @@ describe('experience schema', () => {
 
 describe('skill schema', () => {
   const group = { title: 'A', kind: 'skill', items: ['B'], status: 'published', visibility: 'public', order: 1 };
-  it('accepts a group without projects', () => {
-    expect(skillSchema.parse(group).projects).toEqual([]);
+  it('accepts a skill with a sentence and links, and refuses one with only half of that', () => {
+    const accepts = (item: object) => skillSchema.safeParse({ ...group, items: ['B', item] }).success;
+    expect(accepts({ name: 'C', shows: 'D.', links: ['projects/e'] })).toBe(true);
+    expect(accepts({ name: 'C', shows: 'D.', links: [] })).toBe(false);
+    expect(accepts({ name: 'C', links: ['projects/e'] })).toBe(false);
+    expect(accepts({ name: 'C', shows: 'D.', links: ['https://example.com/'] })).toBe(false);
   });
   it('needs at least one item and has no room for a level', () => {
     expect(skillSchema.safeParse({ ...group, items: [] }).success).toBe(false);

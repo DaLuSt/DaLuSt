@@ -1,4 +1,5 @@
 ---
+import SkillItems from '../components/experience/SkillItems.astro';
 import Timeline from '../components/experience/Timeline.astro';
 import { socialLinks } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -43,8 +44,8 @@ const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'l
       <section class="wrap section-gap grid gap-10 md:grid-cols-[4fr_8fr]" id="education">
         <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Education</h2>
         <ul role="list" class="grid gap-8">
-          {education.map(({ title, organisation, description }) => (
-            <li>
+          {education.map(({ slug, title, organisation, description }) => (
+            <li id={slug}>
               <h3 class="text-2xl">{title}</h3>
               {organisation && <p class="mt-1 font-semibold">{organisation}</p>}
               {description && <p class="mt-1 text-soft">{description}</p>}
@@ -57,32 +58,13 @@ const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'l
 
   <section class="wrap section-gap" id="skills">
     <h2 class="text-[clamp(1.8rem,3.4vw,2.7rem)]">Skills</h2>
+    <p class="mt-4 text-soft">Open a skill with a plus to see where it shows.</p>
     <ul role="list" class="mt-10">
       {
-        skills.map(({ title, items, projects }) => (
+        skills.map(({ title, items }) => (
           <li class="grid gap-x-10 gap-y-3 border-t-2 border-rule py-7 md:grid-cols-[4fr_8fr]">
             <h3 class="text-2xl">{title}</h3>
-            <div>
-              {/* One running line on a phone, where a list would take several screens. */}
-              <ul role="list" class="max-sm:leading-relaxed sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-1.5">
-                {items.map((item) => (
-                  <li class="max-sm:inline max-sm:not-last:after:content-['_·_']">{item}</li>
-                ))}
-              </ul>
-              {projects.length > 0 && (
-                <p class="mt-4 text-soft">
-                  {projects.length > 1 ? 'Related projects: ' : 'Related project: '}
-                  {projects.map((project, i) => (
-                    <>
-                      {i > 0 && ', '}
-                      <a class="underline hover:text-accent" href={`/projects/${project.slug}/`}>
-                        {project.title}
-                      </a>
-                    </>
-                  ))}
-                </p>
-              )}
-            </div>
+            <SkillItems items={items} />
           </li>
         ))
       }
@@ -97,7 +79,7 @@ const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'l
           {tools.map(({ title, items }) => (
             <div>
               <dt class="font-bold">{title}</dt>
-              <dd class="text-soft">{items.join(', ')}</dd>
+              <dd class="text-soft">{items.map(({ name }) => name).join(', ')}</dd>
             </div>
           ))}
         </dl>
@@ -115,7 +97,7 @@ const extras = groups.filter(({ kind }) => kind === 'certificate' || kind === 'l
               <h3 class="text-xl">{title}</h3>
               <ul role="list" class="mt-2 grid gap-1.5">
                 {items.map((item) => (
-                  <li>{item}</li>
+                  <li>{item.name}</li>
                 ))}
               </ul>
             </div>

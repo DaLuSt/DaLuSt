@@ -1,0 +1,70 @@
+---
+/** The skills of one group. Those with proof come first and open to a sentence with links, also without JavaScript. */
+import type { Skill } from '../../services/content';
+
+interface Props {
+  items: Skill[];
+}
+const { items } = Astro.props;
+const proven = items.filter(({ links }) => links.length > 0);
+const others = items.filter(({ links }) => links.length === 0);
+---
+
+<div class="grid gap-y-4">
+  {
+    proven.length > 0 && (
+      <ul role="list" class="sm:grid sm:grid-cols-2 sm:items-start sm:gap-x-8">
+        {proven.map(({ name, shows, links }) => (
+          <li>
+            <details>
+              <summary class="font-semibold hover:text-accent">{name}</summary>
+              <div class="pb-3 pl-6">
+                <p>{shows}</p>
+                <ul role="list" class="mt-1.5 grid gap-1 text-[0.95rem]">
+                  {links.map(({ title, href }) => (
+                    <li>
+                      <a class="underline hover:text-accent" href={href}>
+                        {title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    others.length > 0 && (
+      // One running line on a phone, where a list would take several screens.
+      <ul role="list" class="max-sm:leading-relaxed sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-1.5">
+        {others.map(({ name }) => (
+          <li class="max-sm:inline max-sm:not-last:after:content-['_·_'] sm:pl-6">{name}</li>
+        ))}
+      </ul>
+    )
+  }
+</div>
+
+<style>
+  summary {
+    display: flex;
+    gap: 0.6rem;
+    padding-block: 0.3rem;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before {
+    content: '+' / '';
+    flex: none;
+    width: 0.9rem;
+    color: var(--color-accent);
+  }
+  details[open] > summary::before {
+    content: '–' / '';
+  }
+</style>

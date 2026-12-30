@@ -354,3 +354,23 @@ test('visitors can pull the opening drawing straight, with the slider or by drag
   await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2);
   await expect(slider).toHaveValue('100');
 });
+
+test('a skill opens to show where it was used, and every link there works', async ({ page, request }) => {
+  await page.goto('/experience/');
+  const skills = page.locator('#skills');
+  const skill = skills.locator('details', { hasText: 'Data quality' });
+  await expect(skill.getByRole('link', { name: 'LexScope' })).toBeHidden();
+  await skill.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(skill.getByRole('link', { name: 'LexScope' })).toBeVisible();
+  await skills.locator('details').evaluateAll((all) => all.forEach((item) => item.setAttribute('open', '')));
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  const links = await skills.locator('details a').evaluateAll((all) => [...new Set(all.map((link) => link.getAttribute('href')!))]);
+  expect(links.length).toBeGreaterThan(10);
+  for (const link of links) {
+    const [path, id] = link.split('#');
+    expect((await request.get(path!)).status(), link).toBe(200);
+    if (id) await expect(page.locator(`[id="${id}"]`), link).toHaveCount(1);
+  }
+});

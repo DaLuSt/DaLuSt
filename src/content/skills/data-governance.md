@@ -2,13 +2,20 @@
 title: Data governance
 kind: skill
 items:
-  - Ownership and accountability
+  - name: Ownership and accountability
+    shows: "In the Architecture Knowledge Graph, nothing can be approved without an owner."
+    links: [projects/architecture-knowledge-graph, posts/a-law-without-an-owner]
   - Governance operating models
-  - Policies and standards
-  - Decision rights
+  - name: Policies and standards
+    shows: "In a working group, I help to translate principles for data management into concrete standards."
+    links: [experience/dama-working-group]
+  - name: Decision rights
+    shows: "Four kinds of decisions, each with its own roles that may approve them. AI may only propose."
+    links: [projects/architecture-knowledge-graph]
   - Data stewardship
-  - Governance automation
-projects: [data-initiatives-atlas]
+  - name: Governance automation
+    shows: "Every change to the Atlas is checked for structure, sources and references."
+    links: [projects/data-initiatives-atlas]
 status: published
 visibility: public
 order: 2

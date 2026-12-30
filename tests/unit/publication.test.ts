@@ -72,9 +72,19 @@ it('links an article to public projects only', () => {
   const html = readFileSync(join(dist, 'insights', 'visible', 'index.html'), 'utf8');
   expect([...html.matchAll(/href="(\/projects\/[^"]+)"/g)].map(([, href]) => href)).toEqual(['/projects/visible/']);
 });
-it('links experience and skills to public projects only', () => {
+it('links experience and skills to public pages only', () => {
   const html = readFileSync(join(dist, 'experience', 'index.html'), 'utf8');
-  expect([...html.matchAll(/href="(\/projects\/[^"]+)"/g)].map(([, href]) => href)).toEqual(['/projects/visible/', '/projects/visible/']);
+  const timeline = html.slice(html.indexOf('id="timeline"'), html.indexOf('id="skills"'));
+  const skills = html.slice(html.indexOf('id="skills"'), html.indexOf('</section>', html.indexOf('id="skills"')));
+  const links = (part: string) => [...part.matchAll(/href="(\/[^"]+)"/g)].map(([, href]) => href);
+  expect(links(timeline)).toEqual(['/projects/visible/']);
+  expect(links(skills)).toEqual(['/projects/visible/', '/insights/visible/', '/experience/#visible']);
+});
+it('opens a skill only if there is something public to show', () => {
+  const html = readFileSync(join(dist, 'experience', 'index.html'), 'utf8');
+  expect(html.match(/<details/g)).toHaveLength(1);
+  expect(html).toContain('VISIBLE-SENTENCE');
+  expect(html).toContain('VISIBLE-WITHOUT-PROOF');
 });
 it('draws one line per public featured project', () => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');

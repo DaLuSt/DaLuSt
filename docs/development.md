@@ -68,8 +68,11 @@ words in `TryDecision.astro`, the sentence there about who reviewed it, and the 
 - Timeline: one file in `src/content/experience/`. `order` 1 is the most recent; raise the others. `kind` is `work`, `internship`,
   `education`, or `independent`, which is drawn as a branch. Dates are left out: those are on LinkedIn. The homepage shows only
   entries with `current: true`.
-- Skills, tools, certificates and languages: one file per group in `src/content/skills/`. `projects` links to projects by file name. A name that does not
-  exist stops the build.
+- Skills, tools, certificates and languages: one file per group in `src/content/skills/`.
+- A skill with proof has a `name`, one sentence in `shows`, and `links` such as `projects/lexscope`, `insights/…`, `posts/…`,
+  `experience/…` or `skills/certificates`. It can be opened on the page. Links to something hidden are left out, and without any
+  link left the skill is plain text. A link to something that does not exist stops the build. Daan confirms every proof. The sentence says what
+  a project does or what the timeline already says, never details of an employer's work.
 
 ## Where things are
 
