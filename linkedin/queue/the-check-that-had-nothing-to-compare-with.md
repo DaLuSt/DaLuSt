@@ -3,6 +3,7 @@ title: The check that had nothing to compare with
 order: 100
 project: lexscope
 date: 2027-02-13
+site: after-linkedin
 ---
 
 The first published version of LexScope missed 25 dossiers. None of my checks complained.

@@ -29,7 +29,7 @@ Initiatives Atlas only. [How it works](../linkedin.md).
 |---|---|
 | 1. Atlas posting off | Done, in the Atlas repository |
 | 2. Queue and posting here | Done. Every post links to dalust.me |
-| 3. Short posts on the site | Done. They are there as soon as they are approved, and get the LinkedIn link later. Nine are kept off the site for now |
+| 3. Short posts on the site | Done. They are there as soon as they are approved, and get the LinkedIn link later. Nine appear only after they went out on LinkedIn |
 | 4. Posts that are not about the Atlas | Done. There is a post for every posting day until 13 March 2027, except the days that Daan planned on LinkedIn itself |
 | 5. Key, trial and switch | Done by Daan on 2026-12-29 |
 | 6. Less dependent on when GitHub starts a run | Done on 2026-12-30: a run every hour, and one that is up to eleven hours early waits |

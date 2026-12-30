@@ -3,6 +3,7 @@ title: Do you need AI for search?
 order: 120
 project: architecture-knowledge-graph
 date: 2027-02-26
+site: after-linkedin
 ---
 
 Do you need AI to make search work? I measured it, and the answer was: it depends on the question.

@@ -9,7 +9,7 @@ Version 2026-12-30.
 - The first three articles, on start dates of laws, on what "verified" means and on missing road safety data, are approved (2026-12-28).
 - The fourth article, on architecture advice that shows its reasons, is approved (2026-12-29).
 - Short posts are on the site as soon as they are approved, also before LinkedIn (2026-12-29). The nine posts for 27 January to
-  9 March 2027 are the exception: they stay off the site until Daan says otherwise.
+  9 March 2027 are the exception: each appears after it went out on LinkedIn (2026-12-30).
 - LinkedIn posts come from the [queue in this repository](../linkedin.md), twice a week, at most one in three about the Atlas.
   The schedule in the Atlas repository is off, the one here is on (2026-12-29).
 - dalust.me is the centre: posts link to an article or project page here, and that page links to the project (2026-12-29).

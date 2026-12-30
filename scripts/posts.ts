@@ -1,4 +1,5 @@
 /** Turns approved posts into content files. No network: see sync-posts.ts. */
+import type { Entry } from './linkedin/log.ts';
 import type { QueuedPost } from './linkedin/queue.ts';
 
 /** A post about an article gets no page of its own: the article is on the site. */
@@ -60,3 +61,15 @@ ${toMarkdown(post.text)}
 export const field = (file: string, name: string) => new RegExp(`^${name}: (.+)$`, 'm').exec(file.split('\n---\n')[0]!)?.[1];
 
 export const withLink = (file: string, link: string) => file.replace(/^publishedAt: .+$/m, (line) => `${line}\nlinkedin: ${link}`);
+
+/**
+ * The page as it should be today. `out` is the line in the log that says the post went out.
+ * With `site: after-linkedin` the page is hidden until then, and gets the date of that day. Otherwise its visibility is left alone.
+ */
+export function pageFor(post: QueuedPost, old: string | undefined, out: Entry | undefined, today: string, names: Map<string, string>): string {
+  const late = post.site === 'after-linkedin';
+  const date = (late && out?.date) || (old && field(old, 'publishedAt')) || today;
+  const visibility = late ? (out ? 'public' : 'private') : old && field(old, 'visibility');
+  const page = postFile(post, date, names, visibility);
+  return out?.link ? withLink(page, out.link) : page;
+}

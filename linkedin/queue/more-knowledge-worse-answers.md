@@ -3,6 +3,7 @@ title: More knowledge, worse answers
 order: 90
 project: architecture-knowledge-graph
 date: 2027-02-06
+site: after-linkedin
 ---
 
 I added knowledge to my knowledge base, and its answers got worse.

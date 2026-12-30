@@ -12,7 +12,7 @@ dalust.me is the centre: every text leads there first, and from there to the pro
 1. A draft is written outside this repository, because everything here is public.
 2. Daan approves it.
 3. An article goes to `src/content/insights/`, a short post to `linkedin/queue/` with a page made by `npm run sync-posts`. Both are on
-   dalust.me as soon as they are merged, unless the page says `visibility: private`.
+   dalust.me as soon as they are merged. A post with `site: after-linkedin` follows after step 4.
 4. The post goes out on LinkedIn on its day. It links to the article, or to the page of the project on dalust.me, never
    straight to the website of the project. The tests refuse anything else.
 5. The page on dalust.me links on to the project.
@@ -44,11 +44,12 @@ Explore: https://dalust.me/projects/data-initiatives-atlas/
 | `article` | Optional. File name of an article. The post waits until that page is live |
 | `date` | Optional, such as `2027-01-31`. The post goes out on that day, whatever its order. If that fails, on the next posting day |
 | `hold` | Optional. A reason. The post is skipped, and is not on the site, until the line is gone |
+| `site` | Optional. `after-linkedin`: the page appears on the site after the post went out, instead of at once |
 | `entities` | Optional. Entries of the Atlas that the facts come from |
 
-To keep a post off the site, change `visibility` in its page in `src/content/posts/` to `private`. The import leaves that as it is,
-and LinkedIn does not look at it. To publish the page before the post goes out, delete the file and run `npm run sync-posts`: it comes
-back as public, with the date of that day. Afterwards, change `visibility` and `publishedAt` by hand.
+With `site: after-linkedin` the page stays hidden until the log says that the post went out. The next daily run then shows it, with
+the date it went out. To show it earlier, remove that line and set `visibility: public` in its page. To keep a post off the site
+altogether, use `visibility: private` without a `site` line: the import leaves that as it is, and LinkedIn does not look at it.
 
 LinkedIn shows plain text only, up to 3,000 characters. Do not rename a file after it went out: the log refers to its name.
 The tests check every file.
@@ -76,7 +77,7 @@ count.
 | Comment | What happens next |
 |---|---|
 | `Sending <file> on <date>` | Written just before sending. With nothing after it, the result is unknown and the post is not sent again |
-| `Posted <file> on <date>: <link>` | Done. The next morning its page on the site gets the link to LinkedIn |
+| `Posted <file> on <date>: <link>` | Done. The next day its page on the site gets the link to LinkedIn, or appears if it waited for this |
 | `Failed <file> on <date>: <reason>` | LinkedIn did not take it. It is tried again on the next posting day |
 
 Did you post one by hand, or plan it on LinkedIn itself? Comment `Posted <file> on <date>: by hand` once it is out. Then it counts for
