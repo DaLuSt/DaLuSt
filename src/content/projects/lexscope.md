@@ -56,3 +56,14 @@ legal advice.
 **Good information provision is half the work.** Before LexScope can say anything useful about a law, the sources have to be
 collected, matched and checked. When that foundation is right, the overview almost follows by itself. When it is not, no
 design can repair it.
+
+## What I got wrong
+
+**Two laws that were still "on their way".** LexScope follows laws from a fixed starting date, 24 December 2024. That sounded like a clear boundary. But a proposal can cross it: two proposals were
+still on my list, while the law that came out of them had been published before that date. So the site showed them as if they were
+still in progress.
+
+No check complained. From inside my own selection, everything was correct. I only found out when I tried a whole extra year.
+
+**What changed:** for every proposal it follows, LexScope now also looks for a law from before the starting date. It can only find
+one if the official gazette names the number of the proposal, so that limit is written down as well.

@@ -6,7 +6,6 @@ Nothing here is planned or promised. Pick one when there is a clear need for it.
 |---|---|
 | Guess first: a question with a surprising answer. You guess, then see the figure and its source | The short posts with these questions have been on LinkedIn |
 | Follow one law, from proposal to the day it applies, with LexScope's data | One law has a story that needs no legal knowledge |
-| What I got wrong: one mistake per project, and what changed because of it | Daan has checked every story |
 | How this site works: one picture of the tests, the weekly figures and the scheduled posts | Posting on LinkedIn has run for a while |
 | Words that mean two things, such as "done", "verified" and "in force" | There are enough examples from the projects themselves |
 | Interactive architecture diagram | The Architecture Knowledge Graph has been reviewed |

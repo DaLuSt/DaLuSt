@@ -18,7 +18,7 @@ I found this while building Vision Zero Monitor, an open site that puts European
 
 Where a goal can be calculated, the monitor puts the country's own figures next to it. Where it can't, it says why. It does not pick a starting year on a country's behalf.
 
-The figures matter, because the line is not falling steeply enough. In 2024, 19,933 people died on EU roads. That is 12% fewer than in 2019. The goal for 2030 is 50%.
+The figures matter, because the line is not falling steeply enough. In 2024, 19,933 people died on EU roads. That is 12% fewer than in 2019. The EU goal is to halve road deaths between 2020 and 2030.
 
 A percentage without a baseline sounds precise and cannot be checked. You will find them in annual plans too.
 

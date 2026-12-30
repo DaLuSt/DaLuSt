@@ -374,3 +374,14 @@ test('a skill opens to show where it was used, and every link there works', asyn
     if (id) await expect(page.locator(`[id="${id}"]`), link).toHaveCount(1);
   }
 });
+
+test('every project page tells one mistake and what changed because of it', async ({ page }) => {
+  await page.goto('/projects/');
+  const links = await page.locator('main a[href^="/projects/"]').evaluateAll((all) => [...new Set(all.map((link) => link.getAttribute('href')!))]);
+  expect(links.length).toBeGreaterThan(3);
+  for (const link of links) {
+    await page.goto(link);
+    await expect(page.getByRole('heading', { name: 'What I got wrong' }), link).toHaveCount(1);
+    await expect(page.getByText('What changed:'), link).toHaveCount(1);
+  }
+});

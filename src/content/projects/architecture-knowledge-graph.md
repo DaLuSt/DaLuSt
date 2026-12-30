@@ -57,3 +57,14 @@ checking more sources and finding more reviewers comes next.
 
 **A good decision machine takes more time than you expect.** Building something that gives an answer is the quick part. An
 answer you can rely on needs sources, clear rules and people who review them, and that takes much longer.
+
+## What I got wrong
+
+**A difficult test that was not difficult.** I wanted to know what the graph adds to what an AI assistant already knows. So I made a list of 27 questions that I expected
+assistants to get wrong, about recent changes and common mistakes.
+
+Then a large AI model answered them, without the graph and without the internet. It had all 27 right. A smaller one had 25
+right and 2 partly right. My difficult questions were not difficult, so the test could not show what the graph adds.
+
+**What changed:** that result now stands at the top of the list, for everyone to read. The next questions should come from real
+users, not from what I think is difficult.

@@ -64,4 +64,17 @@ national strategies will follow. A country without one on the site is not necess
 ## What I learned
 
 **We are moving in the right direction, but we have to work harder.** In 2024, 12% fewer people died on EU roads than in 2019.
-The goal for 2030 is 50% fewer. The line goes down, but not steeply enough.
+The EU goal is to halve road deaths
+between 2020 and 2030. The line goes down, but not steeply enough.
+
+## What I got wrong
+
+**The right goal, from the wrong year.** The first version of the site said that Europe wants to halve road deaths by 2030 compared with 2019. I had the starting year
+wrong. The official text says "between 2020 and 2030". The Commission's own charts do count from 2019, which makes it easy to
+mix up.
+
+One year sounds like a detail. It is not: 22,757 people died in 2019, and 18,830 in 2020. Half of the first is almost 2,000
+deaths more than half of the second.
+
+**What changed:** the site now names both years, and says which one its charts use. Goals are quoted word for word, with a link
+to the document, and a script compares the quotes with the documents every month.
