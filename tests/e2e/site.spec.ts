@@ -279,6 +279,7 @@ test('the page works without JavaScript', async ({ browser }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Turning Complexity into Clarity.');
   await expect(page.locator('#theme-toggle')).toBeHidden();
+  await expect(page.getByText('Untangle it yourself')).toBeHidden();
   for (const path of ['/projects/', '/insights/', '/posts/']) {
     await page.goto(path);
     await expect(page.locator('#category-filter')).toBeHidden();
@@ -323,4 +324,33 @@ test('a project page says when the project was last worked on, and links to its 
   const figures = page.locator('[data-figures]');
   await expect(figures).toContainText(/own data of \d+ \w+ \d{4}\. Worked on as recently as \d+ \w+ \d{4}\. Latest release: .+, \d+ \w+ \d{4}\./);
   await expect(figures.getByRole('link')).toHaveAttribute('href', /^https:\/\/github\.com\/DaLuSt\/Vision-Zero-Monitor\/releases\//);
+});
+
+test('visitors can pull the opening drawing straight, with the slider or by dragging, and then see the questions', async ({ page }) => {
+  await page.goto('/');
+  const slider = page.getByRole('slider', { name: 'Untangle it yourself' });
+  const question = page.locator('.picture p').first();
+  const line = page.locator('.picture svg').filter({ visible: true }).locator('path').first();
+  const tangled = await line.getAttribute('d');
+  await expect(question).toHaveCSS('opacity', '0');
+
+  await slider.focus();
+  await page.keyboard.press('End');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'Untangled');
+  await expect(question).toHaveCSS('opacity', '1');
+  await expect(line).not.toHaveAttribute('d', tangled!);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.keyboard.press('Home');
+  await expect(line).toHaveAttribute('d', tangled!);
+
+  const box = (await page.locator('.picture').boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(slider).toHaveValue('100');
+  await expect(question).toHaveCSS('opacity', '1');
+  // After letting go, moving the mouse changes nothing.
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2);
+  await expect(slider).toHaveValue('100');
 });

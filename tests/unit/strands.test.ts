@@ -33,6 +33,17 @@ describe('strands', () => {
       }
     }
   });
+  it('has complete lines at every step while they are pulled, and straight lanes at the end', () => {
+    for (const size of [WIDE, NARROW]) {
+      for (let count = 1; count <= MAX_STRANDS; count++) {
+        for (let i = 0; i < count; i++) {
+          for (let step = 0; step <= 100; step++) expect(strandPath(i, count, size, step / 100)).not.toContain('NaN');
+          const heights = new Set(strandPath(i, count, size, 1).replace(/^M|H[\d.]+$/g, '').split('L').map((point) => point.split(' ')[1]));
+          expect([...heights].map(Number)).toEqual([expect.closeTo(lane(i, count) * size.height, 1)]);
+        }
+      }
+    }
+  });
   it('draws the same line on every build', () => {
     expect(strandPath(1, 4, drawing)).toBe(strandPath(1, 4, drawing));
   });

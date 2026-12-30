@@ -1,4 +1,5 @@
 ---
+/** The opening drawing. Visitors can pull the lines straight, and then see the question that each project answers. */
 import type { Project } from '../../services/content';
 import { lane, MAX_STRANDS, NARROW, strandPath, WIDE } from './strands';
 
@@ -11,20 +12,27 @@ const count = projects.length;
 ---
 
 <div class="strands">
-  {
-    [WIDE, NARROW].map((drawing) => (
-      <svg
-        class={drawing === WIDE ? 'wide' : 'narrow'}
-        viewBox={`0 0 ${drawing.width} ${drawing.height}`}
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        {projects.map((_, i) => (
-          <path d={strandPath(i, count, drawing)} style={`stroke: var(--line-${i + 1})`} />
-        ))}
-      </svg>
-    ))
-  }
+  <div class="picture" aria-hidden="true">
+    {
+      [WIDE, NARROW].map((drawing) => (
+        <svg
+          class={drawing === WIDE ? 'wide' : 'narrow'}
+          viewBox={`0 0 ${drawing.width} ${drawing.height}`}
+          preserveAspectRatio="none"
+        >
+          {projects.map((_, i) => (
+            <path d={strandPath(i, count, drawing)} style={`stroke: var(--line-${i + 1})`} />
+          ))}
+        </svg>
+      ))
+    }
+    {/* The list of projects below the drawing has the same questions, for everyone. */}
+    {projects.map((project, i) => <p style={`--lane: ${lane(i, count) * 100}%`}>{project.question}</p>)}
+  </div>
+  <div class="pull needs-js">
+    <label for="pull">Untangle it yourself</label>
+    <input id="pull" type="range" min="0" max="100" value="0" autocomplete="off" />
+  </div>
   <ul role="list" aria-label="Featured projects">
     {
       projects.map((project, i) => (
@@ -38,9 +46,109 @@ const count = projects.length;
   </ul>
 </div>
 
+<script>
+  import { NARROW, strandPath, WIDE } from './strands';
+
+  const strands = document.querySelector<HTMLElement>('.strands')!;
+  const picture = strands.querySelector<HTMLElement>('.picture')!;
+  const input = strands.querySelector<HTMLInputElement>('#pull')!;
+  const drawings = [WIDE, NARROW].map((drawing, i) => ({ drawing, paths: [...picture.querySelectorAll('svg')[i]!.querySelectorAll('path')] }));
+
+  const draw = (percentage: number) => {
+    for (const { drawing, paths } of drawings) {
+      paths.forEach((path, i) => path.setAttribute('d', strandPath(i, paths.length, drawing, percentage / 100)));
+    }
+    strands.classList.toggle('clear', percentage >= 95);
+    input.setAttribute('aria-valuetext', percentage >= 95 ? 'Untangled' : `${Math.round(percentage)}% untangled`);
+  };
+  input.addEventListener('input', () => draw(input.valueAsNumber));
+  draw(input.valueAsNumber);
+
+  // The lines themselves can be pulled too. The slider does the same for a keyboard, or a click without dragging.
+  let from: { x: number; value: number } | undefined;
+  picture.addEventListener('pointerdown', (event) => {
+    if (event.button) return;
+    from = { x: event.clientX, value: input.valueAsNumber };
+    picture.setPointerCapture(event.pointerId);
+  });
+  picture.addEventListener('pointermove', (event) => {
+    if (!from) return;
+    const value = Math.min(100, Math.max(0, from.value + ((event.clientX - from.x) / picture.clientWidth) * 160));
+    input.valueAsNumber = value;
+    draw(value);
+  });
+  for (const end of ['pointerup', 'pointercancel']) picture.addEventListener(end, () => (from = undefined));
+</script>
+
 <style>
   .strands {
     margin-top: 1.5rem;
+  }
+  .picture {
+    position: relative;
+  }
+  :global(.js) .picture {
+    cursor: grab;
+    /* A swipe up or down still scrolls the page. */
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .picture:active {
+    cursor: grabbing;
+  }
+  .picture p {
+    position: absolute;
+    bottom: calc(100% - var(--lane) + 0.3rem);
+    left: 0;
+    max-width: 100%;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.15;
+    text-wrap: balance;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .clear .picture p {
+    opacity: 1;
+  }
+  .pull {
+    margin-top: 1.25rem;
+  }
+  .pull label {
+    display: block;
+    font-weight: 600;
+  }
+  .pull input {
+    appearance: none;
+    width: 100%;
+    max-width: 24rem;
+    height: 2.75rem;
+    background: transparent;
+    outline-offset: 0;
+    cursor: pointer;
+  }
+  .pull input::-webkit-slider-runnable-track {
+    height: 2px;
+    background: var(--color-soft);
+  }
+  .pull input::-moz-range-track {
+    height: 2px;
+    background: var(--color-soft);
+  }
+  .pull input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: calc(1px - 0.75rem);
+    border-radius: 50%;
+    background: var(--color-text);
+  }
+  .pull input::-moz-range-thumb {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-text);
   }
   svg {
     width: 100%;
@@ -71,7 +179,9 @@ const count = projects.length;
     .strands {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      height: 340px;
+    }
+    .picture p {
+      font-size: 1.35rem;
     }
     .narrow {
       display: none;
@@ -80,7 +190,11 @@ const count = projects.length;
       display: block;
       height: 340px;
     }
+    .pull {
+      grid-row: 2;
+    }
     ul {
+      grid-column: 2;
       position: relative;
       margin: 0;
       width: 17rem;
@@ -106,6 +220,9 @@ const count = projects.length;
   @media (prefers-reduced-motion: reduce) {
     svg {
       animation: none;
+    }
+    .picture p {
+      transition: none;
     }
   }
 </style>

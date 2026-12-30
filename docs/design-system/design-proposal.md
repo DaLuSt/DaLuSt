@@ -16,7 +16,7 @@ A node graph would be the obvious picture, but the Architecture Knowledge Graph 
 ## Layout
 
 - Left-aligned, on twelve columns, with deliberate asymmetry. Text lines stay under about 70 characters.
-- Projects are rows with a question first, not a grid of cards. One project gets a real screenshot.
+- Projects are rows with a question first, not a grid of cards. The homepage shows them without pictures, the Projects page with a real screenshot each.
 - The homepage shows expertise as the chain from strategy to value. The page Experience and skills has the full list, without
   ratings, and links to related projects.
 - One dark band per page at most, for the question that drives the work.
@@ -52,6 +52,9 @@ WCAG AA asks for 4.5 for normal text. `warm` is an addition to the brief: one wa
 
 The lines draw themselves once, in about two seconds. Hover and focus give direct feedback. With reduced motion the lines
 are simply there. No scroll effects.
+
+Visitors can pull the lines straight, by dragging them or with the slider below. Straight lines show the question that each
+project answers. Nothing moves unless the visitor does it, and without JavaScript the drawing is a picture.
 
 ## Navigation
 
