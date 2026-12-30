@@ -8,6 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 const site = process.env.SITE_URL || (process.env.WORKERS_CI_BRANCH === 'main' ? 'https://dalust.me' : undefined);
 
 export default defineConfig({
+  // During an update, a visitor can get a new page while its stylesheet is not there yet. So every page has its own styles.
+  build: { inlineStylesheets: 'always' },
   ...(site ? { site } : {}),
   output: 'static',
   // The publication test builds a second set of content and needs its own cache.

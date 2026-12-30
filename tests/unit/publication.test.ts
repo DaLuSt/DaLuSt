@@ -86,6 +86,11 @@ it('opens a skill only if there is something public to show', () => {
   expect(html).toContain('VISIBLE-SENTENCE');
   expect(html).toContain('VISIBLE-WITHOUT-PROOF');
 });
+it('can show every page before the rest of an update has arrived', () => {
+  expect(output).not.toMatch(/<link[^>]+rel="?stylesheet/);
+  const seconds = [...readFileSync(join(dist, '_headers'), 'utf8').matchAll(/max-age=(\d+)/g)].map(([, value]) => Number(value));
+  expect(Math.max(...seconds)).toBeLessThanOrEqual(3600);
+});
 it('draws one line per public featured project', () => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   // Once for wide screens and once for narrow ones.
