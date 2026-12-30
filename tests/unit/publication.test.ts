@@ -56,8 +56,12 @@ it('makes a page and a feed item for the public article only', () => {
   expect(feed).toContain('<link>https://example.com/insights/visible/</link>');
   expect(feed).toContain('<title>VISIBLE-ARTICLE &#60;b&#62;&#38;</title>');
 });
-it('makes a page for the public post only', () => {
-  expect(readdirSync(join(dist, 'posts')).sort()).toEqual(['index.html', 'visible']);
+it('makes a page for the public posts only', () => {
+  expect(readdirSync(join(dist, 'posts')).sort()).toEqual(['index.html', 'visible', 'visible-about-hidden-project']);
+});
+it('has a filter button for public projects only', () => {
+  const html = readFileSync(join(dist, 'posts', 'index.html'), 'utf8');
+  expect([...html.matchAll(/data-category="([^"]*)"/g)].map(([, name]) => name)).toEqual(['VISIBLE-PROJECT']);
 });
 it('links an article to public projects only', () => {
   const html = readFileSync(join(dist, 'insights', 'visible', 'index.html'), 'utf8');
