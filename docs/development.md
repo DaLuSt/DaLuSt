@@ -74,6 +74,12 @@ The page `/words/` shows the words in `src/data/words.ts`. Each needs an example
 or post about it. Daan approves each word. Then run `npm run share-image`: the picture for shared links names the words, in
 `scripts/share-image.ts`.
 
+## Overrides in package.json
+
+`overrides` replaces three packages with a known vulnerability, because the latest `svgo` (used by Astro) and `miniflare` (used by
+Wrangler) still ask for the old versions. At each update of Astro or Wrangler: remove the entry, run `npm install` and `npm audit`, and
+only put it back if the alert returns.
+
 ## Follow one law
 
 The page `/follow-one-law/` shows the steps in `src/data/one-law.ts`. The length of the line follows from the dates, and its colour changes
