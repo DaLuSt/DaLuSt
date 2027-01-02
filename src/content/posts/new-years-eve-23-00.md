@@ -2,6 +2,7 @@
 title: "New Year's Eve, 23:00"
 description: "Most laws have a start date. The UK GDPR has a start time."
 publishedAt: 2026-12-29
+linkedin: https://www.linkedin.com/feed/update/urn:li:share:7544460223151796224/
 project: data-initiatives-atlas
 atlas:
   - { id: GB-UK-GDPR, name: "UK GDPR" }
